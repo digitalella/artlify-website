@@ -314,5 +314,22 @@ OFFERS = [
 # Fill these in as resources and products launch. Each one appears in the Resources
 # menu, its hub page and the sitemap automatically. Empty lists stay hidden.
 # dict(slug=, name=, short=, text=, color=, url=)  (url optional, defaults to /resources/<slug>/)
-FREE_RESOURCES = []
-PRODUCTS = []
+# ghl_form: the GoHighLevel form id. Until it is set, the resource shows as "Coming soon"
+# and gets no download page.
+FREE_RESOURCES = [
+    dict(slug="viral-product-playbook", name="The Viral Product Playbook", color="lemon", ghl_form="",
+         text="A social media content strategy that gets your products seen by strangers, shared in DMs and bought. 12 pages, with a 30-day action plan."),
+]
+# url: checkout or product page. Until it is set, the product shows as "Coming soon".
+PRODUCTS = [
+    dict(slug="meta-ads-launch-kit", name="Meta Ads Launch Kit", color="orange", url="",
+         text="Campaign structure, a budget and ROAS calculator, creative briefs and an ad copy bank for product brands."),
+    dict(slug="email-flows-that-sell", name="Email Flows That Sell", color="sage", url="",
+         text="Five done-for-you email flows, from welcome to win-back, written and ready to load into your email platform."),
+    dict(slug="content-kit", name="90-Day E-commerce Content Kit", color="lemon", url="",
+         text="90 post ideas, caption templates, a hook bank and Canva templates for product brands."),
+    dict(slug="launch-playbook", name="Launch & Sale Playbook", color="peach", url="",
+         text="Our waitlist-to-launch method for drops and seasonal sales, with ad, email and story templates."),
+    dict(slug="followers-to-buyers", name="Followers to Buyers Workshop", color="lpeach", url="",
+         text="A recorded workshop that pulls the whole system together, with every kit included."),
+]

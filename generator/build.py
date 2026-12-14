@@ -83,11 +83,9 @@ def header(p, active):
     drop = "".join(f'<a href="{p.href("/services/" + s["slug"] + "/")}">{icon(p, s["icon"], style="--bgc:" + COL[s["color"]][0] + (";--fgc:var(--cream)" if COL[s["color"]][1] else ""))}{E(s["name"])}</a>' for s in SERVICES)
     subs = "".join(f'<a href="{p.href("/services/" + s["slug"] + "/")}">{E(s["short"])}</a>' for s in SERVICES)
     ritem = lambda url, ic, col, label, sub: f'<a href="{p.href(url)}">{icon(p, ic, style="--bgc:" + COL[col][0] + (";--fgc:var(--cream)" if COL[col][1] else ""))}<span>{E(label)}<small>{E(sub)}</small></span></a>'
-    rlinks = []
-    if FREE_RESOURCES: rlinks.append(("/resources/#free", "bulb", "lemon", "Free resources", "Templates, checklists and guides"))
-    if PRODUCTS: rlinks.append(("/resources/#products", "cart", "peach", "Digital products", "Tools to grow your brand yourself"))
-    rlinks.append(("/blog/", "pen", "sage", "Blog", "Practical marketing guides"))
-    rlinks += [(curl(c), "pen", c["color"], c["name"], plural(len(cat_posts(c)), "guide")) for c in LIVE_CATS]
+    rlinks = [("/blog/", "pen", "sage", "Blog", "Practical marketing guides")]
+    if FREE_RESOURCES: rlinks.append(("/resources/free/", "bulb", "lemon", "Free resources", "Guides and templates, free"))
+    if PRODUCTS: rlinks.append(("/resources/paid/", "cart", "peach", "Paid resources", "Kits to grow your brand yourself"))
     rdrop = "".join(ritem(*r) for r in rlinks)
     rsubs = "".join(f'<a href="{p.href(u)}">{E(l)}</a>' for u, _, _, l, _ in rlinks)
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -96,7 +94,7 @@ def header(p, active):
 <li>{a("About Us", "/about/", "about")}</li>
 <li><a href="{p.href("/services/")}"{' class="on"' if active == "services" else ""} aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a><div class="drop">{drop}<a class="all" href="{p.href("/services/")}">All services →</a></div></li>
 <li>{a("Work", "/work/", "work")}</li>
-<li><a href="{p.href("/blog/")}"{' class="on"' if active == "blog" else ""} aria-haspopup="true">Resources <span class="caret" aria-hidden="true"></span></a><div class="drop one">{rdrop}<a class="all" href="{p.href("/blog/")}">All articles →</a></div></li>
+<li><a href="{p.href("/blog/")}"{' class="on"' if active in ("blog", "resources") else ""} aria-haspopup="true">Resources <span class="caret" aria-hidden="true"></span></a><div class="drop one">{rdrop}</div></li>
 {f'<li><a class="offer-tag" href="{p.href("/offers/")}"><i aria-hidden="true"></i>Offers</a></li>' if OFFERS else ""}
 </ul></nav>
 <a href="{p.href("/work-with-us/")}" class="btn b-or desk">Work With Us <span class="arr">→</span></a>
@@ -778,6 +776,31 @@ def offers_page(p):
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
 <p style="margin-top:26px;color:var(--muted)">Not sure which fits? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Tell us about your brand <span>→</span></a></p></div></section>'''
 
+# =================================================================== RESOURCES
+def res_card(p, r, i, kind):
+    live = bool(r.get("ghl_form")) if kind == "free" else bool(r.get("url"))
+    href = (p.href(f"/resources/free/{r['slug']}/") if kind == "free" else r["url"]) if live else ""
+    badge = ("Free" if kind == "free" else "Paid") if live else "Coming soon"
+    btn = f'<span class="btn b-ink">{"Get it free" if kind == "free" else "Get the kit"} <span class="arr">→</span></span>' if live else ""
+    tagname = "a" if live else "div"
+    ext = ' target="_blank" rel="noopener"' if live and kind == "paid" and href.startswith("http") else ""
+    return (f'<{tagname} class="offer-card rv d{i % 3}{"" if live else " soon"}"{f" href={chr(34)}{href}{chr(34)}" if live else ""}{ext} style="--bg:{COL[r["color"]][0]}">'
+            f'<span class="eyebrow">{badge}</span><h2>{E(r["name"])}</h2><p>{E(r["text"])}</p>{btn}</{tagname}>')
+
+def res_hub(kind):
+    items = FREE_RESOURCES if kind == "free" else PRODUCTS
+    def body(p):
+        cards = "".join(res_card(p, r, i, kind) for i, r in enumerate(items))
+        if kind == "free":
+            h1, lead = 'Free resources to <span class="c-or">grow your brand.</span>', "Practical guides and templates for e-commerce brands. Free, in exchange for your email."
+        else:
+            h1, lead = 'Kits to grow your brand <span class="c-or">yourself.</span>', "The same systems we run for clients, packaged so you can run them in your own business."
+        other = ("/resources/paid/", "See the paid kits") if kind == "free" else ("/resources/free/", "Start with a free guide")
+        return phero(p, "Resources", h1, [lead], [("Home", "/"), ("Resources", f"/resources/{kind}/")], decos=(8, 3, 6)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
+<p style="margin-top:26px;color:var(--muted)"><a href="{p.href(other[0])}" class="txtlink" style="color:var(--ink)">{other[1]} <span>→</span></a> &nbsp; Prefer it done for you? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>'''
+    return body
+
 # =================================================================== FAQ / LEGAL / 404
 def faq_page(p):
     return phero(p, "FAQ", 'Questions, <span class="c-or">answered.</span>', ["Everything you need to know about working with Artlify."], [("Home", "/"), ("FAQ", "/faq/")], decos=(8, 3, 5)) + f'''
@@ -840,6 +863,16 @@ def build():
               "Current Artlify offers for e-commerce brands: " + "; ".join(o["name"] + " (" + o["deal"] + ")" for o in OFFERS) + ".",
               offers_page, "", [crumbs_schema([("Home", "/"), ("Offers", "/offers/")])], priority="0.8")
         for o in OFFERS: PAGES.append(("/offers/" + o["slug"] + "/", "0.8", SITE["updated"]))
+    if FREE_RESOURCES:
+        live = any(r.get("ghl_form") for r in FREE_RESOURCES)
+        write("/resources/free/", "Free Marketing Resources for E-commerce Brands | Artlify",
+              "Free guides and templates from Artlify for e-commerce brands: social media content strategy, going viral and turning followers into sales.",
+              res_hub("free"), "resources", [crumbs_schema([("Home", "/"), ("Free resources", "/resources/free/")])], noindex=not live, priority="0.7")
+    if PRODUCTS:
+        live = any(r.get("url") for r in PRODUCTS)
+        write("/resources/paid/", "Marketing Kits for E-commerce Brands | Artlify",
+              "Done-with-you marketing kits from Artlify: Meta ads, email flows, content and launch playbooks for e-commerce brands.",
+              res_hub("paid"), "resources", [crumbs_schema([("Home", "/"), ("Paid resources", "/resources/paid/")])], noindex=not live, priority="0.7")
     write("/faq/", "FAQ | Working With Artlify Marketing Agency",
           "Answers to common questions about Artlify: services, who we work with, pricing, ad spend, timelines and how to get started.",
           faq_page, "", [crumbs_schema([("Home", "/"), ("FAQ", "/faq/")]), faq_schema(FAQS)], priority="0.6")

@@ -576,3 +576,7 @@ html,body{overflow-x:clip}
 @keyframes otp{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.offer-tag i{animation:none}}
 @media (max-width:1180px) and (min-width:1001px){.menu>li>a{padding:10px 13px}}
+
+.offer-card.soon{opacity:.92;box-shadow:6px 6px 0 var(--ink)}
+.offer-card.soon .eyebrow{color:var(--ink2)}
+.offer-card.soon:hover{transform:none;box-shadow:6px 6px 0 var(--ink)}
