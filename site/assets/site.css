@@ -580,3 +580,21 @@ html,body{overflow-x:clip}
 .offer-card.soon{opacity:.92;box-shadow:6px 6px 0 var(--ink)}
 .offer-card.soon .eyebrow{color:var(--ink2)}
 .offer-card.soon:hover{transform:none;box-shadow:6px 6px 0 var(--ink)}
+
+/* ===== Free guide page ===== */
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.pb-art{display:flex;flex-direction:column;align-items:center;gap:22px}
+.pb-stack{position:relative;width:min(100%,380px);aspect-ratio:720/1018;margin:10px 40px 0}
+.pb-stack img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.pb-p3{transform:rotate(9deg) translate(16%,3%);opacity:.95}.pb-p2{transform:rotate(-7deg) translate(-14%,2%)}.pb-p1{transform:rotate(-1deg)}
+.pb-facts{list-style:none;display:flex;gap:10px}.pb-facts li{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;background:var(--paper)}
+.pb-form h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}.pb-note{color:var(--muted);font-size:15px;margin-bottom:14px}
+.pb-wait{padding:30px;border:1.5px dashed var(--ink);border-radius:16px;text-align:center;color:var(--muted)}
+.pb-inside{list-style:none;counter-reset:pi;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pb-inside li{counter-increment:pi;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:22px 22px 22px 66px;position:relative}
+.pb-inside li::before{content:counter(pi);position:absolute;left:20px;top:16px;font-family:var(--disp);font-size:34px;color:var(--orange)}
+.pb-inside b{display:block;font-size:18px;margin-bottom:4px}.pb-inside span{color:var(--ink2);font-size:15.5px}
+.pb-proof{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);align-items:center}
+.pb-proof img{width:100%;border-radius:14px;transform:rotate(-2deg)}
+@media (max-width:900px){.pb,.pb-proof{grid-template-columns:1fr}.pb-stack{width:min(78%,340px)}}
+.pb-facts{margin-top:34px;position:relative;z-index:2}

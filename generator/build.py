@@ -801,6 +801,59 @@ def res_hub(kind):
 <p style="margin-top:26px;color:var(--muted)"><a href="{p.href(other[0])}" class="txtlink" style="color:var(--ink)">{other[1]} <span>→</span></a> &nbsp; Prefer it done for you? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>'''
     return body
 
+PLAYBOOK_INSIDE = [
+    ("The four content pillars", "What to post so every post either grows your audience or moves someone closer to buying."),
+    ("A bank of 12 hooks", "Opening lines for product brands that stop the scroll in the first two seconds."),
+    ("Formats that travel", "Which formats reach strangers and which turn followers into buyers."),
+    ("The five reasons people share", "How to build sends and saves into every post, the signals that push reach."),
+    ("A weekly posting rhythm", "A day-by-day plan you can keep up, plus how to batch a week in one sitting."),
+    ("Views-to-sales checklist", "Six fixes that turn viral views into clicks, DMs and orders."),
+    ("A scorecard", "The six numbers to check every week and what to do when one is low."),
+    ("A 30-day action plan", "A tick-box plan that gets about 20 posts out and shows you what works."),
+]
+
+def ghl_form_embed(fid, title):
+    return (f'<iframe src="https://api.leadconnectorhq.com/widget/form/{E(fid)}" style="width:100%;min-height:520px;border:none" scrolling="no" '
+            f'id="inline-{E(fid)}" data-layout="{{\'id\':\'INLINE\'}}" data-trigger-type="alwaysShow" data-form-name="{E(title)}" title="{E(title)}"></iframe>'
+            '<script src="https://link.msgsndr.com/js/form_embed.js" async></script>')
+
+def playbook_page(r):
+    def body(p):
+        form = ghl_form_embed(r["ghl_form"], r["name"]) if r.get("ghl_form") else '<p class="pb-wait">The sign-up form is being connected.</p>'
+        inside = "".join(f'<li><b>{E(h)}</b><span>{E(t)}</span></li>' for h, t in PLAYBOOK_INSIDE)
+        return phero(p, "Free guide", 'The Viral <span class="c-or">Product</span> Playbook.',
+                     [r["text"], "Enter your email and we’ll send it straight to your inbox."],
+                     [("Home", "/"), ("Free resources", "/resources/free/"), (r["name"], f"/resources/free/{r['slug']}/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap pb">
+<div class="pb-art"><div class="pb-stack">{wimg(p, "playbook-plan", "The 30-day action plan page of the Viral Product Playbook", cls="pb-p3", sizes="300px")}{wimg(p, "playbook-step1", "The content pillars page of the Viral Product Playbook", cls="pb-p2", sizes="300px")}{wimg(p, "playbook-cover", "Cover of The Viral Product Playbook by Artlify", cls="pb-p1", eager=True, sizes="(max-width: 900px) 70vw, 360px")}</div>
+<ul class="pb-facts"><li>12 pages</li><li>PDF</li><li>Free</li></ul></div>
+<div class="fbox pb-form"><h2>Get the free playbook</h2><p class="pb-note">We’ll email it to you. You’ll also get occasional marketing tips; unsubscribe anytime.</p>{form}</div>
+</div></section>
+<section class="s" style="background:var(--lpeach)"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow rv">What’s inside</span><h2 class="rv d1">Everything you need to go viral <span class="c-or">and sell.</span></h2></div></div>
+<ol class="pb-inside">{inside}</ol></div></section>
+<section class="s impact"><div class="wrap pb-proof"><div>{wimg(p, "playbook-proof", "Proof page from the Viral Product Playbook showing Onyi Africa and Bella Books results", sizes="(max-width: 900px) 80vw, 420px")}</div>
+<div><span class="eyebrow" style="color:var(--cream)">Tested on real brands</span><h2 style="color:var(--cream);margin:16px 0">Not theory. The system behind our own results.</h2>
+<p class="lead" style="color:#D9D0BC">We built Onyi Africa from 300 to 5.1K Instagram followers and $20.6K in Shopify sales, and helped Bella Books double its Instagram audience to 86.2K. This playbook is the content side of that system.</p>
+<div class="cta-row" style="margin-top:22px"><a href="#main" class="btn b-le" onclick="document.querySelector(\'.pb-form\').scrollIntoView({{behavior:\'smooth\'}});return false">Get the free playbook <span class="arr">→</span></a></div></div></div></section>'''
+    return body
+
+def playbook_thanks(r):
+    def body(p):
+        return phero(p, "You’re in", 'Your playbook is <span class="c-or">on its way.</span>',
+                     ["Check your inbox (and spam folder) for an email from Artlify. You can also download it right now."],
+                     [("Home", "/"), ("Free resources", "/resources/free/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap">
+<div class="cta-row"><a class="btn b-or" href="{p.href("/downloads/" + r["slug"] + ".pdf")}" download data-ev="playbook_download">Download the PDF <span class="arr">→</span></a></div>
+<h2 style="margin:56px 0 22px">While you’re here</h2>
+<div class="offer-grid">
+<a class="offer-card" href="{p.href("/resources/paid/")}" style="--bg:var(--lemon)"><span class="eyebrow">Do it yourself</span><h2>Paid resources</h2><p>Kits for Meta ads, email flows, content and launches, built from the same system.</p><span class="btn b-ink">See the kits <span class="arr">→</span></span></a>
+<a class="offer-card" href="{p.href("/offers/")}" style="--bg:var(--peach)"><span class="eyebrow">Done for you</span><h2>This season’s offers</h2><p>Limited-time packages for e-commerce brands that want it handled.</p><span class="btn b-ink">See the offers <span class="arr">→</span></span></a>
+<a class="offer-card" href="{p.href("/work-with-us/")}" style="--bg:var(--sage)"><span class="eyebrow">Talk to us</span><h2>Work with Artlify</h2><p>Tell us about your brand and we’ll come back with a plan.</p><span class="btn b-ink">Work with us <span class="arr">→</span></span></a>
+</div></div></section>
+<script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{r["slug"]}',lead_type:'free_resource'}})}}catch(e){{}}}})</script>'''
+    return body
+
 # =================================================================== FAQ / LEGAL / 404
 def faq_page(p):
     return phero(p, "FAQ", 'Questions, <span class="c-or">answered.</span>', ["Everything you need to know about working with Artlify."], [("Home", "/"), ("FAQ", "/faq/")], decos=(8, 3, 5)) + f'''
@@ -868,6 +921,13 @@ def build():
         write("/resources/free/", "Free Marketing Resources for E-commerce Brands | Artlify",
               "Free guides and templates from Artlify for e-commerce brands: social media content strategy, going viral and turning followers into sales.",
               res_hub("free"), "resources", [crumbs_schema([("Home", "/"), ("Free resources", "/resources/free/")])], noindex=not live, priority="0.7")
+        for r in FREE_RESOURCES:
+            if r["slug"] != "viral-product-playbook": continue
+            write(f"/resources/free/{r['slug']}/", "The Viral Product Playbook: Free Social Media Guide for E-commerce Brands | Artlify",
+                  "Free 12-page guide for e-commerce brands: content pillars, 12 hooks, formats that travel, how to get shared and a 30-day plan to turn views into sales.",
+                  playbook_page(r), "resources", [crumbs_schema([("Home", "/"), ("Free resources", "/resources/free/"), (r["name"], f"/resources/free/{r['slug']}/")])],
+                  noindex=not r.get("ghl_form"), priority="0.8", preload_img="img/work/playbook-cover.webp")
+            write(f"/resources/free/{r['slug']}/thank-you/", "Your playbook is on its way | Artlify", "Thanks for downloading The Viral Product Playbook.", playbook_thanks(r), "resources", noindex=True)
     if PRODUCTS:
         live = any(r.get("url") for r in PRODUCTS)
         write("/resources/paid/", "Marketing Kits for E-commerce Brands | Artlify",
@@ -894,6 +954,9 @@ def build():
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/downloads/*
+  X-Robots-Tag: noindex
 """)
     open(os.path.join(OUT, "_redirects"), "w").write("/contact  /work-with-us/  301\n/contact/  /work-with-us/  301\n/home  /  301\n")
     llms = f"# Artlify\n\n> {SITE['description']}\n\n## Services\n" + "".join(f"- [{s['name']}]({BASE}/services/{s['slug']}/): {s['card']}\n" for s in SERVICES) + \
