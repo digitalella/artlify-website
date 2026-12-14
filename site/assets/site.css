@@ -566,3 +566,13 @@ html,body{overflow-x:clip}
 .offer-card h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0}
 .offer-card .deal{font-weight:600;font-size:19px;margin:0}
 .offer-card p{margin:0}.offer-card .btn{align-self:flex-start;margin-top:auto}
+
+/* ===== Resources dropdown + Offers tag ===== */
+.drop.one{width:330px;grid-template-columns:1fr}
+.drop a span small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px}
+.menu>li>a.offer-tag{background:var(--lemon);border:1.5px solid var(--ink);padding:8.5px 16px;font-weight:600}
+.menu>li>a.offer-tag:hover{background:var(--orange)}
+.offer-tag i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:otp 1.6s ease-in-out infinite}
+@keyframes otp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.offer-tag i{animation:none}}
+@media (max-width:1180px) and (min-width:1001px){.menu>li>a{padding:10px 13px}}

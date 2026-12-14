@@ -2,7 +2,7 @@
 """Static site generator for Artlify.  python3 build.py [netlify|preview]"""
 import os, sys, json, shutil, hashlib, html
 from urllib.parse import quote
-from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON
+from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON, FREE_RESOURCES, PRODUCTS
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "netlify"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -82,13 +82,22 @@ def header(p, active):
         return f'<a href="{p.href(url)}"{" class=\"on\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
     drop = "".join(f'<a href="{p.href("/services/" + s["slug"] + "/")}">{icon(p, s["icon"], style="--bgc:" + COL[s["color"]][0] + (";--fgc:var(--cream)" if COL[s["color"]][1] else ""))}{E(s["name"])}</a>' for s in SERVICES)
     subs = "".join(f'<a href="{p.href("/services/" + s["slug"] + "/")}">{E(s["short"])}</a>' for s in SERVICES)
+    ritem = lambda url, ic, col, label, sub: f'<a href="{p.href(url)}">{icon(p, ic, style="--bgc:" + COL[col][0] + (";--fgc:var(--cream)" if COL[col][1] else ""))}<span>{E(label)}<small>{E(sub)}</small></span></a>'
+    rlinks = []
+    if FREE_RESOURCES: rlinks.append(("/resources/#free", "bulb", "lemon", "Free resources", "Templates, checklists and guides"))
+    if PRODUCTS: rlinks.append(("/resources/#products", "cart", "peach", "Digital products", "Tools to grow your brand yourself"))
+    rlinks.append(("/blog/", "pen", "sage", "Blog", "Practical marketing guides"))
+    rlinks += [(curl(c), "pen", c["color"], c["name"], plural(len(cat_posts(c)), "guide")) for c in LIVE_CATS]
+    rdrop = "".join(ritem(*r) for r in rlinks)
+    rsubs = "".join(f'<a href="{p.href(u)}">{E(l)}</a>' for u, _, _, l, _ in rlinks)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap nav">{logo(p)}
 <nav aria-label="Main"><ul class="menu">
 <li>{a("About Us", "/about/", "about")}</li>
 <li><a href="{p.href("/services/")}"{' class="on"' if active == "services" else ""} aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a><div class="drop">{drop}<a class="all" href="{p.href("/services/")}">All services →</a></div></li>
 <li>{a("Work", "/work/", "work")}</li>
-<li>{a("Blog", "/blog/", "blog")}</li>
+<li><a href="{p.href("/blog/")}"{' class="on"' if active == "blog" else ""} aria-haspopup="true">Resources <span class="caret" aria-hidden="true"></span></a><div class="drop one">{rdrop}<a class="all" href="{p.href("/blog/")}">All articles →</a></div></li>
+{f'<li><a class="offer-tag" href="{p.href("/offers/")}"><i aria-hidden="true"></i>Offers</a></li>' if OFFERS else ""}
 </ul></nav>
 <a href="{p.href("/work-with-us/")}" class="btn b-or desk">Work With Us <span class="arr">→</span></a>
 <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
@@ -98,7 +107,9 @@ def header(p, active):
 <a href="{p.href("/services/")}" style="background:var(--lemon)">Services <span>→</span></a>
 <div class="subs">{subs}</div>
 <a href="{p.href("/work/")}" style="background:var(--sage)">Work <span>→</span></a>
-<a href="{p.href("/blog/")}" style="background:var(--lpeach)">Blog <span>→</span></a>
+<a href="{p.href("/blog/")}" style="background:var(--lpeach)">Resources <span>→</span></a>
+<div class="subs">{rsubs}</div>
+{f'<a href="{p.href("/offers/")}" style="background:var(--orange)">{E(OFFERS_SEASON.split()[0])} offers <span>→</span></a>' if OFFERS else ""}
 <a href="{p.href("/work-with-us/")}" style="background:var(--ink);color:var(--cream)">Work With Us <span>→</span></a>
 </nav>'''
 

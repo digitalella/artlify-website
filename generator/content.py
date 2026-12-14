@@ -308,3 +308,11 @@ OFFERS = [
      "text": "Social media, paid ads, email and funnels run as one system for e-commerce brands ready to scale.",
      "color": "peach"},
 ]
+
+
+# =================================================================== RESOURCES (menu: Resources ▾)
+# Fill these in as resources and products launch. Each one appears in the Resources
+# menu, its hub page and the sitemap automatically. Empty lists stay hidden.
+# dict(slug=, name=, short=, text=, color=, url=)  (url optional, defaults to /resources/<slug>/)
+FREE_RESOURCES = []
+PRODUCTS = []
