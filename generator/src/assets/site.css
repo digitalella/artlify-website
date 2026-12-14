@@ -555,3 +555,14 @@ html,body{overflow-x:clip}
 .cookie[hidden]{display:none}.cookie p{margin:0 0 12px}.cookie a{text-decoration:underline}
 .cookie-b{display:flex;gap:10px}.cookie .btn{padding:10px 18px;font-size:14px}
 @media (max-width:600px){.cookie{left:10px;right:10px;bottom:10px;max-width:none}}
+
+/* ===== Seasonal offers ===== */
+.offer-bar{display:block;background:var(--ink);color:var(--cream);text-align:center;padding:11px 18px;font-size:15px;line-height:1.4;text-decoration:none}
+.offer-bar b{color:var(--lemon);font-weight:600}
+.offer-bar:hover .arr{transform:translateX(4px)}.offer-bar .arr{display:inline-block;transition:transform .2s}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.offer-card{display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:28px;padding:clamp(24px,3.5vw,40px);box-shadow:8px 8px 0 var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.offer-card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.offer-card h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0}
+.offer-card .deal{font-weight:600;font-size:19px;margin:0}
+.offer-card p{margin:0}.offer-card .btn{align-self:flex-start;margin-top:auto}

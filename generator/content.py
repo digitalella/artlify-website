@@ -291,3 +291,20 @@ TESTIMONIALS = [
 
 LOGOS = [("logo-onyi", "Onyi Africa"), ("logo-coach-for-success", "Coach for Success"), ("logo-bella-books", "Bella Books"),
          ("logo-uncorked", "Uncorked Conversations"), ("logo-lovestone", "Lovestone"), ("logo-house", "Conquer Brand")]
+
+
+# =================================================================== SEASONAL OFFERS
+# Change this block each season (Christmas -> New Year -> ...). The /offers/ page,
+# the homepage bar, the footer link and the sitemap all read from here.
+# The offer landing pages themselves are hand-built HTML in site/offers/<slug>/.
+OFFERS_SEASON = "Christmas offers"
+OFFERS = [
+    {"slug": "social-media", "name": "Done-for-you social media",
+     "deal": "Pay 3 months upfront and save up to 40%",
+     "text": "Social media run for you, end to end, so your products get seen by the people ready to buy them.",
+     "color": "lemon"},
+    {"slug": "growth", "name": "Growth system: social, ads, email and funnels",
+     "deal": "20% off your first month",
+     "text": "Social media, paid ads, email and funnels run as one system for e-commerce brands ready to scale.",
+     "color": "peach"},
+]

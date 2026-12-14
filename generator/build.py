@@ -2,7 +2,7 @@
 """Static site generator for Artlify.  python3 build.py [netlify|preview]"""
 import os, sys, json, shutil, hashlib, html
 from urllib.parse import quote
-from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS
+from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "netlify"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -129,7 +129,7 @@ def footer(p):
 <div class="f-grid">
 <div class="f-brand">{logo(p, True)}<p>A full-service marketing agency helping coaches and growing brands with strategy, social, content, ads, funnels and automation.</p>
 <div class="socials"><a href="{ig}"{ext(ig)} aria-label="Artlify on Instagram">{SOC["ig"]}</a><a href="{li}"{ext(li)} aria-label="Artlify on LinkedIn">{SOC["li"]}</a><a href="{em}" aria-label="Email Artlify">{SOC["em"]}</a>{wa_icon}</div>{phone_line}</div>
-<div class="f-col big"><h4>Explore</h4><a href="{p.href("/about/")}">About</a><a href="{p.href("/services/")}">Services</a><a href="{p.href("/work/")}">Work</a><a href="{p.href("/blog/")}">Blog</a><a href="{p.href("/work-with-us/")}">Contact</a></div>
+<div class="f-col big"><h4>Explore</h4><a href="{p.href("/about/")}">About</a><a href="{p.href("/services/")}">Services</a><a href="{p.href("/work/")}">Work</a><a href="{p.href("/blog/")}">Blog</a>{f'<a href="{p.href("/offers/")}">Offers</a>' if OFFERS else ""}<a href="{p.href("/work-with-us/")}">Contact</a></div>
 <div class="f-col sm"><h4>Services</h4>{svc}<a href="{p.href("/services/")}">All services →</a></div>
 <div class="f-col sm"><h4>Studio</h4><a href="{p.href("/work-with-us/")}">Work With Us</a><a href="{p.href("/faq/")}">FAQ</a><a href="{p.href("/terms/")}">Terms &amp; Conditions</a><a href="{p.href("/privacy/")}">Privacy Policy</a></div>
 </div>
@@ -333,7 +333,8 @@ def home(p):
     eng = "".join(f'<div class="en rv d{i}{ecol[i][1]}" style="--bg:{ecol[i][0]}"><span class="k">{E(k)}</span><h3>{E(h)}</h3><p>{E(t)}</p></div>' for i, (k, h, t) in enumerate(ENGAGEMENTS))
     marq = "".join(f"<span>{E(s['short'])}</span>" for s in SERVICES) * 2
     ring = '<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Garute, sans-serif" font-weight="600" font-size="11" fill="#1C1913"><textPath href="#circ" textLength="548" lengthAdjust="spacing">ARTLIFY ✦ STRATEGY ✦ CONTENT ✦ SOCIAL ✦ ADS ✦ FUNNELS ✦ AUTOMATION ✦</textPath></text></svg>'
-    return f'''
+    obar = f'<a class="offer-bar" href="{p.href("/offers/")}"><b>{E(OFFERS_SEASON)} are live:</b> {E(" · ".join(o["deal"] for o in OFFERS))} <span class="arr">→</span></a>' if OFFERS else ""
+    return obar + f'''
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <span class="pill rv"><i></i>Full-service marketing agency</span>
@@ -755,6 +756,17 @@ def wwu(p):
 <div class="fbox" id="fbox" data-ghl="{E(SITE.get("ghl_survey_id", ""))}" data-tally="{E(SITE["tally_id"])}"><div class="tally-wrap" id="tallyWrap" hidden></div>{form}</div>
 </div></section>'''
 
+# =================================================================== OFFERS
+def offers_page(p):
+    cards = "".join(f'''<a class="offer-card rv d{i % 3}" href="{p.href("/offers/" + o["slug"] + "/")}" style="--bg:{COL[o["color"]][0]}">
+<span class="eyebrow">{E(OFFERS_SEASON.rstrip("s"))}</span><h2>{E(o["name"])}</h2><p class="deal">{E(o["deal"])}</p><p>{E(o["text"])}</p>
+<span class="btn b-ink">See the offer <span class="arr">→</span></span></a>''' for i, o in enumerate(OFFERS))
+    return phero(p, "Offers", f'{E(OFFERS_SEASON.split()[0])} <span class="c-or">offers</span> for e-commerce brands.',
+                 ["Limited-time packages to get your brand seen and selling. Pick the one that fits where you are."],
+                 [("Home", "/"), ("Offers", "/offers/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
+<p style="margin-top:26px;color:var(--muted)">Not sure which fits? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Tell us about your brand <span>→</span></a></p></div></section>'''
+
 # =================================================================== FAQ / LEGAL / 404
 def faq_page(p):
     return phero(p, "FAQ", 'Questions, <span class="c-or">answered.</span>', ["Everything you need to know about working with Artlify."], [("Home", "/"), ("FAQ", "/faq/")], decos=(8, 3, 5)) + f'''
@@ -787,8 +799,8 @@ def e404(p):
 def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "src"), OUT)
-    write("/", "Artlify | Marketing Agency for Coaches & Growing Brands",
-          "Artlify is a full-service marketing agency for coaches and brands: social media, content, copywriting, paid ads, funnels and marketing automation.",
+    write("/", "Artlify | E-commerce Marketing Agency: Social Media, Ads & Funnels",
+          "Artlify is a full-service marketing agency for e-commerce brands: social media, content, paid ads, email, funnels and automation that turn followers into sales.",
           home, "home", [faq_schema(FAQS[:5])] if False else [], priority="1.0", preload_img="img/team-smiling-720.webp")
     write("/services/", "Marketing Services | Social, Content, Ads & Funnels | Artlify",
           "Explore Artlify’s marketing services: social media, content strategy and creation, copywriting, paid ads, influencer marketing, funnels and automation.",
@@ -812,6 +824,11 @@ def build():
     write("/work-with-us/", "Work With Us | Get a Marketing Proposal | Artlify",
           "Tell Artlify about your business and goals. Enquire about social media management, content, paid ads, funnels, automation or a full growth partnership.",
           wwu, "", [crumbs_schema([("Home", "/"), ("Work With Us", "/work-with-us/")])], priority="0.9")
+    if OFFERS:
+        write("/offers/", f"{OFFERS_SEASON.title()} | Marketing Packages for E-commerce Brands | Artlify",
+              "Current Artlify offers for e-commerce brands: " + "; ".join(o["name"] + " (" + o["deal"] + ")" for o in OFFERS) + ".",
+              offers_page, "", [crumbs_schema([("Home", "/"), ("Offers", "/offers/")])], priority="0.8")
+        for o in OFFERS: PAGES.append(("/offers/" + o["slug"] + "/", "0.8", SITE["updated"]))
     write("/faq/", "FAQ | Working With Artlify Marketing Agency",
           "Answers to common questions about Artlify: services, who we work with, pricing, ad spend, timelines and how to get started.",
           faq_page, "", [crumbs_schema([("Home", "/"), ("FAQ", "/faq/")]), faq_schema(FAQS)], priority="0.6")
