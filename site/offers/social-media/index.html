@@ -444,7 +444,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Bio, highlights and link refresh</li>
         <li>Monthly report</li>
       </ul>
-      <a class="btn btn-ink" data-go href="https://link.apisystem.tech/widget/survey/Ba3FJdXm5GXtlXpDepD2?ref=landing&amp;package=Storefront">Get Storefront</a>
+      <a class="btn btn-ink" data-go data-upfront="https://buy.stripe.com/28E7sL3Er0Oze4p0kbaIM01" data-monthly="https://buy.stripe.com/aFadR92AneFp4tP8QHaIM00" href="https://buy.stripe.com/28E7sL3Er0Oze4p0kbaIM01">Get Storefront</a>
     </article>
     <article class="plan star" data-plan="best" data-up="500" data-mo="700">
       <span class="badge">Most popular</span>
@@ -463,7 +463,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Comment replies, Monday to Friday</li>
         <li>Monthly report and strategy note</li>
       </ul>
-      <a class="btn btn-or" data-go href="https://link.apisystem.tech/widget/survey/Ba3FJdXm5GXtlXpDepD2?ref=landing&amp;package=Spotlight">Get Spotlight</a>
+      <a class="btn btn-or" data-go data-upfront="https://buy.stripe.com/9B614ndf17cX0dzd6XaIM03" data-monthly="https://buy.stripe.com/00wdR9df1eFp2lH9ULaIM02" href="https://buy.stripe.com/9B614ndf17cX0dzd6XaIM03">Get Spotlight</a>
     </article>
     <article class="plan" data-plan="sold" data-up="700" data-mo="1000">
       <h3>Flagship</h3>
@@ -480,7 +480,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Monthly 30-minute strategy call</li>
         <li>Report with traffic and sales from social</li>
       </ul>
-      <a class="btn btn-ink" data-go href="https://link.apisystem.tech/widget/survey/Ba3FJdXm5GXtlXpDepD2?ref=landing&amp;package=Flagship">Get Flagship</a>
+      <a class="btn btn-ink" data-go data-upfront="https://buy.stripe.com/bJe3cv6QDfJt2lH7MDaIM05" data-monthly="https://buy.stripe.com/28E28r2Anap9d0l3wnaIM04" href="https://buy.stripe.com/bJe3cv6QDfJt2lH7MDaIM05">Get Flagship</a>
     </article>
   </div>
   <p class="hook"><strong>Same price, bigger package.</strong> <span data-hook>$500 a month gets you Storefront billed monthly, or Spotlight when you pay 3 months upfront.</span></p>
@@ -697,9 +697,9 @@ var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put 
       p.querySelector('[data-p]').textContent=f(now);
       p.querySelector('[data-was]').textContent=mode==='upfront'?f(mo):'';
       p.querySelector('[data-bl]').textContent=mode==='upfront'
-        ?'Pay '+f(up*3)+' today for 3 months. You save '+f((mo-up)*3)+'.'
-        :'Billed monthly. Pay 3 months upfront to save '+f((mo-up)*3)+'.';
-      var a=p.querySelector('[data-go]'),u=new URL(a.href);u.searchParams.set('billing',mode);if(on)u.searchParams.set('offer','christmas-upfront');else u.searchParams.delete('offer');a.href=u.toString();
+        ?'Pay '+f(up*3)+' today for 3 months. You save '+f((mo-up)*3)+'. Renews every 3 months, cancel anytime.'
+        :'Billed monthly, cancel anytime. Pay 3 months upfront to save '+f((mo-up)*3)+'.';
+      var a=p.querySelector('[data-go]');a.href=a.dataset[mode];
     });
   }
   var hp=null;
