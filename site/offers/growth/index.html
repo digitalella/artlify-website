@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the machine that grows your brand | Artlify</title>
+<meta name="claude:search" content="Christmas landing page for Artlify's full-stack marketing packages for e-commerce brands, from $5,000 a month. Visitors watch a client video, check where their growth is leaking, switch between Bella Books and Onyi Africa case studies, compare three packages with a first-month holiday discount and countdown, then book a free call. Dark brand styling with falling snow.">
+<meta name="description" content="Social media, ads, email and funnels run as one system for e-commerce brands. Christmas offer: 20% off your first month.">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:"Lost Sarafin";src:url(/assets/fonts/lost-sarafin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+:root{
+  --cream:#F1EAD8;--cream2:#E6DFCE;--paper:#FBF7EE;--orange:#DF8919;--orange-d:#C47612;--gold:#F0B83D;
+  --lemon:#F1D631;--teal:#3A796E;--teal-d:#2D6156;--sage:#B5CCBA;--peach:#E9A179;
+  --ink:#1C1913;--ink2:#3A352C;--muted:#6E665A;--line:#D7CDB7;
+  --disp:"Lost Sarafin",Georgia,serif;--sans:"Garute",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;--pad:clamp(18px,4.6vw,48px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+::selection{background:var(--orange);color:var(--cream)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.03;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6.6vw,88px)}
+h2{font-size:clamp(34px,4.6vw,60px);max-width:18ch}
+h3{font-size:clamp(24px,2.2vw,30px);line-height:1.1}
+p{max-width:62ch}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);margin-top:22px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.sec-head p{color:var(--ink2)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(241,234,216,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--disp);font-size:30px;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--orange)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16.5px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:var(--ink2)}
+.btn-or{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn-or:hover{background:var(--gold);border-color:var(--gold)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.reassure{font-size:14.5px;color:var(--muted);margin-top:14px}
+
+/* proof ledger */
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.ledger div{padding:22px 20px 26px 0;border-right:1px solid var(--line);margin-right:20px}
+.ledger div:last-child{border-right:0;margin-right:0}
+.ledger strong{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.05}
+.ledger span{display:block;font-size:15px;color:var(--ink2);margin-top:8px}
+@media(max-width:820px){.ledger{grid-template-columns:1fr 1fr}.ledger div:nth-child(2){border-right:0;margin-right:0}.ledger div{border-bottom:1px solid var(--line)}}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--paper);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.review blockquote{font-size:17.5px;line-height:1.55}
+.review .stars{color:var(--orange);letter-spacing:2px;font-size:15px}
+.review cite{font-style:normal;font-size:14.5px;color:var(--muted);margin-top:auto}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* video */
+.video{position:relative;border-radius:22px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:transform .2s}
+.video button:hover .play,.video button:focus-visible .play{transform:scale(1.08)}
+.video .play::after{content:"";border-left:22px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.video .vcap{position:absolute;left:20px;bottom:18px;right:20px;color:var(--cream);font-weight:600;font-size:15.5px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* faq */
+.faq{border-top:2px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--disp);font-size:30px;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink2)}
+
+/* final cta */
+.final{background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(44px,7vw,88px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.final h2{color:var(--cream)}
+.final p{color:#D9D0BC}
+.final .btn-or{margin-top:6px}
+@media(max-width:820px){.final{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;font-size:14.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* hero entrance: one orchestrated moment */
+.in{opacity:0;transform:translateY(14px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+@keyframes in{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* christmas offer */
+.xbar{position:relative;z-index:30;background:var(--teal-d);color:var(--cream);font-size:15px}
+.xbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;min-height:48px;padding-top:8px;padding-bottom:8px;text-align:center}
+.xbar b{font-weight:600}
+.xbar a{color:var(--gold);font-weight:600;text-underline-offset:3px}
+.cd{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.cd span{background:rgba(241,234,216,.14);border-radius:8px;padding:2px 8px;min-width:44px;text-align:center}
+.cd small{font-size:11.5px;opacity:.75;margin-left:2px}
+.cd-big{display:flex;gap:10px;margin-top:22px;font-variant-numeric:tabular-nums}
+.cd-big div{background:rgba(241,234,216,.1);border:1px solid rgba(241,234,216,.18);border-radius:14px;padding:10px 12px;min-width:68px;text-align:center}
+.cd-big b{display:block;font-family:var(--disp);font-weight:400;font-size:34px;line-height:1}
+.cd-big span{font-size:12.5px;opacity:.75}
+.was{text-decoration:line-through;opacity:.55;font-size:.55em;margin-left:8px;font-family:var(--sans)}
+.xtag{display:inline-block;background:var(--orange);color:var(--ink);font-weight:600;font-size:13.5px;border-radius:999px;padding:4px 12px;margin-top:10px}
+.xmas-off .xonly{display:none!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+.xoff{display:none}.xmas-off .xoff{display:inline}
+/* festive details */
+.logo{position:relative;display:inline-block}
+.logo .hat{position:absolute;left:-9px;top:-16px;width:34px;height:30px;transform:rotate(-18deg);pointer-events:none}
+.lights{position:relative;z-index:21;height:26px;margin-top:-1px;overflow:hidden}
+.lights svg{display:block;width:100%;height:26px}
+.lights .b{animation:tw 2.4s ease-in-out infinite}
+.lights .b:nth-of-type(3n){animation-delay:.8s}.lights .b:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.xbar .flk{width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:6px}
+.gift{position:absolute;top:18px;right:-8px;transform:rotate(8deg);background:var(--orange);color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.15;padding:8px 14px 8px 22px;border-radius:6px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 6px 14px -8px rgba(0,0,0,.4);text-align:center}
+.gift::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--paper)}
+.plan.star .gift{background:var(--gold)}
+.final{position:relative}
+.final::before{content:"";position:absolute;left:18px;right:18px;top:-17px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C8 8.3 28 8.3 36 18 C44 10.1 66 10.1 74 18 C82 9.1 94 9.1 102 18 C110 11.8 123 11.8 131 18 C139 8.5 150 8.5 158 18 C166 13.8 182 13.8 190 18 C198 11.5 221 11.5 229 18 C237 13.5 254 13.5 262 18 C270 13.6 293 13.6 301 18 C309 13.3 337 13.3 345 18 C353 10.2 370 10.2 378 18 C386 8.3 392 8.3 400 18 L400 20 L360 20 L337 20 L314 20 L306 20 C306 25.9 296 25.9 296 20 L288 20 L263 20 L224 20 L216 20 C216 28.4 206 28.4 206 20 L197 20 L188 20 C188 28.3 178 28.3 178 20 L169 20 L145 20 L130 20 C130 29.1 120 29.1 120 20 L104 20 L69 20 L33 20 L22 20 C22 26.5 12 26.5 12 20 L0 20 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.xmas-off .final::before{display:none}
+html:not(.xmas-off) .plan h3{padding-right:88px}
+.sndbtn{position:fixed;left:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.sndbtn.show{display:grid}
+.sndbtn svg{width:22px;height:22px}
+.sndbtn[aria-pressed="false"]{background:var(--cream);opacity:.85}
+.sndbtn[aria-pressed="false"] .wave{display:none}
+.sndbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+body{background:var(--ink);color:var(--cream)}
+.top{background:rgba(28,25,19,.9)}
+.top.scrolled{border-color:#3A352C}
+.btn-line{color:var(--cream);border-color:var(--cream)}
+.btn-line:hover{background:var(--cream);color:var(--ink)}
+.lede,.sec-head p{color:#D9D0BC}
+.muted{color:#B3A894}
+.light{background:var(--cream);color:var(--ink)}
+.paper{background:var(--paper);color:var(--ink)}
+.light .lede,.light .sec-head p,.paper .lede,.paper .sec-head p{color:var(--ink2)}
+.light .muted,.paper .muted{color:var(--muted)}
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);max-width:14ch}
+.hero .video{aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center}
+.under{margin-top:18px;font-size:15.5px;color:#B3A894}
+.under b{color:var(--gold);font-weight:600}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.dark-ledger{border-top-color:var(--cream)}
+.dark-ledger div{border-color:#3A352C}
+.dark-ledger span{color:#D9D0BC}
+.dark-ledger strong{color:var(--gold)}
+
+/* leak checker */
+.leaks{display:grid;gap:12px;max-width:900px}
+.leak{border:1.5px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
+.leak button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;padding:18px 22px;font-size:18px;font-weight:500}
+.leak button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.leak i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:15px}
+.leak[data-on] {border-color:var(--orange)}
+.leak[data-on] i{background:var(--orange);border-color:var(--orange)}
+.leak[data-on] i::after{content:"✓"}
+.leak p{display:none;padding:0 22px 20px 60px;color:var(--teal-d);font-size:16.5px;max-width:none}
+.leak[data-on] p{display:block}
+.leakline{margin-top:24px;min-height:44px;font-family:var(--disp);font-size:clamp(24px,2.6vw,32px);line-height:1.15;max-width:32ch}
+
+/* loop */
+.system{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.system svg{width:100%;height:auto;max-width:500px;margin:0 auto}
+@media(max-width:860px){.system{grid-template-columns:1fr}}
+.spin{transform-origin:260px 260px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* case tabs */
+.tabs{display:inline-flex;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-bottom:30px}
+.tabs button{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:600;font-size:16px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+.tabs button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px)}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(28px,3vw,40px);margin-bottom:12px}
+.panel h4{margin:20px 0 4px}
+.panel p{color:var(--ink2)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.nums div{border-top:2px solid var(--ink);padding-top:10px}
+.nums strong{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.05}
+.nums span{font-size:15px;color:var(--ink2)}
+.shots{display:grid;gap:16px;align-self:start}
+.shots img{border-radius:16px;border:2px solid var(--ink);background:#fff}
+.shots .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots .duo img{aspect-ratio:358/560;object-fit:cover;object-position:top}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+
+
+.receipts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.receipts figure{background:var(--paper);border-radius:20px;padding:16px;display:grid;gap:12px}
+.receipts img{border-radius:12px;border:1.5px solid var(--line);background:#fff;width:100%;max-height:420px;object-fit:contain}
+.receipts figcaption{font-size:15.5px;color:var(--ink2)}
+.receipts b{color:var(--ink)}
+@media(max-width:820px){.receipts{grid-template-columns:1fr}}
+
+.mail{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}
+.mail figure{display:grid;gap:10px}
+.mail img{width:100%;border-radius:16px;background:#151a19}
+.mail figcaption{font-size:15.5px;color:var(--ink2)}
+.mail b{color:var(--ink)}
+.mail .stack{display:grid;gap:20px}
+.mail .stack figure img{max-height:330px;object-fit:contain;object-position:left}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.mail{grid-template-columns:1fr}}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--cream);color:var(--ink);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column}
+.plan.star{background:var(--orange)}
+.plan .badge{position:absolute;top:-14px;left:28px;background:var(--ink);color:var(--cream);font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:32px}
+.plan .for{margin-top:8px;font-size:15.5px;color:var(--ink2)}
+.price{margin:22px 0 2px;display:flex;align-items:baseline;gap:6px}
+.price b{font-family:var(--disp);font-weight:400;font-size:54px;line-height:1}
+.first{font-weight:600;font-size:15px;background:var(--ink);color:var(--gold);border-radius:10px;padding:8px 12px;margin-top:10px;display:inline-block}
+.plan ul{list-style:none;margin:20px 0 28px;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.plan li{padding-left:26px;position:relative;color:var(--ink2)}
+.plan.star li{color:var(--ink)}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg)}
+.plan li.plus{font-weight:600;color:var(--ink);padding-left:0}
+.plan li.plus::before{display:none}
+.plan .btn{margin-top:auto;width:100%}
+.terms{margin-top:22px;color:#B3A894;font-size:15px}
+@media(max-width:960px){.plans{grid-template-columns:1fr}}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fit div{border-radius:22px;padding:30px}
+.fit .yes{background:var(--sage);color:var(--ink)}
+.fit .no{border:2px solid #3A352C}
+.fit h3{margin-bottom:16px}
+.fit ul{list-style:none;display:grid;gap:10px}
+.fit li{padding-left:24px;position:relative}
+.fit .yes li::before{content:"✓";position:absolute;left:0;font-weight:600;color:var(--teal-d)}
+.fit .no li::before{content:"×";position:absolute;left:2px;color:var(--peach)}
+.fit .no a{color:var(--gold)}
+@media(max-width:820px){.fit{grid-template-columns:1fr}}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);font-family:var(--disp);font-size:44px;line-height:1;color:var(--orange);display:block;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps span{color:var(--ink2);font-size:16px}
+.steps em{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.review{background:#2A261E;color:var(--cream)}
+.review cite{color:#B3A894}
+.faq{border-top-color:var(--cream)}
+.faq details{border-color:#3A352C}
+.faq details p{color:#D9D0BC}
+.faq a{color:var(--gold)}
+.final{background:var(--orange);color:var(--ink)}
+.final h2{color:var(--ink)}
+.final .lede{color:var(--ink2)}
+.final .cd-big div{background:rgba(28,25,19,.08);border-color:rgba(28,25,19,.2)}
+footer{color:#B3A894}
+footer a:hover{color:var(--cream)}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="xbar xonly"><div class="wrap">
+  <span><b>Christmas offer:</b> 20% off your first month.</span>
+  <span class="cd" data-cd aria-label="Time left"><span><b data-u="d">0</b><small>d</small></span><span><b data-u="h">00</b><small>h</small></span><span><b data-u="m">00</b><small>m</small></span><span><b data-u="s">00</b><small>s</small></span></span>
+  <a href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;source=growth-bar&amp;offer=christmas20">Book a free call</a>
+</div></div>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="https://artlifyagency.com" aria-label="Artlify home">Artlify<span>.</span></a>
+  <a class="btn btn-or btn-sm" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;source=growth-header">Book a free call</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="in d1">You built a brand people buy. Now let's build the machine that grows it.</h1>
+    <p class="lede in d2">You're tired of great months followed by quiet ones. Of paying five people who never talk to each other. Of growth that only happens when you're online. We run your social media, ads, email and funnels as one system, so growth stops depending on you.</p>
+    <div class="ctas in d3">
+      <a class="btn btn-or" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;source=growth-hero">Book a free call</a>
+      <a class="btn btn-line" href="#proof">See the proof</a>
+    </div>
+    <p class="under in d3">From $5,000 a month<span class="xonly">. <b>20% off your first month</b> if you start before 31 December</span>.</p>
+  </div>
+  <div class="video in d4">
+    <button type="button" data-yt="-pIeQSBXqBU" aria-label="Play Bella Oloha's video testimonial">
+      <img src="/assets/img/work/bella-video-poster.webp" alt="" width="470" height="835">
+      <span class="play" aria-hidden="true"></span>
+      <span class="vcap">Bella Books: ₦123.77M in sales in 6 months. Hear it from Bella.</span>
+    </button>
+  </div>
+</div></section>
+
+<section class="wrap" aria-label="Results" style="padding-bottom:clamp(56px,8vw,96px)">
+  <div class="ledger dark-ledger">
+    <div><strong>$500K+</strong><span>Revenue generated for the brands we've worked with</span></div>
+    <div><strong>₦123.77M</strong><span>In sales for Bella Books in 6 months, up 118%</span></div>
+    <div><strong>$942 → $18.9K</strong><span>Our best Onyi Africa campaign: 20× return on ad spend (Meta-reported)</span></div>
+    <div><strong>₦97.5M</strong><span>Earned through email for one client in under a year</span></div>
+  </div>
+</section>
+
+<section class="sec light"><div class="wrap">
+  <div class="sec-head"><h2>Where is your growth leaking?</h2><p>Tap everything that's true for your brand right now.</p></div>
+  <div class="leaks" id="leaks">
+    <div class="leak"><button type="button" aria-expanded="false"><i></i>Your ads and your content tell different stories.</button><p>One team writes both, so every ad sounds like your brand and every post warms up a buyer.</p></div>
+    <div class="leak"><button type="button" aria-expanded="false"><i></i>Customers buy once and never come back.</button><p>Post-purchase and win-back emails bring them back. 85% of Onyi Africa's email revenue now comes from automations.</p></div>
+    <div class="leak"><button type="button" aria-expanded="false"><i></i>You don't really know what each sale costs you.</button><p>Proper tracking, and a weekly report built on your store's real numbers, not just what Meta says.</p></div>
+    <div class="leak"><button type="button" aria-expanded="false"><i></i>Your best months only happen when you're pushing.</button><p>Campaigns, email flows and content run on a plan, whether you're online or not.</p></div>
+    <div class="leak"><button type="button" aria-expanded="false"><i></i>You've spent on ads with little to show for it.</button><p>We test small, scale what sells and cut what doesn't. Our best Onyi Africa campaign turned $942 into $18,916 (Meta-reported).</p></div>
+  </div>
+  <p class="leakline" id="leakline" aria-live="polite"></p>
+</div></section>
+
+<section class="sec light" style="padding-top:0"><div class="wrap system">
+  <div>
+    <h2>Most brands have marketing. Few have a system.</h2>
+    <p class="lede">When social, ads and email are run by different people, they pull in different directions and you pay for all of it. We run them together, so each one feeds the next and every naira and dollar works twice.</p>
+  </div>
+  <svg viewBox="0 0 520 520" role="img" aria-label="The Artlify growth loop: content feeds ads, ads feed email, email drives repeat sales, and repeat sales feed content.">
+    <circle cx="260" cy="260" r="180" fill="none" stroke="#D7CDB7" stroke-width="2"/>
+    <g class="spin"><circle cx="260" cy="260" r="180" fill="none" stroke="#DF8919" stroke-width="4" stroke-dasharray="70 1061" stroke-linecap="round"/></g>
+    <g font-family="Garute,system-ui,sans-serif" font-weight="600" font-size="19" text-anchor="middle" fill="#1C1913">
+      <circle cx="260" cy="80" r="62" fill="#F0B83D"/><text x="260" y="87">Content</text>
+      <circle cx="440" cy="260" r="62" fill="#B5CCBA"/><text x="440" y="267">Ads</text>
+      <circle cx="260" cy="440" r="62" fill="#E9A179"/><text x="260" y="447">Email</text>
+      <circle cx="80" cy="260" r="62" fill="#F1D631"/><text x="80" y="253">Repeat</text><text x="80" y="276">sales</text>
+    </g>
+    <g fill="#1C1913"><path d="M372 132 l14 -4 -4 14z"/><path d="M388 372 l4 14 -14 -4z"/><path d="M148 388 l-14 4 4 -14z"/><path d="M132 148 l-4 -14 14 4z"/></g>
+    <text x="260" y="252" text-anchor="middle" font-family="Lost Sarafin,Georgia,serif" font-size="34" fill="#1C1913">One team.</text>
+    <text x="260" y="292" text-anchor="middle" font-family="Lost Sarafin,Georgia,serif" font-size="34" fill="#1C1913">One plan.</text>
+  </svg>
+</div></section>
+
+<section class="sec paper" id="proof"><div class="wrap">
+  <div class="sec-head"><h2>Don't take our word for it. Take the numbers.</h2><p>Three businesses, three different starting points, one system.</p></div>
+  <div class="tabs" role="tablist" aria-label="Case studies">
+    <button type="button" role="tab" id="t-bella" aria-controls="p-bella" aria-selected="true">Bella Books</button>
+    <button type="button" role="tab" id="t-onyi" aria-controls="p-onyi" aria-selected="false" tabindex="-1">Onyi Africa</button>
+    <button type="button" role="tab" id="t-coach" aria-controls="p-coach" aria-selected="false" tabindex="-1">Coach for Success</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p-bella" aria-labelledby="t-bella">
+    <div>
+      <h3>A stalling bookstore became a ₦123M business in 6 months.</h3>
+      <h4>Where they were</h4><p>Sales were stalling. Limited visibility, ads that weren't converting, a store with weak tracking, generic offers and an email list nobody was using.</p>
+      <h4>What we did</h4><p>Repositioned the brand, restructured offers and pricing, moved the store to Shopify with proper tracking, and set up email. Then we ran Meta ads, brand campaigns and a full email system together.</p>
+      <div class="nums">
+        <div><strong>₦123.77M</strong><span>In sales, Dec 2025 to May 2026</span></div>
+        <div><strong>+118%</strong><span>Sales on the previous period</span></div>
+        <div><strong>+169%</strong><span>Orders, to 2,814</span></div>
+        <div><strong>2×</strong><span>Instagram, 43K to 86.2K</span></div>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="/assets/img/work/bella-shopify.webp" alt="Bella Books Shopify dashboard: NGN 123.77M total sales, up 118%, 2,814 orders, up 169%" width="1200" height="436" loading="lazy">
+      <div class="duo"><img src="/assets/img/work/bella-before.webp" alt="Bella Books Instagram before, 43K followers" width="358" height="778" loading="lazy"><img src="/assets/img/work/bella-after.webp" alt="Bella Books Instagram after, 86.2K followers" width="358" height="648" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-onyi" aria-labelledby="t-onyi" hidden>
+    <div>
+      <h3>We bet our own money first.</h3>
+      <h4>Where we started</h4><p>Onyi Africa is our in-house fashion brand. We started from zero: no brand recognition, no marketing system and no funnel. If our playbook didn't work for us, we had no business selling it to you.</p>
+      <h4>What we did</h4><p>Defined exactly who the brand is for, then built one system across content, social, ads, email and Shopify, where content feeds ads, ads feed email, and email drives repeat sales.</p>
+      <div class="nums">
+        <div><strong>$20.6K</strong><span>Shopify sales from 162 orders</span></div>
+        <div><strong>Up to 20×</strong><span>Return on ad spend, top Meta campaigns*</span></div>
+        <div><strong>300 → 5.1K</strong><span>Instagram followers</span></div>
+        <div><strong>85%</strong><span>Of email revenue from automations</span></div>
+      </div>
+      <p class="note">*Meta-reported.</p>
+    </div>
+    <div class="shots">
+      <img src="/assets/img/work/onyi-shopify.webp" alt="Onyi Africa Shopify: $20,663.15 total sales from 162 orders" width="1200" height="671" loading="lazy">
+      <div class="duo"><img src="/assets/img/work/onyi-before.webp" alt="Onyi Africa Instagram before, 300 followers" width="358" height="700" loading="lazy"><img src="/assets/img/work/onyi-after.webp" alt="Onyi Africa Instagram after, 5,105 followers" width="358" height="742" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-coach" aria-labelledby="t-coach" hidden>
+    <div>
+      <h3>From no qualified leads to five $5,000 clients.</h3>
+      <h4>Where she was</h4><p>An executive leadership coach who wasn't attracting qualified leads, with social media that wasn't set up to turn followers into clients.</p>
+      <h4>What we did</h4><p>Built her content strategy and content pillars, then a full funnel: ad creative direction, a sales landing page, lead nurturing and the email copy that converts, plus webinar campaign videos.</p>
+      <div class="nums">
+        <div><strong>5</strong><span>New clients for a $5,000 programme</span></div>
+        <div><strong>+43%</strong><span>Instagram followers, 759 to 1,087</span></div>
+      </div>
+      <p class="note">The same funnel system we build for e-commerce brands: content, ads, a landing page and email working together.</p>
+    </div>
+    <div class="shots">
+      <div class="duo"><img src="/assets/img/work/sarah-before.webp" alt="Coach for Success Instagram before, 759 followers" width="358" height="782" loading="lazy"><img src="/assets/img/work/sarah-after.webp" alt="Coach for Success Instagram after, 1,087 followers" width="358" height="222" loading="lazy" style="object-fit:contain"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec light" id="receipts"><div class="wrap">
+  <div class="sec-head"><h2>The receipts.</h2><p>Screenshots straight from the Shopify, Meta and Omnisend dashboards.</p></div>
+  <div class="receipts">
+    <figure><img src="/assets/img/work/bella-shopify.webp" alt="Bella Books Shopify: NGN 123.77M total sales, up 118%, 2,814 orders, up 169%" width="1200" height="436" loading="lazy"><figcaption><b>Bella Books, Shopify.</b> ₦123.77M in sales, Dec 2025 to May 2026, up 118%.</figcaption></figure>
+    <figure><img src="/assets/img/work/onyi-shopify.webp" alt="Onyi Africa Shopify: $20,663.15 total sales from 162 orders" width="1200" height="671" loading="lazy"><figcaption><b>Onyi Africa, Shopify.</b> $20,663 in sales from 162 orders.</figcaption></figure>
+    <figure><img src="/assets/img/work/onyi-meta-ads.webp" alt="Onyi Africa Meta Ads: campaigns with ROAS from 4.37 to 20.08; $942.14 spent returned $18,915.99" width="1200" height="694" loading="lazy"><figcaption><b>Onyi Africa, Meta Ads.</b> $942 spent, $18,916 back: 20× ROAS (Meta-reported).</figcaption></figure>
+    <figure><img src="/assets/img/work/onyi-omnisend.webp" alt="Onyi Africa Omnisend: $4,314.49 revenue from email, 85% from automations" width="648" height="810" loading="lazy"><figcaption><b>Onyi Africa, Omnisend.</b> $4,314 from email, 85% of it from automations.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec paper" id="email"><div class="wrap">
+  <div class="sec-head"><h2>Email that sells while you sleep.</h2><p>The part most brands ignore. Straight from our clients' Omnisend dashboards.</p></div>
+  <div class="mail">
+    <figure class="tall"><img src="/assets/img/work/email-year.webp" alt="Omnisend dashboard: NGN 97.5M revenue from email, up 93.2%, 2,017 orders; NGN 78.7M from automations" width="1052" height="1528" loading="lazy"><figcaption><b>₦97.5M from email in under a year.</b> 2,017 orders, ₦78.7M of it from automations that run on their own.</figcaption></figure>
+    <div class="stack">
+      <figure><img src="/assets/img/work/email-bfcm.webp" alt="Omnisend dashboard for Nov 26 to Dec 4 2026: NGN 11.1M revenue, up 91.6%, 241 orders" width="1400" height="684" loading="lazy"><figcaption><b>₦11.1M in 9 days</b> over Black Friday, up 91.6%.</figcaption></figure>
+      <figure><img src="/assets/img/work/email-usd.webp" alt="Omnisend dashboard: $7,719.12 revenue from email, 70 orders; $6,604.77 from automations" width="842" height="802" loading="lazy"><figcaption><b>$7,719 from email</b> for a store selling in dollars, 86% from automations.</figcaption></figure>
+      <div class="duo2"><img src="/assets/img/work/email-subs.webp" alt="10.8K email subscribers" width="514" height="225" loading="lazy"><img src="/assets/img/work/email-contacts.webp" alt="36.2K total contacts" width="406" height="235" loading="lazy"></div>
+      <p class="note">A list of 36,200 contacts and 10,800 subscribers, built from zero.</p>
+    </div>
+  </div>
+</div></section>
+
+
+
+<section class="sec" id="packages"><div class="wrap">
+  <div class="sec-head"><h2>Three ways to scale.</h2><p class="lede">Every package includes our Flagship social media package. You pay ad spend straight to the platforms, so every dollar goes into your ads.</p></div>
+  <div class="plans">
+    <article class="plan" data-fee="5000">
+      <h3>Growth Engine</h3>
+      <p class="for">For brands ready to add paid ads to strong social media.</p>
+      <p class="price"><b>$5,000</b><span>/month</span></p>
+      <span class="first xonly" data-first></span>
+      <ul>
+        <li class="plus">Everything in Flagship social media, plus:</li>
+        <li>Meta ads: strategy, setup, testing and daily optimisation</li>
+        <li>10 ad creatives a month, statics and video</li>
+        <li>Welcome, abandoned cart and post-purchase emails</li>
+        <li>4 email campaigns a month</li>
+        <li>Marketing strategy and monthly growth plan</li>
+        <li>Calls every 2 weeks, monthly report</li>
+      </ul>
+      <a class="btn btn-ink" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;package=Growth%20Engine">Get Growth Engine</a>
+    </article>
+    <article class="plan star" data-fee="7500">
+      <span class="badge">Most popular</span>
+      <h3>Full Stack</h3>
+      <p class="for">For brands scaling across several channels.</p>
+      <p class="price"><b>$7,500</b><span>/month</span></p>
+      <span class="first xonly" data-first></span>
+      <ul>
+        <li class="plus">Everything in Growth Engine, plus:</li>
+        <li>Google and TikTok ads, alongside Meta</li>
+        <li>16 ad creatives a month, plus 4 creator (UGC) videos</li>
+        <li>SMS, and 8 email campaigns a month</li>
+        <li>1 landing or product page improvement a month</li>
+        <li>Launch and sales calendar</li>
+        <li>Weekly call and weekly report</li>
+      </ul>
+      <a class="btn btn-ink" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;package=Full%20Stack">Get Full Stack</a>
+    </article>
+    <article class="plan" data-fee="10000">
+      <h3>Category Leader</h3>
+      <p class="for">For brands that want to own their category.</p>
+      <p class="price"><b>$10,000</b><span>/month</span></p>
+      <span class="first xonly" data-first></span>
+      <ul>
+        <li class="plus">Everything in Full Stack, plus:</li>
+        <li>Ads on every channel, with retargeting and creator ads</li>
+        <li>24 ad creatives a month, plus 8 creator videos</li>
+        <li>Full email lifecycle, segmentation and weekly campaigns</li>
+        <li>Full funnel build and ongoing conversion testing</li>
+        <li>Quarterly brand strategy and influencer campaigns</li>
+        <li>Dedicated strategist and live dashboard</li>
+      </ul>
+      <a class="btn btn-ink" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;package=Category%20Leader">Get Category Leader</a>
+    </article>
+  </div>
+  <p class="terms">Billed monthly, 3-month minimum, then 30 days' notice to cancel. You own your ad accounts, pages and every piece of content we create.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Is this right for you?</h2></div>
+  <div class="fit">
+    <div class="yes"><h3>It's for you if</h3><ul>
+      <li>You already sell online and customers love your products</li>
+      <li>You have a budget for ad spend on top of our fee</li>
+      <li>You're done juggling freelancers and want one team accountable for growth</li>
+      <li>You're ready to move fast on tests and new offers</li>
+    </ul></div>
+    <div class="no"><h3>It's not for you if</h3><ul>
+      <li>You haven't made your first sales yet</li>
+      <li>You want results without investing in ads</li>
+      <li>You only need social media. Our <a href="/offers/social-media/">social media packages</a> start at $300 a month.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sec light"><div class="wrap">
+  <div class="sec-head"><h2>From call to campaigns in 3 weeks.</h2></div>
+  <ol class="steps">
+    <li><b>Book</b><span>Pick a time that works for you and tell us a little about your brand.</span><em>2 minutes</em></li>
+    <li><b>Free call</b><span>We look at your numbers together and show you where the growth is hiding.</span><em>30 minutes</em></li>
+    <li><b>We build</b><span>Audit, strategy, tracking, email flows and your first ad creatives.</span><em>Weeks 1 to 3</em></li>
+    <li><b>You grow</b><span>Campaigns go live. We test, report and scale what sells.</span><em>Ads reviewed from day 30</em></li>
+  </ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>What it feels like to finally have a team.</h2><p>Verified 5-star client reviews.</p></div>
+  <div class="reviews">
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“She keeps me on top of my marketing game, even during times when I am overwhelmed. She has found a way to create a system to ensure that my marketing needs are exceeding my expectations!”</blockquote><cite>Social media and marketing strategy</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Working with Ella has been a game-changer for my brand. … She provides a clear, actionable roadmap that bridges the gap between where you are and where you want to be.”</blockquote><cite>Social media management and strategy</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“I would take every opportunity again to work with Omeh. She is amazing!”</blockquote><cite>Instagram sales and marketing</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Ella consistently exceeded the growth targets we set for her, and helped us gain thousands of new followers through a thoughtful, proactive approach. … We wouldn't be where we are today without her.”</blockquote><cite>Organic Instagram growth</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Ella is a great asset to the team. Her work is always well-developed, strategic and she accepts feedback to improve the overall product.”</blockquote><cite>Social media content creation</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Detail oriented, happy with the results. Good account growth. Will use again.”</blockquote><cite>Ongoing social media marketing</cite></figure>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions, answered.</h2></div>
+  <div class="faq">
+    <details><summary>What's the Christmas offer?</summary><p>20% off your first month on any package, for brands that sign before 31 December. After that, prices go back to normal.</p></details>
+    <details><summary>Is ad spend included?</summary><p>No. You pay ad spend directly to Meta, Google and TikTok, so every dollar goes into your ads. We'll recommend a budget on your free call.</p></details>
+    <details><summary>How soon will I see results?</summary><p>We review paid ads from around day 30 and social media from around day 90. You'll see what's working in your reports from the first month.</p></details>
+    <details><summary>Who owns the accounts and content?</summary><p>You do. Your ad accounts, pages and every piece of content stay yours. If you leave, you get the full folder and your strategy document.</p></details>
+    <details><summary>Can I start smaller?</summary><p>Yes. Our <a href="/offers/social-media/">social media packages</a> start at $300 a month, and you can upgrade any time.</p></details>
+  </div>
+</div></section>
+
+<section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+  <div class="final">
+    <div><h2>Start the new year with a growth system, not a guess.</h2><p class="lede">Book a free call. If we're a fit, you'll leave with a clear plan<span class="xonly">, and 20% off your first month</span>.</p>
+      <div class="cd-big xonly" data-cd aria-label="Time left on the Christmas offer"><div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">00</b><span>hours</span></div><div><b data-u="m">00</b><span>minutes</span></div><div><b data-u="s">00</b><span>seconds</span></div></div>
+    </div>
+    <div><a class="btn btn-ink" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;source=growth-footer">Book a free call</a><p class="reassure" style="color:var(--ink2)">Takes 2 minutes.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Artlify Agency</span>
+  <span><a href="mailto:admin@artlifyagency.com">admin@artlifyagency.com</a></span>
+  <span><a href="https://artlifyagency.com/privacy/">Privacy</a>&nbsp;&nbsp;<a href="https://artlifyagency.com/terms/">Terms</a></span>
+</div></footer>
+
+<script>
+/* Christmas offer: change these three lines to edit the offer */
+var OFFER_ENDS=new Date('2026-12-31T23:59:59+01:00'); /* 31 Dec, 11:59pm Lagos time */
+var DISCOUNT=0.20; /* 20% */
+var live=function(){return Date.now()<OFFER_ENDS.getTime()};
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  var ms=OFFER_ENDS.getTime()-Date.now();
+  if(ms<=0){document.documentElement.classList.add('xmas-off');if(window.onOfferEnd)window.onOfferEnd();return false}
+  var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  document.querySelectorAll('[data-cd]').forEach(function(el){
+    var v={d:d,h:pad(h),m:pad(m),s:pad(s)};
+    el.querySelectorAll('[data-u]').forEach(function(u){u.textContent=v[u.dataset.u]});
+  });
+  return true;
+}
+if(tick()){var cdTimer=setInterval(function(){if(!tick())clearInterval(cdTimer)},1000)}
+/* snow */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!live())return;
+  var c=document.getElementById('snow');if(!c)return;
+  var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),flakes=[];
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var n=Math.round(Math.min(80,W/15));
+  for(var i=0;i<n;i++){var big=Math.random()<.32;flakes.push({x:Math.random()*W,y:Math.random()*H,c:big,r:big?5+Math.random()*7:1.2+Math.random()*2.4,v:big?.45+Math.random()*.6:.35+Math.random()*.9,w:Math.random()*6.28,a:Math.random()*6.28,s:(Math.random()-.5)*.012,o:.6+Math.random()*.4})}
+  function crystal(f,col,lw){
+    x.save();x.translate(f.x,f.y);x.rotate(f.a);x.strokeStyle=col;x.lineWidth=lw;x.lineCap='round';x.beginPath();
+    for(var k=0;k<6;k++){x.rotate(Math.PI/3);var r=f.r;
+      x.moveTo(0,0);x.lineTo(0,-r);
+      x.moveTo(0,-r*.5);x.lineTo(-r*.28,-r*.72);x.moveTo(0,-r*.5);x.lineTo(r*.28,-r*.72);
+      x.moveTo(0,-r*.78);x.lineTo(-r*.16,-r*.92);x.moveTo(0,-r*.78);x.lineTo(r*.16,-r*.92);}
+    x.stroke();x.restore();
+  }
+  var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(draw)});
+  function draw(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];
+      f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.45;f.a+=f.s;
+      if(f.y>H+14){f.y=-14;f.x=Math.random()*W}
+      if(f.c){crystal(f,'rgba(28,25,19,.10)',3.2);crystal(f,'rgba(255,255,255,'+f.o+')',1.5)}
+      else{x.beginPath();x.arc(f.x,f.y,f.r+.8,0,6.283);x.fillStyle='rgba(28,25,19,.07)';x.fill();
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.o+')';x.fill();}
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+/* bella video */
+document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);
+})});
+/* header border */
+(function(){var t=document.getElementById('top');if(t)addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>8)},{passive:true})})();
+/* festive details */
+(function(){
+  if(!live())return;
+  var NS='http://www.w3.org/2000/svg';
+  /* santa hat on logo */
+  document.querySelectorAll('.logo').forEach(function(l){
+    l.insertAdjacentHTML('beforeend','<svg class="hat" viewBox="0 0 34 30" aria-hidden="true"><path d="M5 23C7 12 14 4 24 5c5 1 7 6 6 12-2-4-5-6-8-5 1 4 0 8-2 11z" fill="#C8312F"/><path d="M8 12c3-5 8-7 13-6" stroke="#9E2422" stroke-width="1.4" fill="none" opacity=".5"/><rect x="1" y="21" width="23" height="7" rx="3.5" fill="#FBF7EE"/><circle cx="30.5" cy="19" r="3.6" fill="#FBF7EE"/></svg>');
+  });
+  /* string of lights under the header */
+  var top=document.getElementById('top');
+  if(top){
+    var d=document.createElement('div');d.className='lights';d.setAttribute('aria-hidden','true');
+    top.insertAdjacentElement('afterend',d);
+    var cols=['#DF8919','#F0B83D','#3A796E','#E9A179','#C8312F','#F1D631'];
+    function lay(){
+      var w=d.clientWidth,n=Math.max(8,Math.round(w/56)),step=w/n,s='<svg viewBox="0 0 '+w+' 26" preserveAspectRatio="none"><path d="M0 4';
+      for(var i=0;i<n;i++){s+=' Q'+(i*step+step/2)+' 16 '+((i+1)*step)+' 4'}
+      s+='" stroke="#1C1913" stroke-width="1.2" fill="none" opacity=".55"/>';
+      for(var j=0;j<n;j++){var x=j*step+step/2,c=cols[j%cols.length];s+='<rect x="'+(x-2)+'" y="8" width="4" height="4" rx="1" fill="#3A352C"/><ellipse class="b" cx="'+x+'" cy="16" rx="4" ry="6" fill="'+c+'"/>'}
+      d.innerHTML=s+'</svg>';
+    }
+    lay();addEventListener('resize',lay);
+  }
+  /* snowflake icon in the bar */
+  var bar=document.querySelector('.xbar span');
+  if(bar)bar.insertAdjacentHTML('afterbegin','<svg class="flk" viewBox="-10 -10 20 20" aria-hidden="true"><g stroke="#F1EAD8" stroke-width="1.4" stroke-linecap="round"><path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5"/><path d="M-2.5-6.5 0-4 2.5-6.5M-2.5 6.5 0 4 2.5 6.5"/></g></svg>');
+  /* gift tags on packages */
+  document.querySelectorAll('.plan').forEach(function(p){
+    var t=document.createElement('span');t.className='gift';
+    t.innerHTML=p.hasAttribute('data-fee')?'20% off<br>first month':'Save $'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-US')+'<br>paid upfront';
+    p.appendChild(t);
+  });
+})();
+/* Christmas sound: plays once on the visitor's first tap or key press */
+var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put the file next to this page */
+(function(){
+  if(!live()||!(window.AudioContext||window.webkitAudioContext))return;
+  var ctx,master,muted=false,played=false;
+  var btn=document.createElement('button');btn.type='button';btn.className='sndbtn';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Christmas sounds on. Tap to mute.');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/><path class="wave" d="M2 8c.5-2 1.5-3.5 3-4.5M22 8c-.5-2-1.5-3.5-3-4.5"/></svg>';
+  document.body.appendChild(btn);
+  btn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;btn.setAttribute('aria-pressed',muted?'false':'true');btn.setAttribute('aria-label',muted?'Christmas sounds off. Tap to play.':'Christmas sounds on. Tap to mute.');
+    if(master)master.gain.setTargetAtTime(muted?0:.22,ctx.currentTime,.05);
+    if(!muted&&ctx&&ctx.currentTime>endAt)song();});
+  var endAt=0;
+  function bell(f,t,d){
+    var o=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(1,t+d);
+    m.connect(mg);mg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);
+    o.connect(g);g.connect(master);o.start(t);m.start(t);o.stop(t+d+.5);m.stop(t+d+.5);
+  }
+  function sleigh(t){
+    var n=Math.floor(ctx.sampleRate*.09),b=ctx.createBuffer(1,n,ctx.sampleRate),c=b.getChannelData(0);
+    for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.35;
+    s.connect(hp);hp.connect(g);g.connect(master);s.start(t);
+  }
+  /* Jingle Bells chorus (public domain melody), key of G */
+  var B=493.88,A=440,G=392,C=523.25,D=587.33;
+  var tune=[[B,1],[B,1],[B,2],[B,1],[B,1],[B,2],[B,1],[D,1],[G,1.5],[A,.5],[B,4],[C,1],[C,1],[C,1.5],[C,.5],[C,1],[B,1],[B,1],[B,.5],[B,.5],[B,1],[A,1],[A,1],[B,1],[A,2],[D,2]];
+  function song(){
+    var q=.27,t=ctx.currentTime+.08,beats=0;
+    tune.forEach(function(n){bell(n[0],t+beats*q,Math.max(.25,n[1]*q));beats+=n[1]});
+    for(var k=0;k<beats*2;k++)sleigh(t+k*q/2);
+    endAt=t+beats*q+.6;
+    if(LAUGH_URL){setTimeout(function(){if(muted)return;var a=new Audio(LAUGH_URL);a.volume=.7;a.play().catch(function(){})},(endAt-ctx.currentTime)*1000)}
+  }
+  /* iPhone/Safari only unlock audio on touchend or click, not pointerdown */
+  var EVS=['touchend','click','keydown'];
+  function go(){
+    if(played||!ctx||ctx.state!=='running')return;played=true;
+    EVS.forEach(function(ev){removeEventListener(ev,first,true)});
+    song();btn.classList.add('show');
+  }
+  function first(){
+    if(played)return;
+    try{
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* plays even with the iPhone on silent (iOS 17+) */
+      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);}
+      var k=ctx.createBufferSource();k.buffer=ctx.createBuffer(1,1,22050);k.connect(ctx.destination);k.start(0);
+      var p=ctx.resume?ctx.resume():null;
+      if(p&&p.then)p.then(go,function(){});
+      setTimeout(go,80);
+    }catch(e){}
+  }
+  EVS.forEach(function(ev){addEventListener(ev,first,true)});
+})();
+
+(function(){
+  /* leaks */
+  var lines=['','One leak. Money you already earned, walking out the door.','Two leaks. Imagine what your brand does once they\'re plugged.','Three leaks. You don\'t need more effort. You need a system.','Four leaks. This is exactly what we fix.','All five. Let\'s talk before another month slips past.'];
+  var ll=document.getElementById('leakline');
+  document.querySelectorAll('.leak button').forEach(function(b){b.addEventListener('click',function(){
+    var l=b.parentNode,on=l.hasAttribute('data-on');
+    if(on)l.removeAttribute('data-on');else l.setAttribute('data-on','');
+    b.setAttribute('aria-expanded',on?'false':'true');
+    ll.textContent=lines[document.querySelectorAll('.leak[data-on]').length];
+  })});
+  /* tabs */
+  var tabs=document.querySelectorAll('[role=tab]');
+  function sel(t){tabs.forEach(function(x){var s=x===t;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})});
+  /* first month price */
+  function first(){var on=live();document.querySelectorAll('[data-fee]').forEach(function(p){var f=+p.dataset.fee,el=p.querySelector('[data-first]');el.textContent=on?'First month $'+Math.round(f*(1-DISCOUNT)).toLocaleString('en-US')+'. You save $'+Math.round(f*DISCOUNT).toLocaleString('en-US')+'.':'';
+    var a=p.querySelector('a.btn'),u=new URL(a.href);if(on)u.searchParams.set('offer','christmas20');else u.searchParams.delete('offer');a.href=u.toString()})}
+  window.onOfferEnd=first;first();
+})();
+</script>
+</body>
+</html>

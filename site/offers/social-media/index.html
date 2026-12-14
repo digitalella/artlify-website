@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your products deserve to be seen | Artlify</title>
+<meta name="claude:search" content="Christmas landing page for Artlify's done-for-you social media packages for e-commerce brands. Visitors see before-and-after results, tick the problems they recognise, compare three packages with monthly or upfront pricing and a countdown to a holiday discount, then book a call. Cream and orange brand styling with falling snow.">
+<meta name="description" content="Done-for-you social media for e-commerce brands. Christmas offer: pay 3 months upfront and save up to 40%.">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:"Lost Sarafin";src:url(/assets/fonts/lost-sarafin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Garute";src:url(/assets/fonts/garute-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+:root{
+  --cream:#F1EAD8;--cream2:#E6DFCE;--paper:#FBF7EE;--orange:#DF8919;--orange-d:#C47612;--gold:#F0B83D;
+  --lemon:#F1D631;--teal:#3A796E;--teal-d:#2D6156;--sage:#B5CCBA;--peach:#E9A179;
+  --ink:#1C1913;--ink2:#3A352C;--muted:#6E665A;--line:#D7CDB7;
+  --disp:"Lost Sarafin",Georgia,serif;--sans:"Garute",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;--pad:clamp(18px,4.6vw,48px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+::selection{background:var(--orange);color:var(--cream)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.03;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6.6vw,88px)}
+h2{font-size:clamp(34px,4.6vw,60px);max-width:18ch}
+h3{font-size:clamp(24px,2.2vw,30px);line-height:1.1}
+p{max-width:62ch}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);margin-top:22px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.sec-head p{color:var(--ink2)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(241,234,216,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--disp);font-size:30px;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--orange)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16.5px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:var(--ink2)}
+.btn-or{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn-or:hover{background:var(--gold);border-color:var(--gold)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.reassure{font-size:14.5px;color:var(--muted);margin-top:14px}
+
+/* proof ledger */
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.ledger div{padding:22px 20px 26px 0;border-right:1px solid var(--line);margin-right:20px}
+.ledger div:last-child{border-right:0;margin-right:0}
+.ledger strong{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.05}
+.ledger span{display:block;font-size:15px;color:var(--ink2);margin-top:8px}
+@media(max-width:820px){.ledger{grid-template-columns:1fr 1fr}.ledger div:nth-child(2){border-right:0;margin-right:0}.ledger div{border-bottom:1px solid var(--line)}}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--paper);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.review blockquote{font-size:17.5px;line-height:1.55}
+.review .stars{color:var(--orange);letter-spacing:2px;font-size:15px}
+.review cite{font-style:normal;font-size:14.5px;color:var(--muted);margin-top:auto}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* video */
+.video{position:relative;border-radius:22px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:transform .2s}
+.video button:hover .play,.video button:focus-visible .play{transform:scale(1.08)}
+.video .play::after{content:"";border-left:22px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.video .vcap{position:absolute;left:20px;bottom:18px;right:20px;color:var(--cream);font-weight:600;font-size:15.5px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* faq */
+.faq{border-top:2px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--disp);font-size:30px;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink2)}
+
+/* final cta */
+.final{background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(44px,7vw,88px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.final h2{color:var(--cream)}
+.final p{color:#D9D0BC}
+.final .btn-or{margin-top:6px}
+@media(max-width:820px){.final{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;font-size:14.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* hero entrance: one orchestrated moment */
+.in{opacity:0;transform:translateY(14px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+@keyframes in{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* christmas offer */
+.xbar{position:relative;z-index:30;background:var(--teal-d);color:var(--cream);font-size:15px}
+.xbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;min-height:48px;padding-top:8px;padding-bottom:8px;text-align:center}
+.xbar b{font-weight:600}
+.xbar a{color:var(--gold);font-weight:600;text-underline-offset:3px}
+.cd{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.cd span{background:rgba(241,234,216,.14);border-radius:8px;padding:2px 8px;min-width:44px;text-align:center}
+.cd small{font-size:11.5px;opacity:.75;margin-left:2px}
+.cd-big{display:flex;gap:10px;margin-top:22px;font-variant-numeric:tabular-nums}
+.cd-big div{background:rgba(241,234,216,.1);border:1px solid rgba(241,234,216,.18);border-radius:14px;padding:10px 12px;min-width:68px;text-align:center}
+.cd-big b{display:block;font-family:var(--disp);font-weight:400;font-size:34px;line-height:1}
+.cd-big span{font-size:12.5px;opacity:.75}
+.was{text-decoration:line-through;opacity:.55;font-size:.55em;margin-left:8px;font-family:var(--sans)}
+.xtag{display:inline-block;background:var(--orange);color:var(--ink);font-weight:600;font-size:13.5px;border-radius:999px;padding:4px 12px;margin-top:10px}
+.xmas-off .xonly{display:none!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+.xoff{display:none}.xmas-off .xoff{display:inline}
+/* festive details */
+.logo{position:relative;display:inline-block}
+.logo .hat{position:absolute;left:-9px;top:-16px;width:34px;height:30px;transform:rotate(-18deg);pointer-events:none}
+.lights{position:relative;z-index:21;height:26px;margin-top:-1px;overflow:hidden}
+.lights svg{display:block;width:100%;height:26px}
+.lights .b{animation:tw 2.4s ease-in-out infinite}
+.lights .b:nth-of-type(3n){animation-delay:.8s}.lights .b:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.xbar .flk{width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:6px}
+.gift{position:absolute;top:18px;right:-8px;transform:rotate(8deg);background:var(--orange);color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.15;padding:8px 14px 8px 22px;border-radius:6px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 6px 14px -8px rgba(0,0,0,.4);text-align:center}
+.gift::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--paper)}
+.plan.star .gift{background:var(--gold)}
+.final{position:relative}
+.final::before{content:"";position:absolute;left:18px;right:18px;top:-17px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C8 8.3 28 8.3 36 18 C44 10.1 66 10.1 74 18 C82 9.1 94 9.1 102 18 C110 11.8 123 11.8 131 18 C139 8.5 150 8.5 158 18 C166 13.8 182 13.8 190 18 C198 11.5 221 11.5 229 18 C237 13.5 254 13.5 262 18 C270 13.6 293 13.6 301 18 C309 13.3 337 13.3 345 18 C353 10.2 370 10.2 378 18 C386 8.3 392 8.3 400 18 L400 20 L360 20 L337 20 L314 20 L306 20 C306 25.9 296 25.9 296 20 L288 20 L263 20 L224 20 L216 20 C216 28.4 206 28.4 206 20 L197 20 L188 20 C188 28.3 178 28.3 178 20 L169 20 L145 20 L130 20 C130 29.1 120 29.1 120 20 L104 20 L69 20 L33 20 L22 20 C22 26.5 12 26.5 12 20 L0 20 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.xmas-off .final::before{display:none}
+html:not(.xmas-off) .plan h3{padding-right:88px}
+.sndbtn{position:fixed;left:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.sndbtn.show{display:grid}
+.sndbtn svg{width:22px;height:22px}
+.sndbtn[aria-pressed="false"]{background:var(--cream);opacity:.85}
+.sndbtn[aria-pressed="false"] .wave{display:none}
+.sndbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(56px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{max-width:12ch}
+.from{margin-top:22px;font-weight:600;font-size:17px}
+.from s{opacity:.5;font-weight:400;margin-right:4px}
+.phones{display:flex;justify-content:center;gap:18px;padding:10px 0}
+.ph{flex:0 1 230px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:100%;border-radius:28px;border:7px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 24px 50px -24px rgba(28,25,19,.45)}
+.phone img{width:100%;aspect-ratio:358/560;object-fit:cover;object-position:top}
+.ph:first-child .phone{transform:rotate(-4deg) translateY(16px);filter:saturate(.5)}
+.ph:last-child .phone{transform:rotate(3deg)}
+.tag{white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+.tag.after{background:var(--lemon)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;margin-top:30px}
+.logos img{height:42px;width:auto;mix-blend-mode:multiply;opacity:.85}
+.logos span{font-size:14.5px;color:var(--muted)}
+
+/* sound familiar */
+.feel{background:var(--ink);color:var(--cream)}
+.feel h2{color:var(--cream)}
+.feel .sec-head p{color:#D9D0BC}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:980px}
+.ticks button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1.5px solid #3A352C;border-radius:18px;font-size:17.5px;line-height:1.45;transition:background .2s,border-color .2s}
+.ticks button:hover{border-color:#6E665A}
+.ticks button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ticks i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #6E665A;margin-top:1px;display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--ink)}
+.ticks button[aria-pressed="true"]{background:#2A261E;border-color:var(--orange)}
+.ticks button[aria-pressed="true"] i{background:var(--orange);border-color:var(--orange)}
+.ticks button[aria-pressed="true"] i::after{content:"✓"}
+.verdict{margin-top:26px;min-height:64px;font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.15;max-width:30ch;color:var(--gold)}
+@media(max-width:760px){.ticks{grid-template-columns:1fr}}
+
+/* before after toggle */
+.swap{display:inline-flex;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-bottom:28px}
+.swap button,.toggle button{all:unset;cursor:pointer;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15.5px}
+.swap button[aria-pressed="true"],.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.swap button:focus-visible,.toggle button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.shift{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shift li{background:var(--paper);border-radius:20px;padding:24px 26px;min-height:150px;transition:background .3s}
+.shift b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-bottom:8px}
+.shift span{color:var(--ink2)}
+.shift.with li{background:var(--sage)}
+@media(max-width:760px){.shift{grid-template-columns:1fr}}
+
+/* proof */
+.proof{background:var(--paper)}
+.proofgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4vw,56px);align-items:center}
+.proofgrid .video{aspect-ratio:4/5;max-width:400px;width:100%}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.big div{border-top:2px solid var(--ink);padding-top:12px}
+.big strong{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.05}
+.big span{font-size:15px;color:var(--ink2)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(40px,6vw,64px)}
+.mini article{background:var(--cream);border-radius:22px;padding:24px;display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center}
+.mini img{border-radius:14px;border:4px solid var(--ink);aspect-ratio:358/520;object-fit:cover;object-position:top}
+.mini strong{display:block;font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.05;margin-bottom:6px}
+.mini p{font-size:16px;color:var(--ink2)}
+@media(max-width:860px){.proofgrid,.mini{grid-template-columns:1fr}.big{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.big{grid-template-columns:1fr}}
+
+
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ba{background:var(--paper);border-radius:24px;padding:26px}
+.ba header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ba h3{font-size:28px}
+.ba .kind{font-size:14.5px;color:var(--muted)}
+.ba .gain{font-family:var(--disp);font-weight:400;font-size:44px;line-height:1;color:var(--orange)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pair figure{display:flex;flex-direction:column;gap:10px}
+.scr{border:5px solid var(--ink);border-radius:22px;overflow:hidden;aspect-ratio:358/520;background:#fff}
+.scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pair figure:first-child .scr{filter:saturate(.55)}
+.scr.contain img{object-fit:contain;object-position:center}
+.pair figcaption{font-size:14.5px;text-align:center;color:var(--ink2)}
+.pair figcaption.aft{background:var(--lemon);border-radius:999px;padding:3px 10px;color:var(--ink);align-self:center}
+@media(max-width:860px){.wall{grid-template-columns:1fr}}
+
+.feeds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.feeds figure{display:grid;gap:12px}
+.feeds .scr{aspect-ratio:358/600}
+.feeds figcaption{font-size:15px;color:var(--ink2)}
+.feeds figcaption b{display:block;color:var(--ink);font-size:16.5px}
+@media(max-width:900px){.feeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.founder .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--paper);border-radius:32px;padding:clamp(24px,4vw,48px)}
+.founder img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:420px}
+@media(max-width:820px){.founder .wrap{grid-template-columns:1fr}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.plan{position:relative;background:var(--paper);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column}
+.plan.star{background:var(--ink);color:var(--cream)}
+.plan.star .muted,.plan.star li{color:#D9D0BC}
+.plan .badge{position:absolute;top:-14px;left:28px;background:var(--orange);color:var(--ink);font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:32px}
+.plan .for{margin-top:8px;font-size:15.5px}
+.muted{color:var(--muted)}
+.price{margin:24px 0 4px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+.price b{font-family:var(--disp);font-weight:400;font-size:58px;line-height:1}
+.price .per{font-size:16px}
+.price s{font-size:19px;opacity:.55;margin-left:6px}
+.billing{font-size:14.5px;min-height:46px}
+.plan ul{list-style:none;margin:20px 0 28px;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.plan li{padding-left:26px;position:relative;color:var(--ink2)}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;width:100%}
+.plan.star .btn{border-color:var(--orange)}
+.toggle{display:inline-flex;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px}
+.hook{max-width:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--lemon);border-radius:18px;padding:18px 24px;font-size:17px}
+.hook strong{font-family:var(--disp);font-weight:400;font-size:26px}
+@media(max-width:960px){.plans{grid-template-columns:1fr}.plan.star{order:-1}}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);font-family:var(--disp);font-size:44px;line-height:1;color:var(--orange);display:block;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps span{color:var(--ink2);font-size:16px}
+.steps em{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="xbar xonly"><div class="wrap">
+  <span><b>Christmas offer:</b> pay 3 months upfront and save up to 40%.</span>
+  <span class="cd" data-cd aria-label="Time left"><span><b data-u="d">0</b><small>d</small></span><span><b data-u="h">00</b><small>h</small></span><span><b data-u="m">00</b><small>m</small></span><span><b data-u="s">00</b><small>s</small></span></span>
+  <a href="#packages">Claim it</a>
+</div></div>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="https://artlifyagency.com" aria-label="Artlify home">Artlify<span>.</span></a>
+  <a class="btn btn-ink btn-sm" href="#packages">See packages</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="in d1">Your products deserve to be seen.</h1>
+    <p class="lede in d2">You've poured late nights, savings and your whole heart into your brand. Then you post, and it disappears into the scroll. We turn your social media into a shop window that sells, so you can get back to building what you love.</p>
+    <div class="ctas in d3">
+      <a class="btn btn-or" href="#packages"><span class="xonly">Claim my Christmas price</span><span class="xoff">Choose my package</span></a>
+      <a class="btn btn-line" href="https://sites.leadconnectorhq.com/preview/SAGOT8xFmPB3t7JUCElF?notrack=true&amp;source=social-hero">Book a free call</a>
+    </div>
+    <p class="from in d3">From $300 a month when you pay upfront. Live in 10 days.</p>
+  </div>
+  <figure class="in d4">
+    <div class="phones">
+      <div class="ph"><div class="phone"><img src="/assets/img/work/bella-before.webp" alt="Bella Books Instagram before: 43K followers" width="358" height="778"></div><span class="tag">Before: 43K</span></div>
+      <div class="ph"><div class="phone"><img src="/assets/img/work/bella-after.webp" alt="Bella Books Instagram after: 86.2K followers" width="358" height="648"></div><span class="tag after">After: 86.2K</span></div>
+    </div>
+    <figcaption class="muted" style="text-align:center;font-size:14.5px;margin-top:14px">Bella Books doubled its Instagram audience with Artlify.</figcaption>
+  </figure>
+</div></section>
+
+<section class="wrap" aria-label="Results" style="padding-bottom:clamp(56px,7vw,88px)">
+  <div class="ledger">
+    <div><strong>43K → 86.2K</strong><span>Instagram followers for Bella Books</span></div>
+    <div><strong>300 → 5.1K</strong><span>Instagram followers for Onyi Africa</span></div>
+    <div><strong>2.1×</strong><span>Instagram audience for Marlo Pets</span></div>
+    <div><strong>5.0★</strong><span>Rating across our client reviews</span></div>
+  </div>
+  <div class="logos"><span>Brands we've grown</span>
+    <img src="/assets/img/work/logo-bella-books.webp" alt="Bella Books" width="121" height="121">
+    <img src="/assets/img/work/logo-onyi.webp" alt="Onyi Africa" width="380" height="134">
+    <img src="/assets/img/work/logo-coach-for-success.webp" alt="Coach for Success" width="389" height="175">
+    <img src="/assets/img/work/logo-uncorked.webp" alt="Uncorked" width="400" height="400">
+    <img src="/assets/img/work/logo-lovestone.webp" alt="Lovestone" width="311" height="274">
+  </div>
+</section>
+
+<section class="sec feel"><div class="wrap">
+  <div class="sec-head"><h2>Be honest. How many of these are you?</h2><p>Tap the ones that feel true.</p></div>
+  <div class="ticks" id="ticks">
+    <button type="button" aria-pressed="false"><i></i>You spent two hours on a post that got 12 likes and no sales.</button>
+    <button type="button" aria-pressed="false"><i></i>You know you should post every day, but orders, DMs and deliveries always come first.</button>
+    <button type="button" aria-pressed="false"><i></i>You've watched a brand with worse products sell out, just because they show up better.</button>
+    <button type="button" aria-pressed="false"><i></i>You feel a little guilty every time you open Instagram.</button>
+    <button type="button" aria-pressed="false"><i></i>You hired someone who disappeared, or never really understood your brand.</button>
+    <button type="button" aria-pressed="false"><i></i>Your best sales season is here, and your feed isn't ready for it.</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>Imagine opening your phone to sales, not silence.</h2><p>Here's what changes when we take your social media off your plate.</p></div>
+  <div class="swap" role="group" aria-label="Compare">
+    <button type="button" data-swap="without" aria-pressed="false">Doing it alone</button>
+    <button type="button" data-swap="with" aria-pressed="true">With Artlify</button>
+  </div>
+  <ul class="shift with" id="shift"></ul>
+</div></section>
+
+<section class="sec proof"><div class="wrap">
+  <div class="proofgrid">
+    <div class="video">
+      <button type="button" data-yt="-pIeQSBXqBU" aria-label="Play Bella Oloha's video testimonial">
+        <img src="/assets/img/work/bella-video-poster.webp" alt="" width="470" height="835" loading="lazy">
+        <span class="play" aria-hidden="true"></span>
+        <span class="vcap">Watch Bella's story</span>
+      </button>
+    </div>
+    <div>
+      <h2>Bella had the books. We gave her the audience.</h2>
+      <p class="lede">Bella Books had great products and limited visibility. We rebuilt its content around its books, its offers and its customers. Then the people came, and they bought.</p>
+      <div class="big">
+        <div><strong>2×</strong><span>Instagram followers, 43K to 86.2K</span></div>
+        <div><strong>+118%</strong><span>Sales on the previous period*</span></div>
+        <div><strong>+169%</strong><span>Orders, to 2,814*</span></div>
+      </div>
+      <p class="muted" style="font-size:13.5px;margin-top:12px">*With Meta ads and email alongside social media, December 2025 to May 2026.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="results"><div class="wrap">
+  <div class="sec-head"><h2>Don't take our word for it. Look at the profiles.</h2><p>Real accounts we've grown, before and after working with Artlify.</p></div>
+  <div class="wall">
+    <article class="ba">
+      <header><div><h3>Bella Books</h3><span class="kind">Online bookstore</span></div><strong class="gain">2×</strong></header>
+      <div class="pair">
+        <figure><div class="scr"><img src="/assets/img/work/bella-before.webp" alt="Bella Books Instagram before: 43K followers" width="358" height="778" loading="lazy"></div><figcaption>Before: <b>43K</b> followers</figcaption></figure>
+        <figure><div class="scr"><img src="/assets/img/work/bella-after.webp" alt="Bella Books Instagram after: 86.2K followers" width="358" height="648" loading="lazy"></div><figcaption class="aft">After: <b>86.2K</b> followers</figcaption></figure>
+      </div>
+    </article>
+    <article class="ba">
+      <header><div><h3>Onyi Africa</h3><span class="kind">Fashion brand, our own</span></div><strong class="gain">17×</strong></header>
+      <div class="pair">
+        <figure><div class="scr"><img src="/assets/img/work/onyi-before.webp" alt="Onyi Africa Instagram before: 300 followers" width="358" height="700" loading="lazy"></div><figcaption>Before: <b>300</b> followers</figcaption></figure>
+        <figure><div class="scr"><img src="/assets/img/work/onyi-after.webp" alt="Onyi Africa Instagram after: 5.1K followers" width="358" height="742" loading="lazy"></div><figcaption class="aft">After: <b>5.1K</b> followers</figcaption></figure>
+      </div>
+    </article>
+    <article class="ba">
+      <header><div><h3>Marlo Pets</h3><span class="kind">Pet-supplement brand, Australia</span></div><strong class="gain">2.1×</strong></header>
+      <div class="pair">
+        <figure><div class="scr"><img src="/assets/img/work/marlo-before.webp" alt="Marlo Pets Instagram before: 1,604 followers" width="358" height="478" loading="lazy"></div><figcaption>Before: <b>1,604</b> followers</figcaption></figure>
+        <figure><div class="scr"><img src="/assets/img/work/marlo-after.webp" alt="Marlo Pets Instagram after: 3,440 followers" width="352" height="810" loading="lazy"></div><figcaption class="aft">After: <b>3,440</b> followers</figcaption></figure>
+      </div>
+    </article>
+    <article class="ba">
+      <header><div><h3>Coach for Success</h3><span class="kind">Executive leadership coach</span></div><strong class="gain">+43%</strong></header>
+      <div class="pair">
+        <figure><div class="scr"><img src="/assets/img/work/sarah-before.webp" alt="Coach for Success Instagram before: 759 followers" width="358" height="782" loading="lazy"></div><figcaption>Before: <b>759</b> followers</figcaption></figure>
+        <figure><div class="scr contain"><img src="/assets/img/work/sarah-after.webp" alt="Coach for Success Instagram after: 1,087 followers" width="358" height="222" loading="lazy"></div><figcaption class="aft">After: <b>1,087</b> followers</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="feeds" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Feeds we've built.</h2><p>Real accounts, real content, made by our team.</p></div>
+  <div class="feeds">
+    <figure><div class="scr"><img src="/assets/img/work/bella-reel.webp" alt="Instagram insights for a Bella Books reel: 323,872 views and 834 saves" width="358" height="648" loading="lazy"></div><figcaption><b>Bella Books</b> One reel, 323,872 views.</figcaption></figure>
+    <figure><div class="scr"><img src="/assets/img/work/onyi-content.webp" alt="Onyi Africa Instagram feed of Adire fashion posts" width="358" height="778" loading="lazy"></div><figcaption><b>Onyi Africa</b> Fashion that stops the scroll.</figcaption></figure>
+    <figure><div class="scr"><img src="/assets/img/work/marlo-content.webp" alt="Marlo Pets Instagram feed of product and customer posts" width="358" height="778" loading="lazy"></div><figcaption><b>Marlo Pets</b> Product-led posts that sell.</figcaption></figure>
+    <figure><div class="scr"><img src="/assets/img/work/cookery-content.webp" alt="Let's Get Cookery Instagram feed of illustrated posts" width="358" height="778" loading="lazy"></div><figcaption><b>Let's Get Cookery</b> A playful, consistent look.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec founder" style="padding-top:0"><div class="wrap">
+  <img src="/assets/img/work/founder.webp" alt="Emmanuella Omeh, founder of Artlify" width="606" height="810" loading="lazy">
+  <div>
+    <h2>Hi, I'm Emmanuella.</h2>
+    <p class="lede">Before we sold this to anyone, we tried it on my own brand. Onyi Africa went from 300 followers to 5,100, and our content fed ads and emails that made $20,600 in sales. Your brand gets the same playbook, run by my team, with me watching the results.</p>
+    <div class="ctas"><a class="btn btn-or" href="#packages">Choose my package</a></div>
+  </div>
+</div></section>
+
+
+
+<section class="sec" id="packages"><div class="wrap">
+  <div class="sec-head">
+    <h2>Pick your package.</h2>
+    <p class="xonly" style="font-weight:600;color:var(--teal-d)">Christmas offer: pay 3 months upfront and save up to 40% on every package. Ends in <span class="cd" data-cd style="color:var(--ink)"><span><b data-u="d">0</b><small>d</small></span><span><b data-u="h">00</b><small>h</small></span><span><b data-u="m">00</b><small>m</small></span></span>.</p>
+    <div><div class="toggle" role="group" aria-label="Billing">
+      <button type="button" data-bill="upfront" aria-pressed="true">Pay 3 months upfront</button>
+      <button type="button" data-bill="monthly" aria-pressed="false">Pay monthly</button>
+    </div></div>
+  </div>
+  <div class="plans">
+    <article class="plan" data-plan="drop" data-up="300" data-mo="500">
+      <h3>Storefront</h3>
+      <p class="for muted">For brands that need to show up, consistently.</p>
+      <p class="price"><b data-p>$300</b><span class="per">/month</span><s data-was></s></p>
+      <p class="billing muted" data-bl></p>
+      <ul>
+        <li>1 platform: Instagram or TikTok</li>
+        <li>12 product posts and carousels a month</li>
+        <li>4 Reels or TikToks a month</li>
+        <li>Captions, hashtags and scheduling</li>
+        <li>Bio, highlights and link refresh</li>
+        <li>Monthly report</li>
+      </ul>
+      <a class="btn btn-ink" data-go href="https://tally.so/r/VpEyD6?ref=landing&amp;package=Storefront">Get Storefront</a>
+    </article>
+    <article class="plan star" data-plan="best" data-up="500" data-mo="700">
+      <span class="badge">Most popular</span>
+      <h3>Spotlight</h3>
+      <p class="for muted">For brands ready to turn followers into buyers.</p>
+      <p class="price"><b data-p>$500</b><span class="per">/month</span><s data-was></s></p>
+      <p class="billing muted" data-bl></p>
+      <ul>
+        <li>2 platforms: Instagram plus TikTok or Facebook</li>
+        <li>16 product posts and carousels a month</li>
+        <li>8 Reels or TikToks a month</li>
+        <li>Stories 3 times a week</li>
+        <li>1 sale or product launch campaign a month</li>
+        <li>Your reviews and customer content turned into posts</li>
+        <li>Shoppable product tags</li>
+        <li>Comment replies, Monday to Friday</li>
+        <li>Monthly report and strategy note</li>
+      </ul>
+      <a class="btn btn-or" data-go href="https://tally.so/r/VpEyD6?ref=landing&amp;package=Spotlight">Get Spotlight</a>
+    </article>
+    <article class="plan" data-plan="sold" data-up="700" data-mo="1000">
+      <h3>Flagship</h3>
+      <p class="for muted">For brands that want to own their feed and move product.</p>
+      <p class="price"><b data-p>$700</b><span class="per">/month</span><s data-was></s></p>
+      <p class="billing muted" data-bl></p>
+      <ul>
+        <li>3 platforms: Instagram, TikTok, plus Facebook or Pinterest</li>
+        <li>20 product posts and carousels a month</li>
+        <li>12 Reels or TikToks a month</li>
+        <li>Stories 5 times a week</li>
+        <li>2 sale or launch campaigns a month</li>
+        <li>Comments and DMs answered every weekday</li>
+        <li>Monthly 30-minute strategy call</li>
+        <li>Report with traffic and sales from social</li>
+      </ul>
+      <a class="btn btn-ink" data-go href="https://tally.so/r/VpEyD6?ref=landing&amp;package=Flagship">Get Flagship</a>
+    </article>
+  </div>
+  <p class="hook"><strong>Same price, bigger package.</strong> <span data-hook>$500 a month gets you Storefront billed monthly, or Spotlight when you pay 3 months upfront.</span></p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>From "I'll post tomorrow" to live in 10 days.</h2></div>
+  <ol class="steps">
+    <li><b>Choose and book</b><span>Pick your package and tell us about your brand.</span><em>Day 1</em></li>
+    <li><b>We get to know you</b><span>Send your photos and products. We learn your voice, your customers and your best-sellers.</span><em>Days 2 to 3</em></li>
+    <li><b>You approve</b><span>Your first month of content arrives, ready for your yes.</span><em>Days 5 to 7</em></li>
+    <li><b>You breathe</b><span>We post, reply and report. You get back to your business.</span><em>From day 10</em></li>
+  </ol>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>From founders who were exactly where you are.</h2><p>Verified 5-star client reviews.</p></div>
+  <div class="reviews">
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Ella consistently exceeded the growth targets we set for her, and helped us gain thousands of new followers through a thoughtful, proactive approach. … We wouldn't be where we are today without her.”</blockquote><cite>Organic Instagram growth</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“It has been a pleasure working with Ella. She keeps me on top of my marketing game, even during times when I am overwhelmed.”</blockquote><cite>Social media and marketing strategy</cite></figure>
+    <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Meeting Ella feels transformative, as if most of my problems have been resolved. … She listens with patience and offers exactly what you need.”</blockquote><cite>Video and marketing</cite></figure>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions, answered.</h2></div>
+  <div class="faq">
+    <details><summary>What's the Christmas offer?</summary><p>Pay for 3 months upfront and save up to 40%: Storefront is $300 a month instead of $500, Spotlight $500 instead of $700, and Flagship $700 instead of $1,000. Sign up before 31 December.</p></details>
+    <details><summary>What do you need from me?</summary><p>Your logo, brand colours, product photos and any videos or reviews you have, plus access to your accounts. We create everything else.</p></details>
+    <details><summary>Do I get to approve the content?</summary><p>Always. Nothing goes live without your yes, with 1 round of edits per batch on Storefront and Spotlight, and 2 on Flagship.</p></details>
+    <details><summary>Do you run paid ads?</summary><p>Not in these packages. Ads, email and funnels are part of our <a href="/offers/growth/">full-stack growth packages</a>.</p></details>
+    <details><summary>Can I cancel?</summary><p>Monthly plans can be cancelled with 30 days' notice. Upfront plans cover 3 months and aren't refunded once onboarding starts. You keep every piece of content we made for you.</p></details>
+  </div>
+</div></section>
+
+<section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+  <div class="final">
+    <div><h2>This Christmas, stop posting into silence.</h2><p class="lede" style="color:#D9D0BC">Give your brand the team it deserves. Pay 3 months upfront and save up to 40% before the clock runs out.</p>
+      <div class="cd-big xonly" data-cd aria-label="Time left on the Christmas offer"><div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">00</b><span>hours</span></div><div><b data-u="m">00</b><span>minutes</span></div><div><b data-u="s">00</b><span>seconds</span></div></div>
+    </div>
+    <div><a class="btn btn-or" href="#packages"><span class="xonly">Claim my Christmas price</span><span class="xoff">Choose my package</span></a><p class="reassure" style="color:#B3A894">Live in 10 days. You keep everything we create.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Artlify Agency</span>
+  <span><a href="mailto:admin@artlifyagency.com">admin@artlifyagency.com</a></span>
+  <span><a href="https://artlifyagency.com/privacy/">Privacy</a>&nbsp;&nbsp;<a href="https://artlifyagency.com/terms/">Terms</a></span>
+</div></footer>
+
+<script>
+/* Christmas offer: change these three lines to edit the offer */
+var OFFER_ENDS=new Date('2026-12-31T23:59:59+01:00'); /* 31 Dec, 11:59pm Lagos time */
+var DISCOUNT=0.20; /* 20% */
+var live=function(){return Date.now()<OFFER_ENDS.getTime()};
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  var ms=OFFER_ENDS.getTime()-Date.now();
+  if(ms<=0){document.documentElement.classList.add('xmas-off');if(window.onOfferEnd)window.onOfferEnd();return false}
+  var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  document.querySelectorAll('[data-cd]').forEach(function(el){
+    var v={d:d,h:pad(h),m:pad(m),s:pad(s)};
+    el.querySelectorAll('[data-u]').forEach(function(u){u.textContent=v[u.dataset.u]});
+  });
+  return true;
+}
+if(tick()){var cdTimer=setInterval(function(){if(!tick())clearInterval(cdTimer)},1000)}
+/* snow */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!live())return;
+  var c=document.getElementById('snow');if(!c)return;
+  var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),flakes=[];
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var n=Math.round(Math.min(80,W/15));
+  for(var i=0;i<n;i++){var big=Math.random()<.32;flakes.push({x:Math.random()*W,y:Math.random()*H,c:big,r:big?5+Math.random()*7:1.2+Math.random()*2.4,v:big?.45+Math.random()*.6:.35+Math.random()*.9,w:Math.random()*6.28,a:Math.random()*6.28,s:(Math.random()-.5)*.012,o:.6+Math.random()*.4})}
+  function crystal(f,col,lw){
+    x.save();x.translate(f.x,f.y);x.rotate(f.a);x.strokeStyle=col;x.lineWidth=lw;x.lineCap='round';x.beginPath();
+    for(var k=0;k<6;k++){x.rotate(Math.PI/3);var r=f.r;
+      x.moveTo(0,0);x.lineTo(0,-r);
+      x.moveTo(0,-r*.5);x.lineTo(-r*.28,-r*.72);x.moveTo(0,-r*.5);x.lineTo(r*.28,-r*.72);
+      x.moveTo(0,-r*.78);x.lineTo(-r*.16,-r*.92);x.moveTo(0,-r*.78);x.lineTo(r*.16,-r*.92);}
+    x.stroke();x.restore();
+  }
+  var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(draw)});
+  function draw(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];
+      f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.45;f.a+=f.s;
+      if(f.y>H+14){f.y=-14;f.x=Math.random()*W}
+      if(f.c){crystal(f,'rgba(28,25,19,.10)',3.2);crystal(f,'rgba(255,255,255,'+f.o+')',1.5)}
+      else{x.beginPath();x.arc(f.x,f.y,f.r+.8,0,6.283);x.fillStyle='rgba(28,25,19,.07)';x.fill();
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.o+')';x.fill();}
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+/* bella video */
+document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);
+})});
+/* header border */
+(function(){var t=document.getElementById('top');if(t)addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>8)},{passive:true})})();
+/* festive details */
+(function(){
+  if(!live())return;
+  var NS='http://www.w3.org/2000/svg';
+  /* santa hat on logo */
+  document.querySelectorAll('.logo').forEach(function(l){
+    l.insertAdjacentHTML('beforeend','<svg class="hat" viewBox="0 0 34 30" aria-hidden="true"><path d="M5 23C7 12 14 4 24 5c5 1 7 6 6 12-2-4-5-6-8-5 1 4 0 8-2 11z" fill="#C8312F"/><path d="M8 12c3-5 8-7 13-6" stroke="#9E2422" stroke-width="1.4" fill="none" opacity=".5"/><rect x="1" y="21" width="23" height="7" rx="3.5" fill="#FBF7EE"/><circle cx="30.5" cy="19" r="3.6" fill="#FBF7EE"/></svg>');
+  });
+  /* string of lights under the header */
+  var top=document.getElementById('top');
+  if(top){
+    var d=document.createElement('div');d.className='lights';d.setAttribute('aria-hidden','true');
+    top.insertAdjacentElement('afterend',d);
+    var cols=['#DF8919','#F0B83D','#3A796E','#E9A179','#C8312F','#F1D631'];
+    function lay(){
+      var w=d.clientWidth,n=Math.max(8,Math.round(w/56)),step=w/n,s='<svg viewBox="0 0 '+w+' 26" preserveAspectRatio="none"><path d="M0 4';
+      for(var i=0;i<n;i++){s+=' Q'+(i*step+step/2)+' 16 '+((i+1)*step)+' 4'}
+      s+='" stroke="#1C1913" stroke-width="1.2" fill="none" opacity=".55"/>';
+      for(var j=0;j<n;j++){var x=j*step+step/2,c=cols[j%cols.length];s+='<rect x="'+(x-2)+'" y="8" width="4" height="4" rx="1" fill="#3A352C"/><ellipse class="b" cx="'+x+'" cy="16" rx="4" ry="6" fill="'+c+'"/>'}
+      d.innerHTML=s+'</svg>';
+    }
+    lay();addEventListener('resize',lay);
+  }
+  /* snowflake icon in the bar */
+  var bar=document.querySelector('.xbar span');
+  if(bar)bar.insertAdjacentHTML('afterbegin','<svg class="flk" viewBox="-10 -10 20 20" aria-hidden="true"><g stroke="#F1EAD8" stroke-width="1.4" stroke-linecap="round"><path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5"/><path d="M-2.5-6.5 0-4 2.5-6.5M-2.5 6.5 0 4 2.5 6.5"/></g></svg>');
+  /* gift tags on packages */
+  document.querySelectorAll('.plan').forEach(function(p){
+    var t=document.createElement('span');t.className='gift';
+    t.innerHTML=p.hasAttribute('data-fee')?'20% off<br>first month':'Save $'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-US')+'<br>paid upfront';
+    p.appendChild(t);
+  });
+})();
+/* Christmas sound: plays once on the visitor's first tap or key press */
+var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put the file next to this page */
+(function(){
+  if(!live()||!(window.AudioContext||window.webkitAudioContext))return;
+  var ctx,master,muted=false,played=false;
+  var btn=document.createElement('button');btn.type='button';btn.className='sndbtn';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Christmas sounds on. Tap to mute.');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/><path class="wave" d="M2 8c.5-2 1.5-3.5 3-4.5M22 8c-.5-2-1.5-3.5-3-4.5"/></svg>';
+  document.body.appendChild(btn);
+  btn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;btn.setAttribute('aria-pressed',muted?'false':'true');btn.setAttribute('aria-label',muted?'Christmas sounds off. Tap to play.':'Christmas sounds on. Tap to mute.');
+    if(master)master.gain.setTargetAtTime(muted?0:.22,ctx.currentTime,.05);
+    if(!muted&&ctx&&ctx.currentTime>endAt)song();});
+  var endAt=0;
+  function bell(f,t,d){
+    var o=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(1,t+d);
+    m.connect(mg);mg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);
+    o.connect(g);g.connect(master);o.start(t);m.start(t);o.stop(t+d+.5);m.stop(t+d+.5);
+  }
+  function sleigh(t){
+    var n=Math.floor(ctx.sampleRate*.09),b=ctx.createBuffer(1,n,ctx.sampleRate),c=b.getChannelData(0);
+    for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.35;
+    s.connect(hp);hp.connect(g);g.connect(master);s.start(t);
+  }
+  /* Jingle Bells chorus (public domain melody), key of G */
+  var B=493.88,A=440,G=392,C=523.25,D=587.33;
+  var tune=[[B,1],[B,1],[B,2],[B,1],[B,1],[B,2],[B,1],[D,1],[G,1.5],[A,.5],[B,4],[C,1],[C,1],[C,1.5],[C,.5],[C,1],[B,1],[B,1],[B,.5],[B,.5],[B,1],[A,1],[A,1],[B,1],[A,2],[D,2]];
+  function song(){
+    var q=.27,t=ctx.currentTime+.08,beats=0;
+    tune.forEach(function(n){bell(n[0],t+beats*q,Math.max(.25,n[1]*q));beats+=n[1]});
+    for(var k=0;k<beats*2;k++)sleigh(t+k*q/2);
+    endAt=t+beats*q+.6;
+    if(LAUGH_URL){setTimeout(function(){if(muted)return;var a=new Audio(LAUGH_URL);a.volume=.7;a.play().catch(function(){})},(endAt-ctx.currentTime)*1000)}
+  }
+  /* iPhone/Safari only unlock audio on touchend or click, not pointerdown */
+  var EVS=['touchend','click','keydown'];
+  function go(){
+    if(played||!ctx||ctx.state!=='running')return;played=true;
+    EVS.forEach(function(ev){removeEventListener(ev,first,true)});
+    song();btn.classList.add('show');
+  }
+  function first(){
+    if(played)return;
+    try{
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* plays even with the iPhone on silent (iOS 17+) */
+      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);}
+      var k=ctx.createBufferSource();k.buffer=ctx.createBuffer(1,1,22050);k.connect(ctx.destination);k.start(0);
+      var p=ctx.resume?ctx.resume():null;
+      if(p&&p.then)p.then(go,function(){});
+      setTimeout(go,80);
+    }catch(e){}
+  }
+  EVS.forEach(function(ev){addEventListener(ev,first,true)});
+})();
+
+(function(){
+  var on=live();
+  /* ticks */
+  var tb=document.querySelectorAll('#ticks button'),vd=document.getElementById('verdict');
+  var lines=['','One is enough to cost you sales.','Two? You are not doing anything wrong. You are doing everything alone.','Three. You are not lazy. You are running a whole business by yourself.','Four. That is exactly what we take off your plate.','Five. Your brand deserves more than your leftover hours.','All six. Let\'s fix this before the new year.'];
+  tb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');var n=document.querySelectorAll('#ticks [aria-pressed="true"]').length;vd.textContent=lines[n]})});
+  /* swap */
+  var rows={without:[['Posting when you remember','Inconsistent posts that the algorithm and your customers forget.'],['Likes, but no sales','Pretty pictures that never send anyone to checkout.'],['Midnight content panic','Writing captions after a full day of orders and deliveries.'],['Big sale, quiet feed','Your launches and offers announced late, or not at all.']],
+           'with':[['A month planned in one sitting','Your whole month ready to approve, so you never wonder what to post.'],['Every post has a job','Built around a product, an offer or a reason to buy, and pointing to your store.'],['Your evenings back','We write, design, schedule and reply. You run your business.'],['Launches that land','Your sales and new drops promoted before they start, so buyers are waiting.']]};
+  var sh=document.getElementById('shift'),sb=document.querySelectorAll('[data-swap]');
+  function draw(k){sh.className='shift '+k;sh.innerHTML=rows[k].map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>'}).join('');sb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.swap===k?'true':'false')})}
+  sb.forEach(function(b){b.addEventListener('click',function(){draw(b.dataset.swap)})});draw('with');
+  /* pricing */
+  var mode='upfront',f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  function price(){
+    var on=live();
+    document.querySelectorAll('[data-plan]').forEach(function(p){
+      var up=+p.dataset.up,mo=+p.dataset.mo,now=mode==='upfront'?up:mo;
+      p.querySelector('[data-p]').textContent=f(now);
+      p.querySelector('[data-was]').textContent=mode==='upfront'?f(mo):'';
+      p.querySelector('[data-bl]').textContent=mode==='upfront'
+        ?'Pay '+f(up*3)+' today for 3 months. You save '+f((mo-up)*3)+'.'
+        :'Billed monthly. Pay 3 months upfront to save '+f((mo-up)*3)+'.';
+      var a=p.querySelector('[data-go]'),u=new URL(a.href);u.searchParams.set('billing',mode);if(on)u.searchParams.set('offer','christmas-upfront');else u.searchParams.delete('offer');a.href=u.toString();
+    });
+  }
+  var hp=null;
+  document.querySelectorAll('[data-bill]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.bill;document.querySelectorAll('[data-bill]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});price()})});
+  window.onOfferEnd=price;price();
+})();
+</script>
+</body>
+</html>
