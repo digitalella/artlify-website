@@ -317,7 +317,7 @@ OFFERS = [
 # ghl_form: the GoHighLevel form id. Until it is set, the resource shows as "Coming soon"
 # and gets no download page.
 FREE_RESOURCES = [
-    dict(slug="viral-product-playbook", name="The Viral Product Playbook", color="lemon", ghl_form="",
+    dict(slug="viral-product-playbook", name="The Viral Product Playbook", color="lemon", ghl_form="P84YFucsRjUMdgVwgle9",
          text="A social media content strategy that gets your products seen by strangers, shared in DMs and bought. 12 pages, with a 30-day action plan."),
 ]
 # url: checkout or product page. Until it is set, the product shows as "Coming soon".
