@@ -752,7 +752,7 @@ def wwu(p):
 <p style="margin-top:20px;font-size:15.5px;color:var(--muted)">Have a question first? <a href="{p.href("/faq/")}" class="txtlink" style="color:var(--ink)">Read the FAQ <span>→</span></a></p>
 {f'<p style="margin-top:12px;font-size:15.5px;color:var(--muted)">Prefer email? <a href="mailto:{E(SITE["email"])}" class="txtlink" style="color:var(--ink)">{E(SITE["email"])}</a></p>' if SITE["email"] else ""}
 {f'<p style="margin-top:12px;font-size:15.5px;color:var(--muted)">Or WhatsApp us: <a href="https://wa.me/{SITE["phone"].lstrip("+")}" target="_blank" rel="noopener" class="txtlink" style="color:var(--ink)">{E(SITE["phone_display"])}</a></p>' if SITE.get("phone") else ""}</aside>
-<div class="fbox" id="fbox" data-tally="{E(SITE["tally_id"])}"><div class="tally-wrap" id="tallyWrap" hidden></div>{form}</div>
+<div class="fbox" id="fbox" data-ghl="{E(SITE.get("ghl_survey_id", ""))}" data-tally="{E(SITE["tally_id"])}"><div class="tally-wrap" id="tallyWrap" hidden></div>{form}</div>
 </div></section>'''
 
 # =================================================================== FAQ / LEGAL / 404
@@ -762,7 +762,7 @@ def faq_page(p):
 
 PRIVACY = [
     ("Who we are", ["Artlify (Artlify Agency) is a marketing agency. This policy explains what personal information we collect through artlifyagency.com and how we use it. If you have questions, email us at {email}."]),
-    ("What we collect", ["<strong>Information you send us.</strong> When you fill in our enquiry or free audit forms, we receive the details you enter, such as your name, email address, location, business details and answers to our questions. Our forms are provided by Tally (tally.so), so your answers are processed by Tally on our behalf.",
+    ("What we collect", ["<strong>Information you send us.</strong> When you fill in our enquiry or free audit forms, we receive the details you enter, such as your name, email address, location, business details and answers to our questions. Our forms are provided by GoHighLevel (LeadConnector) and Tally (tally.so), so your answers are processed by them on our behalf.",
                          "<strong>Messages.</strong> If you email us or contact us on WhatsApp, we receive your contact details and anything you write.",
                          "<strong>Analytics.</strong> With your consent, we use Google Analytics 4 to understand how visitors use the site, such as which pages are viewed, roughly where visitors are located and which device they use. Google Analytics uses cookies for this. In the UK, EU and Switzerland, these cookies stay off unless you click Accept on our cookie banner.",
                          "<strong>Embedded video.</strong> Our video testimonial uses YouTube's privacy-enhanced mode and only loads when you press play. Once it plays, YouTube may set its own cookies."]),

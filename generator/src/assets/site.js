@@ -66,6 +66,15 @@
 
   /* ================= enquiry form ================= */
   var box=d.getElementById('fbox'); if(!box) return;
+  var ghlId=(box.dataset.ghl||'').trim();
+  if(ghlId){
+    box.classList.add('ghl');
+    var gw=d.getElementById('tallyWrap'); gw.hidden=false;
+    gw.innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/survey/'+encodeURIComponent(ghlId)+'" style="border:none;width:100%;" scrolling="no" id="'+ghlId+'" title="Work with Artlify: enquiry form" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>';
+    var gs=d.createElement('script'); gs.src='https://link.msgsndr.com/js/form_embed.js'; gs.async=true; d.body.appendChild(gs);
+    var nf=d.getElementById('enq'); if(nf) nf.hidden=true;
+    return;
+  }
   var tallyId=(box.dataset.tally||'').trim();
   if(tallyId){
     var form0=d.getElementById('enq'); if(form0) form0.hidden=true;
