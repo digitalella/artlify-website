@@ -322,10 +322,10 @@ FREE_RESOURCES = [
 ]
 # url: checkout or product page. Until it is set, the product shows as "Coming soon".
 PRODUCTS = [
-    dict(slug="meta-ads-profit-kit", name="Meta Ads Profit Kit", color="orange", url="", checkout="", price="$67",
+    dict(slug="meta-ads-profit-kit", name="Meta Ads Profit Kit", color="orange", url="/resources/paid/meta-ads-profit-kit/", checkout="https://buy.stripe.com/3cIaEZ2RvbtXg1O33V6oo0a", price="$67",
          text="Know exactly what you can spend, what to launch and when to scale. A profit calculator, campaign blueprint, ad templates and fix-it checklists for product brands."),
-    dict(slug="email-flows-that-sell", name="Email Flows That Sell", color="sage", url="",
-         text="Five done-for-you email flows, from welcome to win-back, written and ready to load into your email platform."),
+    dict(slug="email-flows-that-sell", name="Email Flows That Sell", color="sage", url="/resources/paid/meta-ads-profit-kit/#buy", price="+$27 with the Ads Kit",
+         text="Five done-for-you email flows, from welcome to win-back, written and ready to load into your email platform. Available now with the Meta Ads Profit Kit."),
     dict(slug="content-kit", name="90-Day E-commerce Content Kit", color="lemon", url="",
          text="90 post ideas, caption templates, a hook bank and Canva templates for product brands."),
     dict(slug="launch-playbook", name="Launch & Sale Playbook", color="peach", url="",
@@ -338,8 +338,10 @@ PRODUCTS = [
 # =================================================================== PAID PRODUCT PAGES
 # checkout: the Stripe payment link. Until it is set the page is hidden (noindex, not listed).
 ADS_KIT = dict(
-    slug="meta-ads-profit-kit", name="Meta Ads Profit Kit", price="$67", checkout="",
-    addon=("Email Flows That Sell", "$27", "Five ready-written email flows (welcome, abandoned cart, post-purchase, win-back, VIP) to turn the buyers your ads bring in into repeat customers. Add it at checkout."),
+    slug="meta-ads-profit-kit", name="Meta Ads Profit Kit", price="$67", checkout="https://buy.stripe.com/3cIaEZ2RvbtXg1O33V6oo0a",
+    checkout_bundle="https://buy.stripe.com/4gM28t77LbtXcPC9sj6oo0b", bundle_price="$94",
+    access=("access-247cb84f19", "access-341c8d98f7"), files_dir="kit-9f5e6c6a4d", flows_dir="flows-5d1b7e0c3a",
+    addon=("Email Flows That Sell", "$27", "Five ready-written email flows (welcome, abandoned cart, post-purchase, win-back, VIP) to turn the buyers your ads bring in into repeat customers. Get both for $94 and save on buying them separately."),
     pains=[
         "You boost posts or run ads, get likes and clicks, and almost no sales.",
         "You can't say what you can afford to pay for one customer, so you don't know if an ad is profitable or just busy.",
@@ -348,12 +350,12 @@ ADS_KIT = dict(
         "You've paid a freelancer or agency before and still don't understand what was done with your money.",
     ],
     inside=[
-        ("Ads Profit Calculator", "Google Sheet", "Enter your price, product cost, shipping and monthly costs. It tells you your break-even ROAS, the most you can pay per sale, your daily budget and how many sales you need to hit your goal. In dollars, for any product brand.", "orange"),
+        ("Ads Profit Calculator", "Spreadsheet", "Enter your price, product cost, shipping and monthly costs. It tells you your break-even ROAS, the most you can pay per sale, your daily budget and how many sales you need to hit your goal. In dollars, for any product brand.", "orange"),
         ("The Meta Ads Profit Playbook", "PDF guide", "The 5-stage system we run for clients and our own brand: know your numbers, build your audiences, build your creative, match your landing page, then read the data and fix the right thing.", "lemon"),
         ("Campaign Blueprint", "Step-by-step setup", "The exact testing campaign to launch first, how to split your budget, what to name everything, and the rules for when to scale, hold or switch off an ad.", "sage"),
         ("Creative Brief Pack", "10 briefs + 30 hooks", "Fill-in briefs for video, static, carousel and customer-video ads, plus 30 hook and ad copy templates for product brands. Hand them to a creator or shoot them yourself.", "peach"),
         ("Fix-It Checklist", "Troubleshooting guide", "Low clicks, expensive clicks, clicks but no sales, sales that stop when you scale: what each problem means and exactly what to change.", "lpeach"),
-        ("Weekly Ads Scorecard", "Google Sheet", "The handful of numbers to check every 3 days, with the targets to aim for, so you stop guessing and stop checking Ads Manager every hour.", "gold"),
+        ("Weekly Ads Scorecard", "Spreadsheet", "The handful of numbers to check every 3 days, with the targets to aim for, so you stop guessing and stop checking Ads Manager every hour.", "gold"),
     ],
     who=["You sell physical products online (Shopify, WooCommerce or similar)", "You already have sales at full price and want ads to bring more", "You run ads yourself or are about to start", "You want to understand your numbers, not hand your money to someone and hope"],
     notfor=["You haven't sold your product to strangers at full price yet", "You're looking for one trick to fix everything overnight", "You want ads to run without ever looking at them"],
@@ -361,8 +363,8 @@ ADS_KIT = dict(
         ("Is this for beginners?", "Yes. It starts with the numbers and the setup, and explains every term. If you already run ads, the calculator, blueprint and fix-it checklist will show you where your money is leaking."),
         ("How much ad budget do I need?", "The calculator tells you. It works out a starting daily budget from your own prices and margins, so you test with an amount that makes sense for your store instead of a number from a YouTube video."),
         ("Does it work for my store platform?", "Yes. It works with Shopify, WooCommerce and any store where you can install the Meta Pixel. The examples use e-commerce brands selling physical products."),
-        ("How do I get it?", "Pay securely through Stripe and you go straight to your download page. You also get an email receipt. The sheets are Google Sheets you copy into your own Drive."),
-        ("What is the Email Flows add-on?", "An optional extra at checkout for $27: five ready-written email flows that turn the customers your ads bring in into repeat buyers. Most stores make their second sale through email, not ads."),
+        ("How do I get it?", "Pay securely through Stripe and you go straight to your download page. The guides are PDFs, and the calculator and scorecard are spreadsheets that open in Google Sheets or Excel. Bookmark the page so you can download them again."),
+        ("What is the Email Flows add-on?", "Five ready-written email flows (13 emails) that turn the customers your ads bring in into repeat buyers. Choose the kit plus flows for $94 instead of $67. Most stores make their second sale through email, not ads."),
         ("Can you just run the ads for me?", "Yes. If you'd rather hand it off, Artlify runs Meta ads, content and email for e-commerce brands. Tell us about your brand on our Work With Us page."),
     ],
 )

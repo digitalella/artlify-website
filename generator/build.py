@@ -868,10 +868,32 @@ def call_booked(p):
 </div></div></section>
 <script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','book_call',{{calendar:'sales-call'}})}}catch(e){{}}}})</script>'''
 
+def ads_kit_access(k, bundle):
+    def body(p):
+        d = f"/downloads/{k['files_dir']}/"
+        files = [("Meta-Ads-Profit-Playbook.pdf", "The Meta Ads Profit Playbook", "PDF guide · start here", "lemon"),
+                 ("Ads-Profit-Calculator.xlsx", "Ads Profit Calculator", "Spreadsheet · Google Sheets or Excel", "orange"),
+                 ("Campaign-Blueprint.pdf", "Campaign Blueprint", "PDF · launch day", "sage"),
+                 ("Creative-Brief-Pack.pdf", "Creative Brief Pack", "PDF · 10 briefs + 30 hooks", "peach"),
+                 ("Weekly-Ads-Scorecard.xlsx", "Weekly Ads Scorecard", "Spreadsheet · every 3 days", "gold"),
+                 ("Fix-It-Checklist.pdf", "Fix-It Checklist", "PDF · when results dip", "lpeach")]
+        if bundle: files.append((f"/downloads/{k['flows_dir']}/Email-Flows-That-Sell.pdf", "Email Flows That Sell", "PDF · 5 flows, 13 emails", "sage"))
+        cards = "".join(f'<a class="offer-card" href="{p.href(fn if fn.startswith("/") else d + fn)}" download style="--bg:{COL[c][0]}" data-ev="kit_file_download"><span class="eyebrow">{t}</span><h2>{n}</h2><span class="btn b-ink">Download <span class="arr">→</span></span></a>' for fn, n, t, c in files)
+        value = "94.00" if bundle else "67.00"
+        return phero(p, "Thank you", 'Your kit is <span class="c-or">ready.</span>',
+                     ["Bookmark this page so you can download the files again. Start with the playbook, then fill in the calculator before you launch anything.",
+                      "To use a spreadsheet in Google Sheets: open Google Drive, click New, then File upload, and open the file with Google Sheets."],
+                     [("Home", "/"), ("Your downloads", "/resources/paid/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
+<p style="margin-top:26px;color:var(--muted)">A problem with a download? Email <a href="mailto:{SITE["email"]}" class="txtlink" style="color:var(--ink)">{SITE["email"]}</a> with your receipt. Rather have us run your ads? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>
+<script>window.addEventListener('load',function(){{try{{if(window.gtag&&!sessionStorage.getItem('kitp'))gtag('event','purchase',{{currency:'USD',value:{value},items:[{{item_id:'{"kit-flows" if bundle else "kit"}',item_name:'{"Meta Ads Profit Kit + Email Flows" if bundle else "Meta Ads Profit Kit"}',price:{value}}}]}});sessionStorage.setItem('kitp','1')}}catch(e){{}}}})</script>'''
+    return body
+
 def ads_kit_page(k):
     def body(p):
         buy = k["checkout"] or "#buy"
         cta = lambda label="Get the kit": f'<a class="btn b-or" href="{E(buy)}" data-ev="ads_kit_checkout">{label} for {E(k["price"])} <span class="arr">→</span></a>'
+        cta2 = lambda: f'<a class="btn b-ink" href="{E(k.get("checkout_bundle") or buy)}" data-ev="ads_kit_bundle_checkout">Kit + Email Flows for {E(k.get("bundle_price", ""))} <span class="arr">→</span></a>'
         pains = "".join(f"<li>{E(x)}</li>" for x in k["pains"])
         inside = "".join(f'<div class="kit-item rv d{i % 3}" style="--bg:{COL[c][0]}"><span class="eyebrow">{E(t)}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i, (n, t, d, c) in enumerate(k["inside"]))
         who = "".join(f"<li>{E(x)}</li>" for x in k["who"]); notfor = "".join(f"<li>{E(x)}</li>" for x in k["notfor"])
@@ -888,7 +910,7 @@ def ads_kit_page(k):
 <section class="s"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow rv">What's inside</span><h2 class="rv d1">Six tools that turn ad spend <span class="c-or">into profit.</span></h2></div></div>
 <div class="kit-grid">{inside}</div>
-<div class="kit-addon rv"><span class="eyebrow">Optional add-on at checkout · {E(ap)}</span><h3>{E(an)}</h3><p>{E(ad)}</p></div>
+<div class="kit-addon rv"><span class="eyebrow">Add-on · {E(ap)} extra</span><h3>{E(an)}</h3><p>{E(ad)}</p><div class="cta-row" style="margin-top:16px">{cta2()}</div></div>
 </div></section>
 <section class="s impact"><div class="wrap kit-two">
 <div><span class="eyebrow" style="color:var(--cream)">Built from real campaigns</span><h2 style="color:var(--cream);margin:16px 0">The system behind our own results.</h2>
@@ -904,7 +926,7 @@ def ads_kit_page(k):
 <span class="eyebrow">Meta Ads Profit Kit</span><h2>Know your numbers before you <span class="c-or">spend another dollar.</span></h2>
 <p class="lead">Profit calculator, playbook, campaign blueprint, creative briefs, fix-it checklist and weekly scorecard.</p>
 <div class="kit-price"><b>{E(k["price"])}</b><span>one-time</span></div>
-<div class="cta-row" id="buy" style="justify-content:center">{cta()}</div>
+<div class="cta-row" id="buy" style="justify-content:center">{cta()}{cta2()}</div>
 <p class="kit-note" style="margin-top:14px">Rather have it done for you? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with Artlify <span>→</span></a></p>
 </div></section>
 <section class="s"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Questions</span><h2>Before you buy</h2></div></div><div class="faq">{faq_html(k["faqs"])}</div></div></section>'''
@@ -988,6 +1010,8 @@ def build():
           "Stop wasting ad spend. The Meta Ads Profit Kit gives e-commerce brands a profit calculator, campaign blueprint, creative briefs and fix-it checklists. $67, instant download.",
           ads_kit_page(ADS_KIT), "resources", [crumbs_schema([("Home", "/"), ("Paid resources", "/resources/paid/"), (ADS_KIT["name"], f"/resources/paid/{ADS_KIT['slug']}/")]), faq_schema(ADS_KIT["faqs"])],
           noindex=not ADS_KIT["checkout"], priority="0.8")
+    for i, tok in enumerate(ADS_KIT.get("access", ())):
+        write(f"/resources/paid/{ADS_KIT['slug']}/{tok}/", "Your downloads | Artlify", "Your Meta Ads Profit Kit downloads.", ads_kit_access(ADS_KIT, i == 1), "resources", noindex=True)
     if PRODUCTS:
         live = any(r.get("url") or r.get("checkout") for r in PRODUCTS)
         write("/resources/paid/", "Marketing Kits for E-commerce Brands | Artlify",
