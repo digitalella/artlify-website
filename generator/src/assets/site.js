@@ -70,7 +70,7 @@
   if(ghlId){
     box.classList.add('ghl');
     var gw=d.getElementById('tallyWrap'); gw.hidden=false;
-    gw.innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/survey/'+encodeURIComponent(ghlId)+'" style="border:none;width:100%;" scrolling="no" id="'+ghlId+'" title="Work with Artlify: enquiry form" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>';
+    gw.innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/survey/'+encodeURIComponent(ghlId)+'" style="border:none;width:100%;min-height:760px" scrolling="no" id="'+ghlId+'" title="Work with Artlify: enquiry form"></iframe><p style="margin-top:14px;font-size:15px;text-align:center">Form not loading? <a href="https://api.leadconnectorhq.com/widget/survey/'+encodeURIComponent(ghlId)+'" target="_blank" rel="noopener" class="txtlink" style="color:var(--ink)">Open it in a new tab</a></p>';
     var gs=d.createElement('script'); gs.src='https://link.msgsndr.com/js/form_embed.js'; gs.async=true; d.body.appendChild(gs);
     var nf=d.getElementById('enq'); if(nf) nf.hidden=true;
     return;

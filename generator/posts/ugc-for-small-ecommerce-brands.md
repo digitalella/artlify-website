@@ -80,7 +80,7 @@ It depends on the route. Asking customers costs a small reward or discount. Seed
 
 ## Want UGC handled for you?
 
-Our [influencer and UGC marketing](/services/influencer-sponsorships/) service finds creators, manages seeding and briefs, and turns the best videos into ads. Or [book a free call](/book-a-call/) to talk about your brand.
+Our [influencer and UGC marketing](/services/influencer-sponsorships/) service finds creators, manages seeding and briefs, and turns the best videos into ads. Or [book a free call](/work-with-us/) to talk about your brand.
 
 ## Frequently asked questions
 

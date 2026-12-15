@@ -87,7 +87,7 @@ None of these needs millions in funding. They need clear choices and consistent 
 
 ## Want help building your brand this way?
 
-We help product brands find their hero product, build content people share and set up the email flows that bring customers back. See our [social media management](/services/social-media-management/) service or [book a free call](/book-a-call/).
+We help product brands find their hero product, build content people share and set up the email flows that bring customers back. See our [social media management](/services/social-media-management/) service or [book a free call](/work-with-us/).
 
 ## Frequently asked questions
 

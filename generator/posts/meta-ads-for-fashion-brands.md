@@ -92,7 +92,7 @@ For a new drop, we run teaser content and a waitlist first, then open the launch
 ## Want help with your fashion brand's ads?
 
 - **Run them yourself:** the [Meta Ads Profit Kit](/resources/paid/meta-ads-profit-kit/) includes a profit calculator, campaign blueprint, creative briefs and fix-it checklists for product brands.
-- **Have us run them:** see our [paid ads service](/services/paid-ads/) or [book a free call](/book-a-call/).
+- **Have us run them:** see our [paid ads service](/services/paid-ads/) or [book a free call](/work-with-us/).
 
 ## Frequently asked questions
 

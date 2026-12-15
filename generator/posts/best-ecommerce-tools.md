@@ -145,7 +145,7 @@ Add Google Merchant Center, TikTok, loyalty, referrals and a helpdesk as each on
 
 ## Want us to set up your tools?
 
-We set up tracking, email flows, reviews and analytics as part of our [landing page and funnel](/services/funnel-building/) and [email automation](/services/marketing-automation/) services. Or [book a free call](/book-a-call/) and we'll look at your current stack together.
+We set up tracking, email flows, reviews and analytics as part of our [landing page and funnel](/services/funnel-building/) and [email automation](/services/marketing-automation/) services. Or [book a free call](/work-with-us/) and we'll look at your current stack together.
 
 ## Frequently asked questions
 

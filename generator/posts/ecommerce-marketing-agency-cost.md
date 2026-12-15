@@ -73,7 +73,7 @@ See the full case studies on our [work page](/work/).
 
 ## Get a quote for your store
 
-See our current [social media packages and growth offers](/offers/), or [book a free call](/book-a-call/) and we'll recommend the right mix for your store and budget.
+See our current [social media packages and growth offers](/offers/), or [book a free call](/work-with-us/) and we'll recommend the right mix for your store and budget.
 
 ## Frequently asked questions
 

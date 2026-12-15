@@ -349,7 +349,7 @@ def home(p):
 <span class="pill rv"><i></i>E-commerce marketing agency</span>
 <h1 class="rv d1">We get your products seen, wanted and <span class="hl" style="white-space:nowrap">sold out.</span></h1>
 <p class="lead rv d2">Social media, content, ads and email for e-commerce brands, run as one system and built around your store.</p>
-<div class="cta-row rv d3"><a href="{p.href("/book-a-call/")}" class="btn b-ink">Book a Free Call <span class="arr">→</span></a><a href="{p.href("/work/")}" class="btn b-or">See Our Results <span class="arr">→</span></a></div>
+<div class="cta-row rv d3"><a href="{p.href("/work-with-us/")}" class="btn b-ink">Book a Free Call <span class="arr">→</span></a><a href="{p.href("/work/")}" class="btn b-or">See Our Results <span class="arr">→</span></a></div>
 <p class="alt rv d4">Want to see the packages first? <a href="{p.href("/offers/")}" class="txtlink">View our offers <span>→</span></a></p>
 </div>
 <div class="stage rv d2">

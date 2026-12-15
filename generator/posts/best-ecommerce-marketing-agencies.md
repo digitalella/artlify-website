@@ -55,7 +55,7 @@ What makes us different is that we run our own store too. We built Onyi Africa, 
 
 **Consider someone else if:** you're a very large brand that only needs a single specialist channel, such as enterprise paid search.
 
-[Book a free call with Artlify](/book-a-call/)
+[Book a free call with Artlify](/work-with-us/)
 
 ## 2. Common Thread Collective: best for forecasting-led DTC growth
 
@@ -135,7 +135,7 @@ For a full checklist, read our guide on [how to choose an e-commerce marketing a
 
 ## Ready to scale your brand?
 
-If you're a growing product brand and want content, social, ads and email working as one system, [book a free call with Artlify](/book-a-call/). We'll look at your store and tell you honestly where the biggest opportunity is, even if the answer is that you don't need an agency yet.
+If you're a growing product brand and want content, social, ads and email working as one system, [book a free call with Artlify](/work-with-us/). We'll look at your store and tell you honestly where the biggest opportunity is, even if the answer is that you don't need an agency yet.
 
 ## Frequently asked questions
 

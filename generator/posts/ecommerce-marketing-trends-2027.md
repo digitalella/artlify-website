@@ -80,7 +80,7 @@ Then add a quiz or preference question to your sign-up form, and keep improving 
 
 ## Want help putting this into practice?
 
-We build social media, content, ads and email for e-commerce brands, all around these shifts. See our [services](/services/) or [book a free call](/book-a-call/).
+We build social media, content, ads and email for e-commerce brands, all around these shifts. See our [services](/services/) or [book a free call](/work-with-us/).
 
 Sources: [Salsify, Top Ecommerce Trends To Watch in 2027](https://www.salsify.com/blog/2027-top-ecommerce-trends) and [Yotpo, Ecommerce trends for 2027](https://www.yotpo.com/blog/ecommerce-trends-predictions/).
 
