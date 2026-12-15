@@ -687,6 +687,9 @@ def post_page(b):
         svcs = "".join(f'<a href="{p.href("/services/" + s["slug"] + "/")}">{E(s["name"])}</a>' for s in SERVICES if s["slug"] in c["services"])
         upd = f'<span>&middot;</span><span>Updated <time datetime="{b["updated"]}">{fdate(b["updated"])}</time></span>' if b["updated"] != b["date"] else ""
         dk = ' style="color:var(--cream)"' if COL[b["color"]][1] else ""
+        kitbox = ""
+        if ADS_KIT.get("checkout") and (c.get("slug") == "meta-ads" or "ads" in b["slug"]):
+            kitbox = f'<aside class="kit-addon" style="margin:40px 0 0;background:var(--lemon);border-style:solid"><span class="eyebrow">Paid resource · {E(ADS_KIT["price"])}</span><h3>Run this with the Meta Ads Profit Kit</h3><p>A profit calculator that tells you what a sale is allowed to cost, the exact first campaign to launch, 10 ad briefs, a weekly scorecard and a fix-it checklist. Built for e-commerce brands.</p><div class="cta-row" style="margin-top:16px"><a class="btn b-ink" href="{p.href("/resources/paid/" + ADS_KIT["slug"] + "/")}" data-ev="blog_kit_click">See the kit <span class="arr">→</span></a></div></aside>'
         return f'''<section class="s" style="padding-top:clamp(30px,5vw,60px)"><article class="wrap"><div class="article">
 {crumbs_html(p, [("Home", "/"), ("Blog", "/blog/"), (c["name"], curl(c)), (b["title"], purl(b))])}
 <a href="{p.href(curl(c))}" class="pill"><i></i>{E(c["name"])}</a>
@@ -697,6 +700,7 @@ def post_page(b):
 {toc}
 <div class="prose">{prose}</div>
 {faqs}
+{kitbox}
 <aside class="author-box"><span class="av">{wimg(p, "founder", AUTHOR["name"], sizes="72px")}</span><div><span class="eyebrow">Written by</span><h2>{E(AUTHOR["name"])}</h2><p class="role">{E(AUTHOR["role"])}</p><p>{E(AUTHOR["bio"])}</p>{f'<p><a href="{AUTHOR["same_as"][0]}" target="_blank" rel="noopener me" class="txtlink">Connect on LinkedIn <span>&rarr;</span></a></p>' if AUTHOR["same_as"] else ""}</div></aside>
 <aside class="post-cta"><h2>Want this done for you?</h2><p>Artlify plans and runs marketing for coaches and growing brands.</p><p class="svc-links">{svcs}</p><a href="{p.href("/work-with-us/")}" class="btn b-le" style="border-color:var(--ink)">Work With Us <span class="arr">&rarr;</span></a></aside>
 </div></article></section>
@@ -847,7 +851,7 @@ def playbook_thanks(r):
 <div class="cta-row"><a class="btn b-or" href="{p.href("/downloads/" + r["slug"] + ".pdf")}" download data-ev="playbook_download">Download the PDF <span class="arr">→</span></a></div>
 <h2 style="margin:56px 0 22px">While you’re here</h2>
 <div class="offer-grid">
-<a class="offer-card" href="{p.href("/resources/paid/")}" style="--bg:var(--lemon)"><span class="eyebrow">Do it yourself</span><h2>Paid resources</h2><p>Kits for Meta ads, email flows, content and launches, built from the same system.</p><span class="btn b-ink">See the kits <span class="arr">→</span></span></a>
+<a class="offer-card" href="{p.href("/resources/paid/meta-ads-profit-kit/")}" style="--bg:var(--lemon)"><span class="eyebrow">Do it yourself · $67</span><h2>Meta Ads Profit Kit</h2><p>Turn your best posts into ads that pay. Profit calculator, campaign blueprint, ad briefs and fix-it checklist.</p><span class="btn b-ink">See the kit <span class="arr">→</span></span></a>
 <a class="offer-card" href="{p.href("/offers/")}" style="--bg:var(--peach)"><span class="eyebrow">Done for you</span><h2>This season’s offers</h2><p>Limited-time packages for e-commerce brands that want it handled.</p><span class="btn b-ink">See the offers <span class="arr">→</span></span></a>
 <a class="offer-card" href="{p.href("/work-with-us/")}" style="--bg:var(--sage)"><span class="eyebrow">Talk to us</span><h2>Work with Artlify</h2><p>Tell us about your brand and we’ll come back with a plan.</p><span class="btn b-ink">Work with us <span class="arr">→</span></span></a>
 </div></div></section>
