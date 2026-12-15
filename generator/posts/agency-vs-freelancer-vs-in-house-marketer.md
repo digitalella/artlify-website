@@ -1,11 +1,11 @@
 ---
 title: Agency vs Freelancer vs In-House Marketer: Which Should You Hire?
 seo: Agency vs Freelancer vs In-House: Who Should You Hire?
-description: Compare an agency, freelancer and in-house marketer by scope, management, costs and ownership to choose the right support for your business.
+description: Agency, freelancer or in-house marketer for your online store? Compare scope, management, costs and ownership to choose the right marketing support for your brand.
 slug: agency-vs-freelancer-vs-in-house-marketer
 category: hiring-an-agency
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-15
 excerpt: Compare an agency, freelancer and in-house marketer by scope, management, costs and ownership to choose the right support for your business.
 quick: Hire an agency when you need coordinated marketing services, a freelancer for a defined specialist responsibility, or an in-house marketer for an embedded role. Compare the actual scope, skills, management requirements and total cost of each option. Your best choice depends on the gap you need filled and the support you can provide.
 ---
@@ -35,7 +35,7 @@ Avoid assuming an agency includes every discipline, a freelancer works alone or 
 
 Consider an agency when your brief involves several connected services and you want a clear owner for coordinating them. Check that the proposed team really covers those services.
 
-For a coach, you might need content, ad creative, a sales page and nurturing emails to support the same programme. For an e-commerce business, you might need product messaging, campaigns and follow-up organised around the same offer.
+For an e-commerce brand, a single launch might need product content, ad creative, a landing page and email flows, all saying the same thing at the same time. That is hard to coordinate across three freelancers.
 
 Ask the agency:
 
@@ -115,9 +115,9 @@ Request examples that show relevant judgement, a clear contribution and an hones
 
 Ask them to explain the problem, their role, what they changed and what happened. If they show team work, ask which parts they personally handled.
 
-Artlify's work with Coach of Success involved improving the content direction and building a funnel from ad creative through the landing page and nurturing emails. Her original challenge was attracting qualified leads alongside a social presence that needed optimisation.
+Bella Books, an online bookstore, came to us with stalling sales, ads that weren't converting and a WooCommerce store that couldn't track purchases properly. We moved the store to Shopify with the Meta Pixel, restructured the offers and pricing, set up Omnisend email flows and ran Meta campaigns.
 
-The result: she landed her first five clients for her $5,000 coaching programme.
+The result: ₦123.77M in sales from December 2025 to May 2026, up 118% on the previous period.
 
 Ask every candidate for the same three things: the problem, their contribution and a verified result.
 

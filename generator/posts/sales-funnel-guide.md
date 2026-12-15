@@ -1,13 +1,13 @@
 ---
-title: Sales Funnels Explained: How to Build One That Converts in 2027
-seo: How to Build a Sales Funnel in 2027 | Artlify
-description: Build a sales funnel around your offer, landing page, lead capture and follow-up. A practical guide for coaches and e-commerce businesses.
+title: E-commerce Sales Funnels: How to Build One That Converts in 2027
+seo: How to Build an E-commerce Sales Funnel in 2027 | Artlify
+description: Build an e-commerce sales funnel that turns ad clicks into orders: offer, landing page, pop-up, checkout and email follow-up. A practical guide for product brands.
 slug: sales-funnel-guide
 category: funnels-automation
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-15
 pillar: yes
-excerpt: Build a sales funnel around your offer, landing page, lead capture and follow-up. A practical guide for coaches and e-commerce businesses.
+excerpt: Turn ad clicks into orders: offer, landing page, pop-up, checkout and email follow-up, step by step for product brands.
 quick: Build a sales funnel by defining your offer, mapping the decisions a buyer must make and creating a clear next step at each stage. Connect your content or ads to a relevant destination, capture only the information needed and plan follow-up. Test the complete journey before launch and review where people stop progressing.
 ---
 
@@ -15,7 +15,7 @@ You have content, an advert and a page to send people to. But what happens after
 
 A funnel plan makes those next steps explicit. It tells your team what the prospective customer needs to understand and who is responsible for helping them move forward.
 
-This guide focuses on building that journey for a coaching offer or online store.
+This guide focuses on building that journey for an online store, from the first ad or post to checkout and the second order.
 
 ## What is a sales funnel in practical terms?
 
@@ -39,7 +39,7 @@ Decide what you are selling, who it is for and what action you want a suitable p
 Prepare:
 
 1. The problem or need the offer addresses.
-2. The product or programme details.
+2. The product details: sizes, variants, materials and use.
 3. The price and payment terms.
 4. The intended customer and any eligibility conditions.
 5. Delivery, availability and relevant policies.
@@ -47,22 +47,21 @@ Prepare:
 
 If these details are unsettled, record them as open decisions. Do not let a designer or automation tool silently decide them.
 
-For example, an application funnel needs a definition of a suitable applicant. A product funnel needs accurate stock, fulfilment and buying information.
+For example, a launch funnel needs a waitlist and a release date. Every product funnel needs accurate stock, shipping and returns information.
 
-## How should coaching and e-commerce funnels differ?
+## How should a funnel differ for cold and warm shoppers?
 
-Design the funnel around the buying decision and delivery model of the offer. A coaching application and a product checkout need different information, actions and follow-up.
+Design the funnel around how well the shopper already knows you. Someone seeing your brand for the first time needs different information and a different offer from a past customer.
 
 Use this comparison to plan the work:
 
-| Decision | Coaching offer | E-commerce offer |
+| Decision | Cold shopper (first visit) | Warm shopper (follower, subscriber or past buyer) |
 |---|---|---|
-| Suitability | Who should apply? | Who is the product for? |
-| Details | Programme, support and delivery | Features, fit, variants and availability |
-| Next step | Application, call or purchase | Product selection and checkout |
-| Follow-up | Questions, suitability and booking | Product questions and order support |
-| Capacity | Places and service delivery | Stock and fulfilment |
-| Review | Qualified applications and enrolments | Completed orders and contribution |
+| What they need | Who is this brand and is the product for me? | Why buy now, and what's new? |
+| Best destination | A focused landing or product page that matches the ad | The new drop, a bundle or a restock |
+| Offer | First-order discount or free shipping for an email | Early access, loyalty reward or bundle |
+| Follow-up | Welcome emails and browse or cart reminders | Launch emails, post-purchase and win-back flows |
+| Main number | Cost per first purchase | Repeat purchase rate |
 
 These are suggested routes, not requirements. Choose the simplest journey that fits your actual offer and the decision your customer needs to make.
 
@@ -80,9 +79,9 @@ Create a worksheet with these columns:
 - Team or system responsible.
 - What happens next.
 
-For a coach, trace the path from a piece of content to the programme page, application and response. For a store, trace the path from the product message to product selection, checkout and confirmation.
+Trace the path from the ad or post to the product page, add to cart, checkout and order confirmation. Then do it again on your phone, because most of your shoppers will.
 
-Then inspect the handovers. Does the page explain what the content promised? Does an applicant know when and how to expect a response? Identify missing decisions before building the system.
+Then inspect the handovers. Does the page show the exact product the ad promised? Is the price, shipping cost and delivery time clear before checkout? Identify missing decisions before building the system.
 
 ## What should the landing page include?
 
@@ -106,30 +105,31 @@ If a form or checkout belongs on the page, test it as a customer. Confirm the fi
 
 Ask for information that has a defined purpose in the sales process. Decide how each answer will inform follow-up before adding the question to a form.
 
-For a coaching application, you might need to understand the person's goal, current situation and suitability. Include budget or timing questions only where they help you decide the next step.
+For most stores, an email address (and a phone number for SMS) is enough. A pop-up with a first-order offer, a quiz that recommends the right product or a waitlist for a new drop are the usual ways to capture it.
 
 Create a response plan for:
 
-1. Suitable applicants.
-2. People who need more information.
-3. People who are outside the offer's scope.
-4. Incomplete applications.
+1. New subscribers who haven't bought yet.
+2. Shoppers who viewed a product but didn't add to cart.
+3. Shoppers who abandoned their cart or checkout.
+4. First-time buyers you want to turn into repeat customers.
 
-Explain what happens after submission. Avoid inviting an application if no one owns the response. Document data handling and permission requirements using guidance relevant to your market.
+Explain what happens after someone signs up, and deliver the discount or guide straight away. Document data handling and permission requirements using guidance relevant to your market.
 
 ## What should your follow-up sequence say?
 
 Write follow-up that delivers what was promised, answers relevant questions and explains the next step. Plan the messages around the person's action and your real process.
 
-For a coaching enquiry, a proposed sequence might:
+For a new subscriber, a welcome series might:
 
-- Confirm receipt or deliver the requested resource.
-- Explain suitability and programme structure.
-- Answer a common concern.
-- Share an approved, verified example.
-- Invite the relevant application or booking action.
+- Deliver the discount code or guide they signed up for.
+- Tell the brand story and why the product exists.
+- Show best sellers and how people use them.
+- Answer the most common question (sizing, shipping or returns).
+- Share real customer reviews and photos.
+- Remind them the first-order offer is about to expire.
 
-For a store, plan the information appropriate to the product and customer action. Verify the capabilities and permissions of the tools you use before implementing automated messages.
+Then add abandoned cart, post-purchase and win-back flows. Verify the capabilities and permissions of the tools you use before implementing automated messages.
 
 ## What should you test before launch?
 
@@ -153,11 +153,11 @@ Ask someone unfamiliar with the build to explain the next step after using it. T
 
 Track the actions you defined and compare progression between stages using consistent records. Review the business outcome alongside the intermediate steps.
 
-For a coaching offer, agree how to record applications, qualified applicants, booked calls, attendance and enrolments. For an online store, agree how to review product visits, checkout activity, orders and relevant costs.
+For an online store, track sessions, add-to-cart rate, checkout started, conversion rate, average order value, cost per purchase and repeat purchase rate. Check your ad platform's numbers against the orders in your store, not just what the ad platform reports.
 
 Where measurement depends on platform tools, check implementation and the current documentation before interpreting the figures.
 
-Avoid assigning a cause from one number alone. If applications are unsuitable, examine the message, offer and qualification criteria. If sales are weak, investigate what happens after the application as well.
+Avoid assigning a cause from one number alone. If people click but don't add to cart, look at the product page and price. If they add to cart but don't buy, look at shipping costs, delivery times and the checkout itself.
 
 Keep a decision log showing the issue, change made and evidence you will review next.
 
@@ -165,9 +165,9 @@ Keep a decision log showing the issue, change made and evidence you will review 
 
 Artlify's funnel work can connect content, ads, landing pages and nurturing within an agreed scope. Request a proposal defining which parts your business needs and who will implement them.
 
-For Coach of Success, we developed content strategy and pillars, ad creative direction, a sales landing page, nurturing and email copy. Her brief involved difficulty attracting qualified leads and a social presence that needed optimisation.
+Bella Books, an online bookstore, came to us with stalling sales, ads that weren't converting and a WooCommerce store that couldn't track purchases properly. We moved the store to Shopify with the Meta Pixel, restructured the offers and pricing, set up Omnisend email flows and ran Meta campaigns.
 
-The result: she landed her first five clients for her $5,000 coaching programme.
+The result: ₦123.77M in sales from December 2025 to May 2026, up 118% on the previous period.
 
 Artlify takes on funnel builds as one-off projects, or as part of a monthly retainer with a three-month minimum. You keep your ad accounts, pages and content, and at handover you receive a complete folder of materials plus your marketing strategy document.
 
@@ -183,7 +183,7 @@ Treat sales as the intended outcome rather than a guaranteed result. Define the 
 
 ### Does Artlify write funnel email copy?
 
-Artlify's work with Coach of Success included nurturing and email copy alongside the wider funnel. For your engagement, the proposal should specify the messages, implementation and approval responsibilities included. Do not assume every service or tool setup is covered without checking the written scope.
+Yes. For our own fashion brand, Onyi Africa, automated email flows bring in 85% of email revenue. For your engagement, the proposal should specify the messages, implementation and approval responsibilities included. Do not assume every service or tool setup is covered without checking the written scope.
 
 ### Who receives the funnel materials after the engagement?
 

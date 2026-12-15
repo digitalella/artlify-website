@@ -1,12 +1,12 @@
 ---
-title: What Is a Marketing Funnel? A Plain-English Guide
-seo: What Is a Marketing Funnel? A Plain-English Guide | Artlify
-description: Understand marketing funnel stages, see coaching and e-commerce examples, and learn how to identify unclear steps in your customer journey.
+title: What Is a Marketing Funnel? A Plain-English Guide for E-commerce
+seo: What Is a Marketing Funnel? E-commerce Examples | Artlify
+description: What a marketing funnel is, the stages from discovery to repeat purchase, and a real e-commerce funnel example you can copy for your online store.
 slug: what-is-a-marketing-funnel
 category: funnels-automation
 date: 2026-11-13
-updated: 2026-11-15
-excerpt: Understand marketing funnel stages, see coaching and e-commerce examples, and learn how to identify unclear steps in your customer journey.
+updated: 2026-12-15
+excerpt: The stages from discovery to repeat purchase, explained in plain English, with an e-commerce funnel example you can copy.
 quick: A marketing funnel is a planning framework for how someone discovers your business, learns about an offer and decides what to do next. Use it to connect content, advertising, pages and follow-up around the customer's questions. Map the intended journey, assign responsibility for each step and review where the experience needs clarification.
 ---
 
@@ -39,32 +39,28 @@ Here is a practical comparison:
 | Decision | What am I buying and how? | Offer details, terms and next action |
 | Post-purchase | What happens now? | Confirmation, delivery and support |
 
-You'll also see the classic four stages called awareness, interest, decision and action. The labels matter less than the questions. If a person cannot understand programme suitability or delivery terms, adding another stage name will not answer them. Assign the content and response needed instead.
+You'll also see the classic four stages called awareness, interest, decision and action. The labels matter less than the questions. If a shopper can't work out their size or the delivery time, adding another stage name will not answer them. Assign the content and response needed instead.
 
 ## What is the difference between a marketing funnel and a sales funnel?
 
 Use “marketing funnel” here for the wider planning journey and “sales funnel” for the route focused on a buying action. Define the terms with your team so responsibilities remain clear.
 
-For a coaching business, your marketing plan might include educational content, profile information and a resource. The sales-focused route might centre on the programme page, application, conversation and enrolment.
-
 For a store, the wider plan could cover discovery content and product education, while the purchase route covers product selection, checkout and confirmation.
 
 These are working definitions for this article. The practical question is who owns the handover between stages. Ask that before debating which label belongs on the diagram.
 
-## What is an example of a coaching marketing funnel?
+## What is an example of a product launch funnel?
 
-A coaching funnel can connect useful content to programme information, an appropriate application and a managed response. Build it around the real requirements of the offer.
+A launch funnel builds demand before the product goes live, so you sell to people who are already waiting instead of starting from zero on launch day.
 
-Consider this hypothetical journey:
+This is the shape we use for collection drops:
 
-1. A coach publishes a lesson relevant to the intended client.
-2. The content directs interested people to programme details.
-3. The page explains who the offer suits.
-4. A suitable person completes an application.
-5. The business reviews the information and responds.
-6. The person decides whether to enrol.
-
-Your offer might use a direct purchase or another route. Choose the steps that support an informed decision and that your team can actually manage.
+1. Teaser content and ads show the new collection without revealing everything.
+2. Interested people join a waitlist for early access.
+3. Waitlist emails and stories build anticipation in the week before launch.
+4. The waitlist gets access first, often with a small reward.
+5. Ads open the launch to everyone, retargeting people who engaged.
+6. Post-purchase emails ask for reviews and photos to use in the next campaign.
 
 ## What is an example of an e-commerce funnel?
 
@@ -103,7 +99,7 @@ If an existing page can serve the purpose, assess it before commissioning a repl
 
 Use lead nurturing to mean planned follow-up that provides relevant information and explains the next step. Write it around the person's action, questions and the offer you actually provide.
 
-For a resource request, begin by delivering the promised resource. For an application, explain the review process and what the applicant should expect.
+For an email signup, deliver the promised discount or guide straight away. For a waitlist, tell people exactly when and how they'll get access.
 
 Then decide which questions a follow-up message should answer. Avoid sending a sequence simply because the software allows it.
 
@@ -132,12 +128,12 @@ Record the issue, proposed change and evidence needed to assess it. Do not claim
 
 Measure the actions that support your objective and define how each will be recorded. Use the figures to guide investigation rather than treating them as a complete account of customer behaviour.
 
-For a coaching programme, agree how to identify suitable applications, bookings and enrolments. For a store, agree how to review product interest, completed orders and relevant costs.
+For a store, agree how to review product views, add-to-carts, completed orders, cost per purchase and repeat purchases.
 
 Keep these distinctions visible:
 
 - Recorded actions versus assumptions.
-- Qualified enquiries versus all enquiries.
+- First orders versus repeat orders.
 - Platform reports versus business records.
 - Revenue versus the costs involved.
 - Known customer journeys versus uncertain attribution.
@@ -148,9 +144,9 @@ Where your reporting relies on software or advertising integrations, verify the 
 
 Artlify can connect content, Meta ads, landing pages and follow-up within an agreed service scope. The proposal should define the problem, deliverables, responsibilities and review process.
 
-Coach of Success came to Artlify with difficulty finding qualified leads and a social presence that needed optimisation. Our work included content strategy, content pillars, ad creative direction, a sales landing page, nurturing and email copy.
+Bella Books, an online bookstore, came to us with stalling sales, ads that weren't converting and a WooCommerce store that couldn't track purchases properly. We moved the store to Shopify with the Meta Pixel, restructured the offers and pricing, set up Omnisend email flows and ran Meta campaigns.
 
-The result: she landed her first five clients for her $5,000 coaching programme.
+The result: ₦123.77M in sales from December 2025 to May 2026, up 118% on the previous period.
 
 For a practical build process, read [How to Build a Sales Funnel](/blog/sales-funnel-guide/).
 

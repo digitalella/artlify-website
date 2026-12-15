@@ -1,18 +1,18 @@
 ---
-title: How Much Should You Spend on Facebook and Instagram Ads?
-seo: How Much Should You Spend on Facebook Ads? | Artlify
-description: Plan your Facebook and Instagram ads budget around margins, customer costs and cash flow. Learn what to calculate before increasing spend.
+title: How Much Should an E-commerce Brand Spend on Facebook and Instagram Ads?
+seo: How Much to Spend on Facebook Ads for E-commerce | Artlify
+description: Work out your Facebook and Instagram ads budget from your margins, break-even ROAS and cash flow. A simple method for online stores before you increase spend.
 slug: facebook-instagram-ads-budget
 category: meta-ads
 date: 2026-11-15
-updated: 2026-11-15
-excerpt: Plan your Facebook and Instagram ads budget around margins, customer costs and cash flow. Learn what to calculate before increasing spend.
+updated: 2026-12-15
+excerpt: Work out your ads budget from your margins, break-even ROAS and cash flow before you increase spend.
 quick: Set your Facebook and Instagram ads budget using your margins, acquisition costs, sales capacity and available cash. Start with a defined test you can fund, then review the business outcome before increasing spend. Keep media spend, agency fees and production costs visible so a campaign's sales figures do not hide an unprofitable overall commitment.
 ---
 
 Before asking how much to spend on ads, ask how much your business can afford to pay for a customer. That gives your budget a commercial starting point.
 
-An online store and a coaching business need different inputs. The store must account for products, fulfilment and returns. The coach must consider programme delivery, sales handling and capacity.
+For an online store, that means knowing your product cost, shipping, payment fees, returns and the money you keep from an average order.
 
 This guide gives you a method and a benchmark to start from. Use your own figures, identify the assumptions and decide what evidence would justify further investment.
 
@@ -55,22 +55,24 @@ This is a planning contribution calculation, not a complete accounting statement
 
 If you sell different products, calculate by product or order mix where practical. Do not assume one margin applies to every order.
 
-## How should a coaching business plan an ads budget?
+## What is break-even ROAS and how do you use it?
 
-Start with programme economics, delivery capacity and the route from enquiry to enrolment. Set a budget against completed sales and qualified opportunities, not lead volume alone.
+Break-even ROAS is the return on ad spend at which an order covers its own costs and the ad, with nothing left over. Below it, every sale loses money. Above it, ads are adding profit.
+
+**Break-even ROAS = average order value ÷ (average order value − product, shipping and payment costs per order).**
+
+For example, if your average order is $60 and it costs you $24 to make, pack and ship it, you keep $36. Your break-even ROAS is 60 ÷ 36, about 1.7. Any campaign returning less than 1.7 is losing money on the first order.
 
 Write down:
 
-1. The amount collected per enrolment.
-2. Direct delivery and sales costs.
-3. The number of clients you can serve.
-4. What makes an enquiry qualified.
-5. How calls and sales are recorded.
-6. The cash available during the test.
+1. Your average order value.
+2. Product, packaging and shipping cost per order.
+3. Payment and app fees per order.
+4. Your return or refund rate.
+5. How many orders you can fulfil each week.
+6. The cash you can spend during the test without hurting stock or payroll.
 
-Use your verified enquiry-to-sale rate where available. If you do not have one, avoid borrowing a conversion rate from another business and presenting it as a forecast.
-
-Define the assumptions you will test. Ask how the budget decision changes if fewer suitable prospects book or attend than expected.
+If customers often buy again, you can afford to pay more for a first order. Use your own repeat purchase rate, not an average from another brand.
 
 ## How do you work backwards from a sales goal?
 
@@ -132,7 +134,7 @@ Review:
 - Completed purchases or qualified opportunities.
 - Contribution and acquisition costs.
 - Tracking compared with business records.
-- Available inventory or programme capacity.
+- Available inventory and restock times.
 - Customer response and fulfilment.
 - Cash available for the next period.
 
@@ -160,9 +162,7 @@ You may decide to invest in preparation first. That is a valid commercial decisi
 
 Artlify's budget discussion should begin with your offer, costs, goal and current marketing setup. Request a scoped proposal that distinguishes management responsibilities from the campaign spend.
 
-Our work with Coach of Success covered the content direction and funnel from ad creative to landing page and nurturing. It illustrates why the budget conversation can involve more than campaign management.
-
-The result: she landed her first five clients for her $5,000 coaching programme.
+On our own fashion brand, Onyi Africa, top Meta campaigns returned up to 20× ad spend (as reported by Meta), but we still check every week against Shopify orders before increasing budget. For a ready-made calculator, see the [Meta Ads Profit Kit](/resources/paid/meta-ads-profit-kit/).
 
 Artlify's fees typically range from $500 to $10,000 (USD), depending on scope. Depending on the engagement, that's quoted as a monthly fee or as a total for the agreed work. The minimum engagement is three months. Ad spend isn't included: you pay Meta directly from your own card, and the ad account stays in your name.
 

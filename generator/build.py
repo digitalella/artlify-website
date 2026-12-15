@@ -52,7 +52,7 @@ def org_schema():
          "image": BASE + "/assets/img/og-image.jpg", "description": SITE["description"], "foundingDate": SITE["founded"],
          "areaServed": "Worldwide",
          "founder": {"@type": "Person", "@id": BASE + "/#author", "name": AUTHOR["name"], "sameAs": AUTHOR["same_as"]},
-         "knowsAbout": [s["name"] for s in SERVICES] + ["Digital marketing", "Marketing for coaches", "E-commerce marketing"],
+         "knowsAbout": [s["name"] for s in SERVICES] + ["E-commerce marketing", "Shopify marketing", "Meta ads for e-commerce", "Email marketing for e-commerce"],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Marketing services", "itemListElement": [
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f'{BASE}/services/{s["slug"]}/'}} for s in SERVICES]}}
     if same: o["sameAs"] = same
@@ -136,7 +136,7 @@ def footer(p):
 <a class="badge" href="{p.href("/work-with-us/")}" aria-label="Start a project"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="98" fill="#DF8919"/><text font-family="Garute, sans-serif" font-weight="600" font-size="13" fill="#1C1913"><textPath href="#fc" textLength="498" lengthAdjust="spacing">WORK WITH ARTLIFY ✦ WORK WITH ARTLIFY ✦</textPath></text></svg><b>↗</b></a>
 </div>
 <div class="f-grid">
-<div class="f-brand">{logo(p, True)}<p>A full-service marketing agency helping coaches and growing brands with strategy, social, content, ads, funnels and automation.</p>
+<div class="f-brand">{logo(p, True)}<p>A full-service e-commerce marketing agency. Social media, content, launches, ads, email and funnels for product brands.</p>
 <div class="socials"><a href="{ig}"{ext(ig)} aria-label="Artlify on Instagram">{SOC["ig"]}</a><a href="{li}"{ext(li)} aria-label="Artlify on LinkedIn">{SOC["li"]}</a><a href="{em}" aria-label="Email Artlify">{SOC["em"]}</a>{wa_icon}</div>{phone_line}</div>
 <div class="f-col big"><h4>Explore</h4><a href="{p.href("/about/")}">About</a><a href="{p.href("/services/")}">Services</a><a href="{p.href("/work/")}">Work</a><a href="{p.href("/blog/")}">Blog</a>{f'<a href="{p.href("/offers/")}">Offers</a>' if OFFERS else ""}<a href="{p.href("/work-with-us/")}">Contact</a></div>
 <div class="f-col sm"><h4>Services</h4>{svc}<a href="{p.href("/services/")}">All services →</a></div>
@@ -331,9 +331,9 @@ def home(p):
     spans = [True, False, False, False, False, False, True, False, False, False]
     svc = "".join(svc_card(p, s, w) for s, w in zip(SERVICES, spans))
     tabs = "".join(f'<button class="tab" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">For {E(n)}</button>' for i, (k, n, w, c, t) in enumerate(AUDIENCES))
-    shapes_for = {"coaches": 2, "ecommerce": 6, "business": 8}
+    shapes_for = {"launch": 2, "grow": 6, "scale": 8}
     panels = "".join(f'''<div class="panel" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{"" if i == 0 else " hidden"}>
-<div class="l"><h3>{E(n)}</h3><p>{E(t)}</p><div><a href="{p.href("/work-with-us/")}" class="btn b-ink">Let’s talk growth <span class="arr">→</span></a></div></div>
+<div class="l"><h3>{E(n)}</h3><p>{E(t)}</p><div><a href="{p.href("/work-with-us/")}" class="btn b-ink">Book a free call <span class="arr">→</span></a></div></div>
 <div class="r" style="--bg:{COL[c][0]};{"color:var(--cream)" if COL[c][1] else ""}">{shape(p, shapes_for[k], cls="", w=360).replace('class=""', 'style="right:-6%;bottom:-8%"')}<span class="word">{w.replace(" ", "<br>")}</span></div></div>''' for i, (k, n, w, c, t) in enumerate(AUDIENCES))
     why = "".join(f'<div class="wy rv d{i}"><span class="n">{i+1}</span><h3>{E(h)}</h3><p>{E(t)}</p></div>' for i, (h, t) in enumerate(WHY))
     pcols = ["var(--peach)", "var(--lemon)", "var(--orange)", "var(--sage)", "var(--lpeach)"]
@@ -341,28 +341,28 @@ def home(p):
     ecol = [("var(--sage)", ""), ("var(--teal)", " f"), ("var(--lemon)", "")]
     eng = "".join(f'<div class="en rv d{i}{ecol[i][1]}" style="--bg:{ecol[i][0]}"><span class="k">{E(k)}</span><h3>{E(h)}</h3><p>{E(t)}</p></div>' for i, (k, h, t) in enumerate(ENGAGEMENTS))
     marq = "".join(f"<span>{E(s['short'])}</span>" for s in SERVICES) * 2
-    ring = '<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Garute, sans-serif" font-weight="600" font-size="11" fill="#1C1913"><textPath href="#circ" textLength="548" lengthAdjust="spacing">ARTLIFY ✦ STRATEGY ✦ CONTENT ✦ SOCIAL ✦ ADS ✦ FUNNELS ✦ AUTOMATION ✦</textPath></text></svg>'
+    ring = '<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Garute, sans-serif" font-weight="600" font-size="11" fill="#1C1913"><textPath href="#circ" textLength="548" lengthAdjust="spacing">ARTLIFY ✦ CONTENT ✦ SOCIAL ✦ ADS ✦ EMAIL ✦ LAUNCHES ✦ SALES ✦</textPath></text></svg>'
     obar = f'<a class="offer-bar" href="{p.href("/offers/")}"><b>{E(OFFERS_SEASON)} are live:</b> {E(" · ".join(o["deal"] for o in OFFERS))} <span class="arr">→</span></a>' if OFFERS else ""
     return obar + f'''
 <section class="hero"><div class="wrap hero-grid">
 <div>
-<span class="pill rv"><i></i>Full-service marketing agency</span>
-<h1 class="rv d1">The marketing agency that makes coaches &amp; brands <span class="hl">impossible to ignore.</span></h1>
-<p class="lead rv d2">Strategy, social media, content, copy, paid ads, funnels and automation — personalised to your brand, never copied from a template.</p>
-<div class="cta-row rv d3"><a href="{p.href("/services/")}" class="btn b-ink">Our Services <span class="arr">→</span></a><a href="{p.href("/work/")}" class="btn b-or">See Our Work <span class="arr">→</span></a></div>
-<p class="alt rv d4">Ready to grow? <a href="{p.href("/work-with-us/")}" class="txtlink">Work with us <span>→</span></a></p>
+<span class="pill rv"><i></i>E-commerce marketing agency</span>
+<h1 class="rv d1">We get your products seen, wanted and <span class="hl" style="white-space:nowrap">sold out.</span></h1>
+<p class="lead rv d2">Social media, content, ads and email for e-commerce brands, run as one system and built around your store.</p>
+<div class="cta-row rv d3"><a href="{p.href("/book-a-call/")}" class="btn b-ink">Book a Free Call <span class="arr">→</span></a><a href="{p.href("/work/")}" class="btn b-or">See Our Results <span class="arr">→</span></a></div>
+<p class="alt rv d4">Want to see the packages first? <a href="{p.href("/offers/")}" class="txtlink">View our offers <span>→</span></a></p>
 </div>
 <div class="stage rv d2">
 <div class="arch">{img(p, "team-smiling", "The Artlify team celebrating a successful marketing campaign with a client", eager=True, sizes="(max-width: 1000px) 80vw, 420px")}</div>
 <div class="float f-shape" style="width:24%;right:0;top:0">{shape(p, 6)}</div>
 <div class="float f-shape" style="width:13%;left:6%;top:2%;animation-delay:-2s">{shape(p, 3)}</div>
 <div class="float f-shape" style="width:20%;right:4%;bottom:-2%;animation-delay:-3s">{shape(p, 7)}</div>
-<div class="float post" style="left:-2%;top:16%;transform:rotate(-5deg)" aria-hidden="true"><div class="pt"><span>{BRANDMARK}</span>Artlify</div><div class="bd" style="background:var(--lemon)"><b>How good is your content strategy?</b><em>Read caption</em></div><div class="ft">♥ ✦ ↗</div></div>
+<div class="float post" style="left:-2%;top:16%;transform:rotate(-5deg)" aria-hidden="true"><div class="pt"><span>{BRANDMARK}</span>Artlify</div><div class="bd" style="background:var(--lemon)"><b>New drop: shop the collection</b><em>Tap to shop</em></div><div class="ft">♥ ✦ ↗</div></div>
 <div class="float growth" style="right:-3%;top:44%" aria-hidden="true"><div class="t"><span>Growth</span><span>↗</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="float notif" style="left:2%;bottom:9%" aria-hidden="true"><span class="dot">{icon(p, "chat", cls="ic", style="background:none;width:100%;height:100%;--fgc:var(--cream)")}</span><span>New enquiry<small>just now · via your funnel</small></span></div>
+<div class="float notif" style="left:2%;bottom:9%" aria-hidden="true"><span class="dot">{icon(p, "chat", cls="ic", style="background:none;width:100%;height:100%;--fgc:var(--cream)")}</span><span>New order · $148<small>just now · from Instagram</small></span></div>
 <span class="chip" style="top:-2%;left:36%;background:var(--peach);transform:rotate(-4deg)">Social</span>
 <span class="chip" style="top:30%;right:-5%;background:var(--sage);transform:rotate(5deg);animation-delay:-1.4s">Ads</span>
-<span class="chip" style="bottom:-1%;left:40%;background:var(--paper);transform:rotate(-3deg);animation-delay:-2.6s">Funnels</span>
+<span class="chip" style="bottom:-1%;left:40%;background:var(--paper);transform:rotate(-3deg);animation-delay:-2.6s">Email</span>
 </div>
 </div></section>
 
@@ -371,23 +371,23 @@ def home(p):
 <section class="s"><div class="wrap intro">
 <div>
 <span class="eyebrow rv">Why Artlify</span>
-<h2 class="rv d1" style="margin-top:18px">No templates. Just marketing that <span class="c-or">fits.</span></h2>
-<p class="big rv d2">There is no one-size-fits-all approach to marketing — so we don’t sell one.</p>
-<p class="rv">Artlify is a full-stack marketing agency for coaches and growing brands. We take the time to understand your business, your audience and your goals, then build a personalised marketing system around them: the right strategy, the right content, the right channels and the follow-up that turns attention into revenue.</p>
-<p class="rv">Sociable, organised and seriously strategic — we make marketing feel collaborative again.</p>
+<h2 class="rv d1" style="margin-top:18px">Marketing built by people who <span class="c-or">sell products too.</span></h2>
+<p class="big rv d2">We don’t just manage stores. We run one.</p>
+<p class="rv">Artlify is a full-stack marketing agency for e-commerce brands. We also own Onyi Africa, a fashion brand we grew from 300 followers to $20K+ in sales with the same content, ads and email system we run for clients. Every strategy we sell, we’ve paid for with our own money first.</p>
+<p class="rv">We learn your products, your customers and your margins, then build the content, ads, pages and email flows that turn attention into orders and first orders into repeat customers.</p>
 <div class="cta-row rv" style="margin-top:28px"><a href="{p.href("/about/")}" class="btn">About Us <span class="arr">→</span></a></div>
 </div>
-<div class="seal rv d2" aria-hidden="true">{ring}<div class="disc"><p>Marketing with personality.</p></div>{shape(p, 6, cls="smile")}</div>
+<div class="seal rv d2" aria-hidden="true">{ring}<div class="disc"><p>Marketing that sells.</p></div>{shape(p, 6, cls="smile")}</div>
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow rv">Our services</span><h2 class="rv d1">Everything marketing. <span class="c-te">One team.</span></h2></div><p class="lead rv d2">From the first strategy session to the automation that follows up while you sleep — choose one service or combine them into a complete growth system.</p></div>
+<div class="sec-head"><div><span class="eyebrow rv">Our services</span><h2 class="rv d1">Everything your store needs. <span class="c-te">One team.</span></h2></div><p class="lead rv d2">From the content that gets you discovered to the email that brings customers back. Choose one service or combine them into a complete growth system.</p></div>
 <div class="svc-grid">{svc}</div>
 <div class="cta-row rv" style="margin-top:34px"><a href="{p.href("/services/")}" class="btn b-ink">Explore All Services <span class="arr">→</span></a></div>
 </div></section>
 
 <section class="s" style="background:var(--cream2)"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow rv">Who we work with</span><h2 class="rv d1">Built around <span class="c-or">your</span> growth.</h2></div><p class="lead rv d2">Different businesses, different goals. A marketing approach shaped around each.</p></div>
+<div class="sec-head"><div><span class="eyebrow rv">Who we work with</span><h2 class="rv d1">Built around <span class="c-or">your</span> growth.</h2></div><p class="lead rv d2">Wherever your store is today, we start from your numbers and build from there.</p></div>
 <div class="tabs rv" role="tablist" aria-label="Who we work with">{tabs}</div>
 {panels}
 </div></section>
@@ -403,19 +403,19 @@ def home(p):
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow rv">Ways to work together</span><h2 class="rv d1">Support that fits <span class="c-te">your stage.</span></h2></div><p class="lead rv d2">Start with a one-off project, a monthly retainer or a full growth partnership. Retainers have a three-month minimum.</p></div>
+<div class="sec-head"><div><span class="eyebrow rv">Ways to work together</span><h2 class="rv d1">Support that fits <span class="c-te">your stage.</span></h2></div><p class="lead rv d2">Start with a launch or a set of email flows, a monthly retainer, or a full growth partnership. Retainers have a three-month minimum.</p></div>
 <div class="eng">{eng}</div>
 <div class="eng-foot rv"><p>Every engagement starts with understanding your goals.</p><a href="{p.href("/work-with-us/")}" class="btn b-le" style="border-color:var(--lemon)">Find Your Fit <span class="arr">→</span></a></div>
 </div></section>
 
 <section class="s" style="background:var(--lpeach)"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow rv">Client love</span><h2 class="rv d1">In their words.</h2></div><p class="lead rv d2">Real reviews from the coaches and brands we work with, all rated 5 stars.</p></div>
+<div class="sec-head"><div><span class="eyebrow rv">Client love</span><h2 class="rv d1">In their words.</h2></div><p class="lead rv d2">Real reviews from the brands we work with, all rated 5 stars.</p></div>
 <div class="tg">{testimonials_html(3)}</div>
 {logos_html(p)}
 </div></section>
 
 <section class="s impact"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow rv" style="color:var(--cream)">Our impact</span><h2 class="rv d1">Results that <span class="c-le">speak.</span></h2></div><p class="lead rv d2" style="color:#E3EDE6">What strategic, personalised marketing has helped our clients achieve.</p></div>
+<div class="sec-head"><div><span class="eyebrow rv" style="color:var(--cream)">Our impact</span><h2 class="rv d1">Results that <span class="c-le">speak.</span></h2></div><p class="lead rv d2" style="color:#E3EDE6">What content, ads and email built around the product have done for the brands we work with.</p></div>
 <div class="stats">{stats_html()}</div>
 </div></section>
 
@@ -440,7 +440,7 @@ def home(p):
 </div></section>
 
 <section class="s" style="padding-top:0"><div class="wrap faq">
-<div class="side"><span class="eyebrow">FAQ</span><h2 style="margin:18px 0 18px">Questions, <span class="c-or">answered.</span></h2><p class="lead">Everything you need to know before we start growing together.</p><div class="cta-row" style="margin-top:26px"><a href="{p.href("/faq/")}" class="btn">All FAQs <span class="arr">→</span></a></div></div>
+<div class="side"><span class="eyebrow">FAQ</span><h2 style="margin:18px 0 18px">Questions, <span class="c-or">answered.</span></h2><p class="lead">What brands ask us before we start.</p><div class="cta-row" style="margin-top:26px"><a href="{p.href("/faq/")}" class="btn">All FAQs <span class="arr">→</span></a></div></div>
 <div>{faq_html(FAQS[:5])}</div>
 </div></section>
 '''
@@ -449,13 +449,13 @@ def home(p):
 def services_index(p):
     spans = [True, False, False, False, False, False, True, False, False, False]
     cards = "".join(svc_card(p, s, w, "h2") for s, w in zip(SERVICES, spans))
-    return phero(p, "Our services", 'Full-stack marketing, <span class="c-or">personalised</span> to your brand.',
-                 ["Choose a single service or combine several into one growth system. Every engagement is built around your audience, your offer and your goals."],
+    return phero(p, "Our services", 'Full-stack e-commerce marketing, <span class="c-or">built around your store.</span>',
+                 ["Choose a single service or combine several into one growth system. Every engagement is built around your products, your customers and your margins."],
                  [("Home", "/"), ("Services", "/services/")]) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="svc-grid">{cards}</div></div></section>
 <section class="s" style="background:var(--cream2)"><div class="wrap split">
 <div><span class="eyebrow rv">Better together</span><h2 class="rv d1" style="margin:18px 0 20px">One team. <span class="c-te">Every channel.</span></h2>
-<p class="lead rv d2">When strategy, content, ads, funnels and automation are planned together, every part makes the others work harder. No gaps between agencies, no mixed messages — just one connected marketing system.</p>
+<p class="lead rv d2">When content, ads, landing pages and email are planned together, each one makes the others work harder. Content gives your ads creative, ads grow your email list, and email turns first orders into repeat sales. One team, one plan, one report.</p>
 <div class="cta-row rv d3" style="margin-top:28px"><a href="{p.href("/work-with-us/")}" class="btn b-or">Build My Growth System <span class="arr">→</span></a></div></div>
 <div class="photo-frame rv d1">{img(p, "strategy-board", "Marketing strategy planning board with sticky notes", w=1400, h=2100)}</div>
 </div></section>
@@ -489,8 +489,8 @@ def service_page(s):
 </div></section>
 {highlight_html(p, s)}
 <section class="s" style="background:var(--cream2)"><div class="wrap sv-body">
-<div><span class="eyebrow rv">Who it’s for</span><h2 class="rv d1" style="margin-top:18px">Made for brands ready to grow.</h2></div>
-<div class="txt rv d2"><ul class="prose" style="font-size:18px">{audience}</ul><p>Every {E(s["name"].lower())} engagement is personalised — we shape the scope, channels and deliverables around your business, never a fixed template.</p></div>
+<div><span class="eyebrow rv">Who it’s for</span><h2 class="rv d1" style="margin-top:18px">Made for product brands ready to grow.</h2></div>
+<div class="txt rv d2"><ul class="prose" style="font-size:18px">{audience}</ul><p>Every {E(s["name"].lower())} engagement is personalised. We shape the scope, channels and deliverables around your store, never a fixed template.</p></div>
 </div></section>
 <section class="s"><div class="wrap faq">
 <div class="side"><span class="eyebrow">FAQ</span><h2 style="margin:18px 0">{E(s["short"])} questions.</h2><div class="cta-row" style="margin-top:20px"><a href="{cta}" class="btn b-or">Ask Us Anything <span class="arr">→</span></a></div></div>
@@ -504,7 +504,7 @@ def service_page(s):
     schema = [crumbs_schema([("Home", "/"), ("Services", "/services/"), (s["name"], f'/services/{s["slug"]}/')]),
               {"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["meta"], "url": f'{BASE}/services/{s["slug"]}/',
                "provider": {"@id": BASE + "/#organization"}, "areaServed": "Worldwide",
-               "audience": {"@type": "Audience", "audienceType": "Coaches, consultants, e-commerce brands and growing businesses"}},
+               "audience": {"@type": "Audience", "audienceType": "E-commerce and Shopify brands"}},
               faq_schema(s["faqs"])]
     write(f'/services/{s["slug"]}/', s["title"], s["meta"], body, "services", schema, priority="0.9")
 
@@ -515,21 +515,21 @@ def about(p):
             ("Collaborative.", "Your knowledge plus our expertise. We build it together."), ("Fun.", "Good marketing has personality. So do we.")]
     vh = "".join(f'<div class="vl rv d{i}{" dk" if i == 1 else ""}" style="--bg:{vcols[i]}"><h3>{h}</h3><p>{t}</p></div>' for i, (h, t) in enumerate(vals))
     return phero(p, "About Artlify", 'A marketing agency with <span class="c-or">personality</span> — and a plan.',
-                 ["Artlify helps coaches and growing brands show up, stand out and grow with marketing that is vibrant, organised and built around them."],
+                 ["Artlify is an e-commerce marketing agency. We help product brands get seen, get sales and grow, with content, ads and email built around their store."],
                  [("Home", "/"), ("About", "/about/")], decos=(2, 3, 5)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap split">
 <div class="photo-frame rv">{img(p, "team-workshop", "The Artlify team in a collaborative marketing strategy workshop", w=1400, h=934)}</div>
 <div><span class="eyebrow rv">Our story</span><h2 class="rv d1" style="margin:18px 0 22px">Marketing should feel like <span class="c-te">collaboration</span>, not a black box.</h2>
-<p class="rv" style="font-size:18.5px;color:var(--ink2)">Artlify was founded on a simple belief: there is no one-size-fits-all approach to marketing. Every brand has its own audience, offer, voice and goals — so every brand deserves a strategy built for it.</p>
-<p class="rv" style="font-size:18.5px;color:var(--ink2)">We started by helping coaches grow with vibrant, organised marketing, and today we partner with coaches, consultants, e-commerce brands and growing businesses. Our team brings strategy, content, social media, copywriting, paid ads, funnels and automation together under one roof, so your marketing works as one connected system.</p>
+<p class="rv" style="font-size:18.5px;color:var(--ink2)">Artlify was founded on a simple belief: there is no one-size-fits-all approach to marketing. Every store has its own customers, products, margins and voice, so every store deserves a plan built for it.</p>
+<p class="rv" style="font-size:18.5px;color:var(--ink2)">Our founder, Emmanuella Omeh, started out running social media and marketing for brands on Upwork, then built Onyi Africa, our own Adire fashion brand, to prove the system with our own money. Today Artlify works only with e-commerce brands, bringing content, social media, copywriting, paid ads, landing pages and email together under one roof, so your marketing works as one connected system.</p>
 <p class="rv" style="font-size:18.5px;color:var(--ink2)">We’re all about fun, connection and collaboration — and about results you can actually measure.</p></div>
 </div></section>
-<section class="s" style="padding-top:0"><div class="wrap"><div class="mission rv"><span class="eyebrow" style="margin-bottom:18px">Our mission</span><p>To create a friendly space where coaches and brands feel empowered, supported and equipped to thrive — with marketing that is as organised as it is unforgettable.</p></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><div class="mission rv"><span class="eyebrow" style="margin-bottom:18px">Our mission</span><p>To help independent product brands compete with the big ones, with marketing that is as organised as it is unforgettable, and numbers you can trust.</p></div></div></section>
 <section class="s" style="padding-top:0"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow rv">What we value</span><h2 class="rv d1">The Artlify way.</h2></div></div>
 <div class="vals">{vh}</div></div></section>
 <section class="s" style="background:var(--cream2)"><div class="wrap split">
-<div><span class="eyebrow rv">What we do</span><h2 class="rv d1" style="margin:18px 0 20px">Full-stack marketing, <span class="c-or">one team.</span></h2>
+<div><span class="eyebrow rv">What we do</span><h2 class="rv d1" style="margin:18px 0 20px">Full-stack e-commerce marketing, <span class="c-or">one team.</span></h2>
 <ul class="prose rv d2" style="font-size:18px">{"".join(f'<li><a href="{p.href("/services/" + s["slug"] + "/")}" style="text-decoration:underline;text-underline-offset:3px">{E(s["name"])}</a></li>' for s in SERVICES)}</ul></div>
 <div class="photo-frame rv d1">{img(p, "client-meeting", "Artlify strategists reviewing a marketing plan with a client", w=1400, h=933)}</div>
 </div></section>
@@ -540,7 +540,7 @@ def work(p):
     cards = "".join(case_card(p, pr, i) for i, pr in enumerate(PROJECTS))
     allq = "".join(f'<figure class="tc real rv d{i % 3}">{stars()}<blockquote><p>&ldquo;{E(q)}&rdquo;</p></blockquote><figcaption><b>Verified client review</b><span>{E(w)}</span></figcaption></figure>' for i, (q, w) in enumerate(TESTIMONIALS))
     return phero(p, "Our work", 'Marketing that <span class="c-or">moves the needle.</span>',
-                 ["Real projects across strategy, social media, content, paid ads, funnels and automation, with the numbers to show for it."],
+                 ["Real results for product brands across social media, content, Meta ads, Shopify and email, with the screenshots to show for it."],
                  [("Home", "/"), ("Work", "/work/")], decos=(7, 3, 6)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap">
 <div class="filters" data-filters="#cases" role="group" aria-label="Filter case studies"><button class="fbtn" data-f="all" aria-pressed="true">All work</button><button class="fbtn" data-f="strategy" aria-pressed="false">Strategy</button><button class="fbtn" data-f="social" aria-pressed="false">Social Media</button><button class="fbtn" data-f="content" aria-pressed="false">Content</button><button class="fbtn" data-f="ads" aria-pressed="false">Paid Ads</button><button class="fbtn" data-f="funnels" aria-pressed="false">Funnels</button></div>
@@ -626,7 +626,7 @@ def blog_index(p):
     start = ('<div class="sec-head" style="margin-top:70px"><div><span class="eyebrow">Start here</span><h2 style="margin-top:14px">Our complete guides</h2></div></div>'
              f'<div class="cards">{"".join(post_card(p, b, i) for i, b in enumerate(pillars))}</div>') if pillars else ""
     return phero(p, "The Artlify blog", 'Marketing ideas you can <span class="c-or">actually use.</span>',
-                 ["Practical guides on hiring an agency, social media, Meta ads, funnels and automation, for coaches and growing brands in the US, the UK and beyond."],
+                 ["Practical guides for e-commerce brands on social media, Meta ads, email, funnels and hiring an agency, from a team that runs its own store."],
                  [("Home", "/"), ("Blog", "/blog/")], decos=(5, 3, 2)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap">
 {cat_nav(p)}
@@ -702,7 +702,7 @@ def post_page(b):
 {faqs}
 {kitbox}
 <aside class="author-box"><span class="av">{wimg(p, "founder", AUTHOR["name"], sizes="72px")}</span><div><span class="eyebrow">Written by</span><h2>{E(AUTHOR["name"])}</h2><p class="role">{E(AUTHOR["role"])}</p><p>{E(AUTHOR["bio"])}</p>{f'<p><a href="{AUTHOR["same_as"][0]}" target="_blank" rel="noopener me" class="txtlink">Connect on LinkedIn <span>&rarr;</span></a></p>' if AUTHOR["same_as"] else ""}</div></aside>
-<aside class="post-cta"><h2>Want this done for you?</h2><p>Artlify plans and runs marketing for coaches and growing brands.</p><p class="svc-links">{svcs}</p><a href="{p.href("/work-with-us/")}" class="btn b-le" style="border-color:var(--ink)">Work With Us <span class="arr">&rarr;</span></a></aside>
+<aside class="post-cta"><h2>Want this done for you?</h2><p>Artlify plans and runs social media, ads and email for e-commerce brands.</p><p class="svc-links">{svcs}</p><a href="{p.href("/work-with-us/")}" class="btn b-le" style="border-color:var(--ink)">Work With Us <span class="arr">&rarr;</span></a></aside>
 </div></article></section>
 <section class="s" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Keep reading</span><h2 style="margin-top:14px">More from the blog</h2></div><a href="{p.href(curl(c))}" class="btn">All {E(c["short"])} Articles <span class="arr">&rarr;</span></a></div><div class="related">{rel}</div></div></section>'''
     post = {"@type": "BlogPosting", "@id": BASE + purl(b) + "#article", "headline": b["title"], "description": b["description"],
@@ -719,36 +719,36 @@ def rss():
                     f'<pubDate>{datetime.date.fromisoformat(b["date"]).strftime("%a, %d %b %Y 09:00:00 +0000")}</pubDate>'
                     f'<category>{E(b["cat"]["name"])}</category><description>{E(b["description"])}</description></item>' for b in POSTS)
     os.makedirs(os.path.join(OUT, "blog"), exist_ok=True)
-    open(os.path.join(OUT, "blog", "feed.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Artlify Blog</title><link>{BASE}/blog/</link><description>Marketing guides for coaches and growing brands.</description><language>en</language>{items}</channel></rss>\n')
+    open(os.path.join(OUT, "blog", "feed.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Artlify Blog</title><link>{BASE}/blog/</link><description>E-commerce marketing guides for product brands.</description><language>en</language>{items}</channel></rss>\n')
 
 # =================================================================== WORK WITH US
 def opts(name, items, kind="checkbox"):
     return '<div class="opts">' + "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{E(v)}"><span>{E(v)}</span></label>' for v in items) + "</div>"
 
 def wwu(p):
-    biz = ["Coach / Consultant", "Course creator", "E-commerce brand", "Service business", "Personal brand / Creator", "Startup", "Other"]
-    goals = ["More leads & booked calls", "More sales", "Grow my audience", "Launch an offer or product", "Build brand awareness", "Save time with automation"]
+    biz = ["Fashion & accessories", "Beauty & skincare", "Health & wellness", "Home & lifestyle", "Food & drink", "Books, kids & gifts", "Other product brand"]
+    goals = ["More sales", "Profitable ads", "Grow my audience", "Launch a product or collection", "More repeat customers", "Get my marketing organised"]
     form = f'''<form id="enq" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="enquiry"><p hidden><label>Leave empty <input name="bot-field"></label></p>
 <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">Step 1 of 6</span></div>
-<div class="step" data-step="who"><fieldset><legend>What best describes your business?</legend>{opts("business", biz, "radio")}</fieldset></div>
+<div class="step" data-step="who"><fieldset><legend>What do you sell?</legend>{opts("business", biz, "radio")}</fieldset></div>
 <div class="step" data-step="services"><fieldset><legend>Which services are you interested in?</legend><p class="help">Choose as many as you like.</p>{opts("services", [s["name"] for s in SERVICES] + ["Not sure yet"])}</fieldset></div>
 <div class="step" data-step="details"><span class="q">A few quick details.</span><p class="help">Based on what you picked — this helps us prepare for our call.</p>
 <div class="sub" data-if="Social Media Management"><span class="lbl">Which platforms matter most to you?</span>{opts("platforms", ["Instagram", "LinkedIn", "TikTok", "Facebook", "Pinterest", "X", "YouTube"])}</div>
-<div class="sub" data-if="Paid Ads &amp; Sponsored Ads"><span class="lbl">What is your current monthly ad spend?</span>{opts("adSpend", ["Not running ads yet", "Under $500", "$500 – $2,000", "$2,000 – $5,000", "$5,000+"], "radio")}</div>
+<div class="sub" data-if="Paid Ads (Meta, TikTok &amp; Google)"><span class="lbl">What is your current monthly ad spend?</span>{opts("adSpend", ["Not running ads yet", "Under $500", "$500 – $2,000", "$2,000 – $5,000", "$5,000+"], "radio")}</div>
 <div class="sub" data-if="Content Creation"><span class="lbl">What content do you need?</span>{opts("contentTypes", ["Reels / short-form video", "Carousels", "Graphics", "Shoot direction", "UGC-style content"])}</div>
-<div class="sub" data-if="Funnel Building|Marketing Automation"><span class="lbl">Which tools do you already use?</span>{opts("tools", ["Systeme.io", "GoHighLevel", "Kajabi", "Shopify", "Klaviyo", "Mailchimp", "None yet", "Other"])}</div>
+<div class="sub" data-if="Landing Pages &amp; Funnels|Email &amp; SMS Automation"><span class="lbl">Which tools do you already use?</span>{opts("tools", ["Shopify", "WooCommerce", "Klaviyo", "Omnisend", "Mailchimp", "GoHighLevel", "None yet", "Other"])}</div>
 <div class="sub" data-if="Not sure yet"><p style="padding:16px 18px;border-radius:14px;background:var(--sage);border:2px solid var(--ink)"><strong>No problem.</strong> Tell us about your goals next and we’ll recommend the right mix of services.</p></div>
 </div>
 <div class="step" data-step="goals"><fieldset><legend>What are your main goals right now?</legend>{opts("goals", goals)}</fieldset>
-<div class="fl" style="margin-top:24px"><label for="f-about">Tell us about your business <em>(optional)</em></label><textarea id="f-about" name="about" placeholder="What you sell, who you serve, what’s working and what isn’t…"></textarea></div></div>
+<div class="fl" style="margin-top:24px"><label for="f-about">Tell us about your business <em>(optional)</em></label><textarea id="f-about" name="about" placeholder="What you sell, your monthly revenue, what’s working and what isn’t…"></textarea></div></div>
 <div class="step" data-step="engagement"><fieldset><legend>How would you like to work together?</legend>{opts("engagement", ["One-off project", "Monthly retainer", "Full growth partnership", "Not sure yet"], "radio")}</fieldset></div>
 <div class="step" data-step="contact"><span class="q">Where can we reach you?</span><p class="help">We review every enquiry and reply with the best next step.</p>
 <div class="fields">
 <div class="fl"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name"></div>
 <div class="fl"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-<div class="fl"><label for="f-brand">Business name <em>(optional)</em></label><input id="f-brand" name="brand" autocomplete="organization"></div>
-<div class="fl"><label for="f-link">Website or Instagram</label><input id="f-link" name="link" placeholder="https:// or @handle"></div>
+<div class="fl"><label for="f-brand">Brand name <em>(optional)</em></label><input id="f-brand" name="brand" autocomplete="organization"></div>
+<div class="fl"><label for="f-link">Store URL or Instagram</label><input id="f-link" name="link" placeholder="https:// or @handle"></div>
 <div class="fl"><label for="f-budget">Marketing budget</label><select id="f-budget" name="budget"></select></div>
 <div class="fl"><label for="f-start">When would you like to start?</label><select id="f-start" name="start"><option value="">Select</option><option>As soon as possible</option><option>Within a month</option><option>In 1–3 months</option><option>Just exploring</option></select></div>
 <div class="fl full"><label for="f-hear">How did you hear about Artlify?</label><select id="f-hear" name="hear"><option value="">Select</option><option>Instagram</option><option>LinkedIn</option><option>Google search</option><option>Referral</option><option>Other</option></select></div>
@@ -758,8 +758,8 @@ def wwu(p):
 </form>
 <div class="done" id="done" role="status" aria-live="polite"><div class="tick">✓</div><h2>Thank you — we’ve got it!</h2><p>Your enquiry is in. We’ll review your goals and get back to you with the best next step.</p><p>Keep an eye on your inbox (and your spam folder, just in case).</p>
 <div class="cta-row" style="margin-top:26px"><a href="{p.href("/work/")}" class="btn b-or">See Our Work <span class="arr">→</span></a><a href="{p.href("/blog/")}" class="btn">Read the Blog</a></div></div>'''
-    return phero(p, "Work with us", 'Let’s make your brand <span class="c-or">impossible to ignore.</span>',
-                 ["Tell us about your business and goals. It takes about two minutes, and we review every enquiry personally."],
+    return phero(p, "Work with us", 'Let’s get your products <span class="c-or">selling.</span>',
+                 ["Tell us about your store and goals. It takes about two minutes, and we review every enquiry personally."],
                  [("Home", "/"), ("Work With Us", "/work-with-us/")], decos=(6, 3, 7)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap wwu">
 <aside class="wwu-side"><div class="side-card"><h2>What happens next</h2><ol>{"".join(f"<li><b>0{i+1}</b>{E(h)}</li>" for i, (h, t) in enumerate(PROCESS))}</ol></div>
@@ -894,12 +894,12 @@ def ads_kit_access(k, bundle):
     return body
 
 def book_call(p):
-    return phero(p, "Strategy call", 'Let’s talk about <span class="c-or">your growth.</span>',
-                 ["Thanks for telling us about your brand. Based on your answers, a strategy call is the right next step.",
+    return phero(p, "Free call", 'Let’s talk about <span class="c-or">growing your store.</span>',
+                 ["Thanks for telling us about your brand. Based on your answers, a free call is the right next step.",
                   "Pick a time that suits you. Calls are 30 minutes on Zoom, and the link arrives by email as soon as you book."],
                  [("Home", "/"), ("Book a call", "/book-a-call/")], decos=(6, 3, 7)) + '''
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="fbox" style="padding:0;overflow:hidden">
-<iframe src="https://api.leadconnectorhq.com/widget/booking/rDazpbG7M0fVq9l3vgqp" style="width:100%;min-height:760px;border:none;overflow:hidden" scrolling="no" id="rDazpbG7M0fVq9l3vgqp_booking" title="Book a strategy call with Artlify"></iframe>
+<iframe src="https://api.leadconnectorhq.com/widget/booking/rDazpbG7M0fVq9l3vgqp" style="width:100%;min-height:760px;border:none;overflow:hidden" scrolling="no" id="rDazpbG7M0fVq9l3vgqp_booking" title="Book a free call with Artlify"></iframe>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
 </div></div></section>'''
 
@@ -979,20 +979,20 @@ def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "src"), OUT)
     write("/", "Artlify | E-commerce Marketing Agency: Social Media, Ads & Funnels",
-          "Artlify is a full-service marketing agency for e-commerce brands: social media, content, paid ads, email, funnels and automation that turn followers into sales.",
+          "Artlify is an e-commerce marketing agency for Shopify and product brands: social media, content, launches, Meta and TikTok ads, and email flows that turn followers into sales.",
           home, "home", [faq_schema(FAQS[:5])] if False else [], priority="1.0", preload_img="img/team-smiling-720.webp")
-    write("/services/", "Marketing Services | Social, Content, Ads & Funnels | Artlify",
-          "Explore Artlify’s marketing services: social media, content strategy and creation, copywriting, paid ads, influencer marketing, funnels and automation.",
+    write("/services/", "E-commerce Marketing Services | Social, Ads, Email & Funnels | Artlify",
+          "E-commerce marketing services from Artlify: social media, content, product launches, Meta, TikTok and Google ads, influencer and UGC, landing pages, and email and SMS flows.",
           services_index, "services", [crumbs_schema([("Home", "/"), ("Services", "/services/")])], priority="0.9")
     for s in SERVICES: service_page(s)
-    write("/about/", "About Artlify | Personalised Marketing Agency for Coaches & Brands",
-          "Meet Artlify — a sociable, organised, full-stack marketing agency helping coaches and growing brands with personalised strategy, content, ads, funnels and automation.",
+    write("/about/", "About Artlify | E-commerce Marketing Agency Run by Brand Owners",
+          "Meet Artlify, a full-stack e-commerce marketing agency that also runs its own fashion brand. Social media, content, ads, email and funnels for product brands.",
           about, "about", [crumbs_schema([("Home", "/"), ("About", "/about/")])], priority="0.8")
     write("/work/", "Our Work & Case Studies | Artlify Marketing Agency",
-          "See how Artlify helps coaches and brands grow with social media, content, paid ads, funnels and marketing automation.",
+          "E-commerce case studies: ₦123.77M in sales for Bella Books, up to 20× ROAS on Meta and 85% of email revenue from automations. See how Artlify grows product brands.",
           work, "work", [crumbs_schema([("Home", "/"), ("Work", "/work/")])], priority="0.7")
-    write("/blog/", "Marketing Blog for Coaches & Brands | Artlify",
-          "Practical marketing guides from Artlify on social media strategy, content, Meta ads, funnels and automation for coaches and growing brands.",
+    write("/blog/", "E-commerce Marketing Blog | Artlify",
+          "Practical e-commerce marketing guides from Artlify: social media, content, Meta ads, email flows, funnels and hiring an agency for product brands.",
           blog_index, "blog", [crumbs_schema([("Home", "/"), ("Blog", "/blog/")]),
           {"@type": "Blog", "@id": BASE + "/blog/#blog", "url": BASE + "/blog/", "name": "Artlify Blog", "publisher": {"@id": BASE + "/#organization"},
            "blogPost": [{"@id": BASE + purl(b) + "#article"} for b in POSTS]}],

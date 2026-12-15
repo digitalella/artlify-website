@@ -1,12 +1,12 @@
 ---
-title: Meta Ads for Beginners: What to Know Before Your First Campaign
-seo: Meta Ads for Beginners: What to Know Before Launch | Artlify
-description: Understand Meta ads, prepare your offer, plan a budget and check your customer journey before launching a first campaign.
+title: Meta Ads for E-commerce Beginners: What to Know Before Your First Campaign
+seo: Meta Ads for E-commerce Beginners: Before You Launch | Artlify
+description: New to Facebook and Instagram ads for your online store? Set up the Pixel, know your break-even ROAS, prepare creative and test your checkout before your first campaign.
 slug: meta-ads-for-beginners
 category: meta-ads
 date: 2026-11-13
-updated: 2026-11-15
-excerpt: Understand Meta ads, prepare your offer, plan a budget and check your customer journey before launching a first campaign.
+updated: 2026-12-15
+excerpt: Set up the Pixel, know your break-even ROAS, prepare creative and test your checkout before your first Meta campaign.
 quick: Start with Meta ads by defining your business goal, preparing the offer and destination, setting a budget you can fund and confirming how results will be measured. Choose campaign settings that match the intended action, then test the complete customer journey. Review business outcomes and costs before deciding whether to change or increase spend.
 ---
 
@@ -20,7 +20,7 @@ This beginner's guide focuses on those decisions. It skips exact menu instructio
 
 Meta ads are paid advertising campaigns delivered through Meta's advertising tools across available placements. The placements and settings available to a particular campaign depend on the current platform and setup. Official starting point: [Meta for Business](https://www.facebook.com/business/ads).
 
-For planning purposes, think about the business job you want the campaign to do. You might want a completed purchase, a suitable application or a conversation about a product.
+For planning purposes, think about the business job you want the campaign to do. For most stores that is a completed purchase, but it can also be an email signup for a launch or a conversation about a product.
 
 Then define what happens beyond the advert. Where does the person go? What do they need to know? Who handles the action they take?
 
@@ -32,15 +32,16 @@ Prepare the offer, creative assets, destination, response process, budget and me
 
 Create a readiness list:
 
-1. Current product or programme details.
+1. Current product details, sizes and variants.
 2. Accurate price, availability and terms.
 3. Approved images, video and copy.
-4. A working landing page, form or buying route.
-5. A clear owner for enquiries and fulfilment.
-6. A funded budget and decision-maker.
-7. A plan to record the intended outcome.
+4. A working product or landing page and checkout.
+5. The Meta Pixel and Conversions API installed and tested.
+6. A clear owner for DMs, customer questions and fulfilment.
+7. A funded budget and your break-even ROAS.
+8. A plan to check ad results against your store's orders.
 
-Do not launch around a deadline that your team cannot support. If delivery terms or programme details are still changing, resolve them before paying to promote the offer.
+Do not launch around a deadline that your team cannot support. If stock levels, delivery terms or prices are still changing, resolve them before paying to promote the product.
 
 Ask your provider which dependencies must be completed before campaign work can begin.
 
@@ -114,10 +115,10 @@ Use this comparison to plan the journey:
 
 | Intended action | What to prepare | What to verify |
 |---|---|---|
-| Product purchase | Product page and buying route | Price, availability and checkout |
-| Programme application | Offer page and relevant form | Suitability and confirmation |
-| Conversation | Product details and response process | Who replies and how sales are recorded |
-| Resource request | The promised resource and delivery | Access and appropriate next step |
+| Product purchase | Product page and checkout | Price, stock, shipping and Pixel purchase event |
+| Collection or bundle | Landing page matching the ad | The same products and offer as the ad |
+| Email signup or waitlist | Pop-up or waitlist page with an offer | The discount or access arrives by email |
+| DM or WhatsApp sale | Product details and reply process | Who replies and how sales are recorded |
 
 Ask a team member to complete the intended path. Record confusing instructions, missing information and broken handovers. If someone submits a form, confirm that the responsible person receives the information needed to act.
 
@@ -141,7 +142,7 @@ Follow applicable privacy and data requirements when implementing tracking. Obta
 
 Review the intended business action and its cost, then use supporting measures to investigate what happened. Define every metric clearly before comparing reports.
 
-For a store, review completed orders and the cost of acquiring them alongside contribution. For a coach, review suitable applications and their progress through the sales process. For conversations, record what happens after the initial message.
+Review completed orders and the cost of acquiring them against your break-even ROAS. Check Meta's purchase numbers against the orders in your store. If you sell through DMs or WhatsApp, record those sales too.
 
 Ask the report to distinguish:
 
@@ -196,6 +197,6 @@ Consider an increase when you have reviewed the business outcome, costs, measure
 
 ### Can Artlify handle creative and the funnel too?
 
-Artlify offers content and funnel services alongside Meta ads. The Coach of Success scope included ad creative direction, a landing page, nurturing and email copy. Your proposal should specify which assets, implementation tasks and approvals are included rather than assuming every service comes with campaign management.
+Yes. Artlify offers content creation, landing pages and email flows alongside Meta ads. For Bella Books, that meant new offers, a move to Shopify with proper tracking, email flows and Meta campaigns. Your proposal should specify which assets, implementation tasks and approvals are included rather than assuming every service comes with campaign management.
 
-[Book a free marketing audit](/work-with-us/) with Artlify to assess your readiness for a paid campaign.
+Prefer to run your own ads? The [Meta Ads Profit Kit](/resources/paid/meta-ads-profit-kit/) gives you the calculator, campaign blueprint and fix-it checklists. Or [book a free call](/work-with-us/) and we'll look at your store together.
