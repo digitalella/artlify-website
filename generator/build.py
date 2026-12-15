@@ -86,6 +86,7 @@ def header(p, active):
     rlinks = [("/blog/", "pen", "sage", "Blog", "Practical marketing guides")]
     if FREE_RESOURCES: rlinks.append(("/resources/free/", "bulb", "lemon", "Free resources", "Guides and templates, free"))
     if PRODUCTS: rlinks.append(("/resources/paid/", "cart", "peach", "Paid resources", "Kits to grow your brand yourself"))
+    rlinks.append(("/offers/social-media/", "megaphone", "teal", "Social media packages", "Done for you, from $500/month"))
     rdrop = "".join(ritem(*r) for r in rlinks)
     rsubs = "".join(f'<a href="{p.href(u)}">{E(l)}</a>' for u, _, _, l, _ in rlinks)
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -796,8 +797,9 @@ def res_hub(kind):
         else:
             h1, lead = 'Kits to grow your brand <span class="c-or">yourself.</span>', "The same systems we run for clients, packaged so you can run them in your own business."
         other = ("/resources/paid/", "See the paid kits") if kind == "free" else ("/resources/free/", "Start with a free guide")
+        dfy = "" if kind == "free" else f'''<a class="offer-card dfy-card" href="{p.href("/offers/social-media/")}" style="--bg:var(--teal);color:var(--cream);margin-bottom:22px;display:block"><span class="eyebrow" style="color:var(--cream)">Done for you · Monthly packages</span><h2 style="color:var(--cream)">Social media packages</h2><p style="color:#D9D0BC">Rather not do it yourself? We plan, create and post your content every month. Three packages from $500/month, with savings when you pay 3 months upfront.</p><span class="btn b-or">See the packages <span class="arr">→</span></span></a>'''
         return phero(p, "Resources", h1, [lead], [("Home", "/"), ("Resources", f"/resources/{kind}/")], decos=(8, 3, 6)) + f'''
-<section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
+<section class="s" style="padding-top:10px"><div class="wrap">{dfy}<div class="offer-grid">{cards}</div>
 <p style="margin-top:26px;color:var(--muted)"><a href="{p.href(other[0])}" class="txtlink" style="color:var(--ink)">{other[1]} <span>→</span></a> &nbsp; Prefer it done for you? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>'''
     return body
 
