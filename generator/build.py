@@ -893,6 +893,16 @@ def ads_kit_access(k, bundle):
 <script>window.addEventListener('load',function(){{try{{if(window.gtag&&!sessionStorage.getItem('kitp'))gtag('event','purchase',{{currency:'USD',value:{value},items:[{{item_id:'{"kit-flows" if bundle else "kit"}',item_name:'{"Meta Ads Profit Kit + Email Flows" if bundle else "Meta Ads Profit Kit"}',price:{value}}}]}});sessionStorage.setItem('kitp','1')}}catch(e){{}}}})</script>'''
     return body
 
+def book_call(p):
+    return phero(p, "Strategy call", 'Let’s talk about <span class="c-or">your growth.</span>',
+                 ["Thanks for telling us about your brand. Based on your answers, a strategy call is the right next step.",
+                  "Pick a time that suits you. Calls are 30 minutes on Zoom, and the link arrives by email as soon as you book."],
+                 [("Home", "/"), ("Book a call", "/book-a-call/")], decos=(6, 3, 7)) + '''
+<section class="s" style="padding-top:10px"><div class="wrap"><div class="fbox" style="padding:0;overflow:hidden">
+<iframe src="https://api.leadconnectorhq.com/widget/booking/rDazpbG7M0fVq9l3vgqp" style="width:100%;min-height:760px;border:none;overflow:hidden" scrolling="no" id="rDazpbG7M0fVq9l3vgqp_booking" title="Book a strategy call with Artlify"></iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js" async></script>
+</div></div></section>'''
+
 def ads_kit_page(k):
     def body(p):
         buy = k["checkout"] or "#buy"
@@ -1024,6 +1034,7 @@ def build():
     write("/faq/", "FAQ | Working With Artlify Marketing Agency",
           "Answers to common questions about Artlify: services, who we work with, pricing, ad spend, timelines and how to get started.",
           faq_page, "", [crumbs_schema([("Home", "/"), ("FAQ", "/faq/")]), faq_schema(FAQS)], priority="0.6")
+    write("/book-a-call/", "Book a strategy call | Artlify", "Book a 30-minute strategy call with Artlify.", book_call, noindex=True)
     write("/call-booked/", "Your call is booked | Artlify", "Your strategy call with Artlify is booked.", call_booked, noindex=True)
     write("/privacy/", "Privacy Policy | Artlify", "How Artlify Agency collects, uses and protects personal information shared through this website.", privacy_page, noindex=True)
     write("/terms/", "Terms & Conditions | Artlify", "The terms and conditions for using the Artlify Agency website and working with Artlify.", legal("Terms & Conditions"), noindex=True)
