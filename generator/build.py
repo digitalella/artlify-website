@@ -2,7 +2,7 @@
 """Static site generator for Artlify.  python3 build.py [netlify|preview]"""
 import os, sys, json, shutil, hashlib, html
 from urllib.parse import quote
-from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON, FREE_RESOURCES, PRODUCTS
+from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON, FREE_RESOURCES, PRODUCTS, ADS_KIT
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "netlify"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -778,9 +778,9 @@ def offers_page(p):
 
 # =================================================================== RESOURCES
 def res_card(p, r, i, kind):
-    live = bool(r.get("ghl_form")) if kind == "free" else bool(r.get("url"))
-    href = (p.href(f"/resources/free/{r['slug']}/") if kind == "free" else r["url"]) if live else ""
-    badge = ("Free" if kind == "free" else "Paid") if live else "Coming soon"
+    live = bool(r.get("ghl_form")) if kind == "free" else bool(r.get("checkout") or r.get("url"))
+    href = (p.href(f"/resources/free/{r['slug']}/") if kind == "free" else (p.href(f"/resources/paid/{r['slug']}/") if r.get("checkout") else r["url"])) if live else ""
+    badge = ("Free" if kind == "free" else r.get("price", "Paid")) if live else "Coming soon"
     btn = f'<span class="btn b-ink">{"Get it free" if kind == "free" else "Get the kit"} <span class="arr">→</span></span>' if live else ""
     tagname = "a" if live else "div"
     ext = ' target="_blank" rel="noopener"' if live and kind == "paid" and href.startswith("http") else ""
@@ -852,6 +852,48 @@ def playbook_thanks(r):
 <a class="offer-card" href="{p.href("/work-with-us/")}" style="--bg:var(--sage)"><span class="eyebrow">Talk to us</span><h2>Work with Artlify</h2><p>Tell us about your brand and we’ll come back with a plan.</p><span class="btn b-ink">Work with us <span class="arr">→</span></span></a>
 </div></div></section>
 <script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{r["slug"]}',lead_type:'free_resource'}})}}catch(e){{}}}})</script>'''
+    return body
+
+def ads_kit_page(k):
+    def body(p):
+        buy = k["checkout"] or "#buy"
+        cta = lambda label="Get the kit": f'<a class="btn b-or" href="{E(buy)}" data-ev="ads_kit_checkout">{label} for {E(k["price"])} <span class="arr">→</span></a>'
+        pains = "".join(f"<li>{E(x)}</li>" for x in k["pains"])
+        inside = "".join(f'<div class="kit-item rv d{i % 3}" style="--bg:{COL[c][0]}"><span class="eyebrow">{E(t)}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i, (n, t, d, c) in enumerate(k["inside"]))
+        who = "".join(f"<li>{E(x)}</li>" for x in k["who"]); notfor = "".join(f"<li>{E(x)}</li>" for x in k["notfor"])
+        an, ap, ad = k["addon"]
+        return phero(p, "Paid resource", 'Stop paying Meta <span class="c-or">to guess.</span>',
+                     ["The Meta Ads Profit Kit shows you exactly what you can afford to spend, what to launch first and when to scale, before you spend another dollar.",
+                      "Built for e-commerce brands. Instant download."],
+                     [("Home", "/"), ("Paid resources", "/resources/paid/"), (k["name"], f"/resources/paid/{k['slug']}/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:0"><div class="wrap"><div class="cta-row kit-buy">{cta()}<span class="kit-note">One-time payment · Instant download · Secure checkout by Stripe</span></div></div></section>
+<section class="s" style="background:var(--lpeach)"><div class="wrap kit-two">
+<div><span class="eyebrow rv">Sound familiar?</span><h2 class="rv d1">Your ads aren't broken. <span class="c-or">Your system is.</span></h2>
+<p class="lead rv d2" style="margin-top:16px">Most product brands don't lose money on ads because Meta is "saturated". They lose it because nobody worked out the numbers, the setup or the rules first.</p></div>
+<ul class="kit-pains rv d2">{pains}</ul></div></section>
+<section class="s"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow rv">What's inside</span><h2 class="rv d1">Six tools that turn ad spend <span class="c-or">into profit.</span></h2></div></div>
+<div class="kit-grid">{inside}</div>
+<div class="kit-addon rv"><span class="eyebrow">Optional add-on at checkout · {E(ap)}</span><h3>{E(an)}</h3><p>{E(ad)}</p></div>
+</div></section>
+<section class="s impact"><div class="wrap kit-two">
+<div><span class="eyebrow" style="color:var(--cream)">Built from real campaigns</span><h2 style="color:var(--cream);margin:16px 0">The system behind our own results.</h2>
+<p class="lead" style="color:#D9D0BC">This isn't theory from someone selling a course. It's the same system we use for Onyi Africa, our own fashion brand, and for the e-commerce brands we run ads for.</p>
+<div class="cta-row" style="margin-top:22px"><a href="{p.href("/work/")}" class="btn b-le">See the case studies <span class="arr">→</span></a></div></div>
+<div class="kit-proof"><div><b>Up to 20×</b><span>ROAS on Onyi Africa's top Meta campaigns (Meta-reported)</span></div><div><b>$20.6K</b><span>in Onyi Africa Shopify sales from 162 orders</span></div><div><b>+118%</b><span>Bella Books sales growth after we rebuilt its marketing</span></div></div>
+</div></section>
+<section class="s"><div class="wrap kit-two">
+<div class="kit-list yes"><h2>This is for you if</h2><ul>{who}</ul></div>
+<div class="kit-list no"><h2>It's not for you if</h2><ul>{notfor}</ul></div>
+</div></section>
+<section class="s" style="background:var(--paper)"><div class="wrap kit-final">
+<span class="eyebrow">Meta Ads Profit Kit</span><h2>Know your numbers before you <span class="c-or">spend another dollar.</span></h2>
+<p class="lead">Profit calculator, playbook, campaign blueprint, creative briefs, fix-it checklist and weekly scorecard.</p>
+<div class="kit-price"><b>{E(k["price"])}</b><span>one-time</span></div>
+<div class="cta-row" id="buy" style="justify-content:center">{cta()}</div>
+<p class="kit-note" style="margin-top:14px">Rather have it done for you? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with Artlify <span>→</span></a></p>
+</div></section>
+<section class="s"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Questions</span><h2>Before you buy</h2></div></div><div class="faq">{faq_html(k["faqs"])}</div></div></section>'''
     return body
 
 # =================================================================== FAQ / LEGAL / 404
@@ -928,8 +970,12 @@ def build():
                   playbook_page(r), "resources", [crumbs_schema([("Home", "/"), ("Free resources", "/resources/free/"), (r["name"], f"/resources/free/{r['slug']}/")])],
                   noindex=not r.get("ghl_form"), priority="0.8", preload_img="img/work/playbook-cover.webp")
             write(f"/resources/free/{r['slug']}/thank-you/", "Your playbook is on its way | Artlify", "Thanks for downloading The Viral Product Playbook.", playbook_thanks(r), "resources", noindex=True)
+    write(f"/resources/paid/{ADS_KIT['slug']}/", "Meta Ads Profit Kit for E-commerce Brands: Calculator, Blueprint & Templates | Artlify",
+          "Stop wasting ad spend. The Meta Ads Profit Kit gives e-commerce brands a profit calculator, campaign blueprint, creative briefs and fix-it checklists. $67, instant download.",
+          ads_kit_page(ADS_KIT), "resources", [crumbs_schema([("Home", "/"), ("Paid resources", "/resources/paid/"), (ADS_KIT["name"], f"/resources/paid/{ADS_KIT['slug']}/")]), faq_schema(ADS_KIT["faqs"])],
+          noindex=not ADS_KIT["checkout"], priority="0.8")
     if PRODUCTS:
-        live = any(r.get("url") for r in PRODUCTS)
+        live = any(r.get("url") or r.get("checkout") for r in PRODUCTS)
         write("/resources/paid/", "Marketing Kits for E-commerce Brands | Artlify",
               "Done-with-you marketing kits from Artlify: Meta ads, email flows, content and launch playbooks for e-commerce brands.",
               res_hub("paid"), "resources", [crumbs_schema([("Home", "/"), ("Paid resources", "/resources/paid/")])], noindex=not live, priority="0.7")
