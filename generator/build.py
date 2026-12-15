@@ -854,6 +854,20 @@ def playbook_thanks(r):
 <script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{r["slug"]}',lead_type:'free_resource'}})}}catch(e){{}}}})</script>'''
     return body
 
+def call_booked(p):
+    return phero(p, "Call booked", 'You’re booked. <span class="c-or">See you soon.</span>',
+                 ["Your confirmation, with the Zoom link, is on its way to your inbox. Check your spam folder if you can’t see it in a few minutes.",
+                  "To get the most out of the call, have your store link, your average monthly revenue and what you’re spending on ads right now to hand."],
+                 [("Home", "/"), ("Call booked", "/call-booked/")], decos=(6, 3, 7)) + f'''
+<section class="s" style="padding-top:10px"><div class="wrap">
+<h2 style="margin:0 0 22px">Before we talk</h2>
+<div class="offer-grid">
+<a class="offer-card" href="{p.href("/work/")}" style="--bg:var(--lemon)"><span class="eyebrow">Case studies</span><h2>See our work</h2><p>How we grew Onyi Africa and Bella Books with content, ads and email.</p><span class="btn b-ink">See the work <span class="arr">→</span></span></a>
+<a class="offer-card" href="{p.href("/offers/")}" style="--bg:var(--peach)"><span class="eyebrow">This season</span><h2>Current offers</h2><p>Limited-time packages for e-commerce brands.</p><span class="btn b-ink">See the offers <span class="arr">→</span></span></a>
+<a class="offer-card" href="{p.href("/resources/free/")}" style="--bg:var(--sage)"><span class="eyebrow">Free</span><h2>Free resources</h2><p>Start with The Viral Product Playbook while you wait.</p><span class="btn b-ink">Get the guide <span class="arr">→</span></span></a>
+</div></div></section>
+<script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','book_call',{{calendar:'sales-call'}})}}catch(e){{}}}})</script>'''
+
 def ads_kit_page(k):
     def body(p):
         buy = k["checkout"] or "#buy"
@@ -982,6 +996,7 @@ def build():
     write("/faq/", "FAQ | Working With Artlify Marketing Agency",
           "Answers to common questions about Artlify: services, who we work with, pricing, ad spend, timelines and how to get started.",
           faq_page, "", [crumbs_schema([("Home", "/"), ("FAQ", "/faq/")]), faq_schema(FAQS)], priority="0.6")
+    write("/call-booked/", "Your call is booked | Artlify", "Your strategy call with Artlify is booked.", call_booked, noindex=True)
     write("/privacy/", "Privacy Policy | Artlify", "How Artlify Agency collects, uses and protects personal information shared through this website.", privacy_page, noindex=True)
     write("/terms/", "Terms & Conditions | Artlify", "The terms and conditions for using the Artlify Agency website and working with Artlify.", legal("Terms & Conditions"), noindex=True)
     write("/404", "Page not found | Artlify", "Sorry, this page could not be found. Explore Artlify’s marketing services, work and blog instead.", e404, noindex=True)
