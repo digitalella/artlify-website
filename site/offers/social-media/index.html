@@ -259,6 +259,8 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
 .plan li{padding-left:26px;position:relative;color:var(--ink2)}
 .plan li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
 .plan .btn{margin-top:auto;width:100%}
+.plan .try{display:block;margin-top:.75rem;text-align:center;font-size:.9rem;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.plan .try:hover{opacity:1}
 .plan.star .btn{border-color:var(--orange)}
 .toggle{display:inline-flex;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px}
 .hook{max-width:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--lemon);border-radius:18px;padding:18px 24px;font-size:17px}
@@ -446,6 +448,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Monthly report</li>
       </ul>
       <a class="btn btn-ink" data-go data-upfront="https://buy.stripe.com/8x2bJ3gIlbtXcPCeMD6oo05" data-monthly="https://buy.stripe.com/4gM9AVfEheG92aY33V6oo04" href="https://buy.stripe.com/8x2bJ3gIlbtXcPCeMD6oo05">Get Storefront</a>
+      <a class="try" href="https://buy.stripe.com/6oU00l63H2Xr4j6eMD6oo0g">Not sure yet? Try one month for $500, no subscription</a>
     </article>
     <article class="plan star" data-plan="best" data-up="500" data-mo="700">
       <span class="badge">Most popular</span>
@@ -465,6 +468,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Monthly report and strategy note</li>
       </ul>
       <a class="btn btn-or" data-go data-upfront="https://buy.stripe.com/cNi3cxfEhcy1cPC47Z6oo07" data-monthly="https://buy.stripe.com/bJedRbcs52XraHufQH6oo06" href="https://buy.stripe.com/cNi3cxfEhcy1cPC47Z6oo07">Get Spotlight</a>
+      <a class="try" href="https://buy.stripe.com/bJe6oJ9fTbtXdTG6g76oo0h">Not sure yet? Try one month for $700, no subscription</a>
     </article>
     <article class="plan" data-plan="sold" data-up="700" data-mo="1000">
       <h3>Flagship</h3>
@@ -482,6 +486,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
         <li>Report with traffic and sales from social</li>
       </ul>
       <a class="btn btn-ink" data-go data-upfront="https://buy.stripe.com/cNieVfcs5btX16UdIz6oo09" data-monthly="https://buy.stripe.com/14AcN7eAd55z6reawn6oo08" href="https://buy.stripe.com/cNieVfcs5btX16UdIz6oo09">Get Flagship</a>
+      <a class="try" href="https://buy.stripe.com/5kQ6oJ4ZD55z7vi8of6oo0i">Not sure yet? Try one month for $1,000, no subscription</a>
     </article>
   </div>
   <p class="hook"><strong>Same price, bigger package.</strong> <span data-hook>$500 a month gets you Storefront billed monthly, or Spotlight when you pay 3 months upfront.</span></p>
@@ -513,7 +518,7 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
     <details><summary>What do you need from me?</summary><p>Your logo, brand colours, product photos and any videos or reviews you have, plus access to your accounts. We create everything else.</p></details>
     <details><summary>Do I get to approve the content?</summary><p>Always. Nothing goes live without your yes, with 1 round of edits per batch on Storefront and Spotlight, and 2 on Flagship.</p></details>
     <details><summary>Do you run paid ads?</summary><p>Not in these packages. Ads, email and funnels are part of our <a href="/offers/growth/">full-stack growth packages</a>.</p></details>
-    <details><summary>Can I cancel?</summary><p>Monthly plans can be cancelled with 30 days' notice. Upfront plans cover 3 months and aren't refunded once onboarding starts. You keep every piece of content we made for you.</p></details>
+    <details><summary>Can I cancel?</summary><p>Monthly plans have a 3-month minimum, then you can cancel anytime with 30 days' notice. Upfront plans cover 3 months and aren't refunded once onboarding starts. Want to test us first? Every package has a one-month option, paid once with no subscription. You keep every piece of content we made for you.</p></details>
   </div>
 </div></section>
 
@@ -698,8 +703,8 @@ var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put 
       p.querySelector('[data-p]').textContent=f(now);
       p.querySelector('[data-was]').textContent=mode==='upfront'?f(mo):'';
       p.querySelector('[data-bl]').textContent=mode==='upfront'
-        ?'Pay '+f(up*3)+' today for 3 months. You save '+f((mo-up)*3)+'. Renews every 3 months, cancel anytime.'
-        :'Billed monthly, cancel anytime. Pay 3 months upfront to save '+f((mo-up)*3)+'.';
+        ?'Pay '+f(up*3)+' today for 3 months. You save '+f((mo-up)*3)+'. Renews every 3 months, cancel before renewal.'
+        :'Billed monthly, 3-month minimum. Pay 3 months upfront to save '+f((mo-up)*3)+'.';
       var a=p.querySelector('[data-go]');a.href=a.dataset[mode];
     });
   }
