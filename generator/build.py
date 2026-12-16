@@ -152,6 +152,16 @@ PAGES = []  # (path, priority, indexable)
 
 
 GA_REGIONS = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
+META_PIXEL_ID = "1884259046155360"
+
+def meta_pixel():
+    return ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+            "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+            "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+            f"fbq('init','{META_PIXEL_ID}');fbq('track','PageView');"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"buy.stripe.com\"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>\n"
+            f'<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>')
+
 def ga_head():
     gid = SITE.get("ga_id")
     if not gid or MODE != "netlify": return ""
@@ -211,6 +221,7 @@ def write(path, title, desc, body, active="", schema=None, og_type="website", no
 <link rel="stylesheet" href="{p.asset("site.css")}?v={css_v}">
 <script type="application/ld+json">{ld}</script>
 {ga_head()}
+{meta_pixel()}
 </head>
 <body>
 {header(p, active)}
