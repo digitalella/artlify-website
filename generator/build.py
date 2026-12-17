@@ -231,6 +231,7 @@ def write(path, title, desc, body, active="", schema=None, og_type="website", no
 {footer(p)}
 {consent_banner()}
 <script src="{p.asset("site.js")}?v={js_v}" defer></script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b236d2d6eba4d2befe00173"></script>
 </body>
 </html>
 '''
