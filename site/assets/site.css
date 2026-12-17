@@ -452,10 +452,10 @@ ul.prose{list-style:none;display:grid;gap:12px;margin:0 0 20px}.prose ul{margin:
 .f-contact{margin-top:18px;color:#B3A894;font-size:15px;line-height:1.7}
 .f-contact a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .socials a:nth-child(4):hover{background:#25D366}
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .25s,box-shadow .25s}
+.wa-float{position:fixed;right:22px;bottom:104px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .25s,box-shadow .25s}
 .wa-float:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .wa-float svg{width:30px;height:30px}
-@media (max-width:600px){.wa-float{right:14px;bottom:14px;width:54px;height:54px}}
+@media (max-width:600px){.wa-float{right:16px;bottom:92px;width:54px;height:54px}}
 
 /* blog structure */
 .cat-nav .fbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}

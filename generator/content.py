@@ -16,9 +16,9 @@ SITE = {
     "founder_linkedin": "https://www.linkedin.com/in/emmanuella-omeh-5546641a6/",
     "ga_id": "G-13HFLWTRSM",       # Google Analytics 4 measurement ID
     "ghl_survey_id": "s4qsuf3DFuwUBiiDdayp",  # GoHighLevel survey on Work With Us (takes priority over Tally)
-    "tally_id": "VpEyD6",         # e.g. "w4XyZ1" from https://tally.so/r/w4XyZ1
+    "tally_id": "",         # e.g. "w4XyZ1" from https://tally.so/r/w4XyZ1
     "founded": "2024",
-    "updated": "2026-11-15",
+    "updated": "2026-12-17",
 }
 
 # ---------------------------------------------------------------- SERVICES

@@ -965,11 +965,15 @@ def faq_page(p):
 
 PRIVACY = [
     ("Who we are", ["Artlify (Artlify Agency) is a marketing agency. This policy explains what personal information we collect through artlifyagency.com and how we use it. If you have questions, email us at {email}."]),
-    ("What we collect", ["<strong>Information you send us.</strong> When you fill in our enquiry or free audit forms, we receive the details you enter, such as your name, email address, location, business details and answers to our questions. Our forms are provided by GoHighLevel (LeadConnector) and Tally (tally.so), so your answers are processed by them on our behalf.",
+    ("What we collect", ["<strong>Information you send us.</strong> When you fill in our enquiry or free audit forms, we receive the details you enter, such as your name, email address, location, business details and answers to our questions. Our forms, booking calendar and website chat are provided by GoHighLevel (LeadConnector), so your answers are processed by them on our behalf.",
                          "<strong>Messages.</strong> If you email us or contact us on WhatsApp, we receive your contact details and anything you write.",
+                         "<strong>Payments.</strong> When you buy a package or digital product, payment is handled by Stripe. We receive your name, email address and what you bought, but never your full card details.",
                          "<strong>Analytics.</strong> With your consent, we use Google Analytics 4 to understand how visitors use the site, such as which pages are viewed, roughly where visitors are located and which device they use. Google Analytics uses cookies for this. In the UK, EU and Switzerland, these cookies stay off unless you click Accept on our cookie banner.",
                          "<strong>Embedded video.</strong> Our video testimonial uses YouTube's privacy-enhanced mode and only loads when you press play. Once it plays, YouTube may set its own cookies."]),
     ("How we use it", ["We use your information to reply to your enquiry, prepare your free audit or proposal, book calls, deliver our services if you become a client, and improve our website. We don't sell your personal information."]),
+    ("Emails, WhatsApp and text messages", ["If you give us your email address or phone number through one of our forms, our booking calendar or a purchase, and agree to hear from us, we may contact you about your enquiry, booked calls (confirmations and reminders), onboarding, your account and payments. With your permission we may also send occasional marketing messages.",
+        "For WhatsApp and text messages, message frequency varies and message and data rates may apply. You can stop text messages at any time by replying STOP, and get help by replying HELP. You can stop WhatsApp messages by replying STOP or telling us. Every marketing email includes an unsubscribe link.",
+        "We never sell, rent or share your phone number or your consent to receive messages with third parties or affiliates for their own marketing. Mobile information is only shared with the providers that deliver our messages for us."]),
     ("How long we keep it", ["We keep enquiry details for as long as we need them to respond and follow up, and client records for as long as our working relationship and any legal or accounting obligations require. Analytics data is kept according to our Google Analytics retention settings."]),
     ("Your choices and rights", ["You can change your cookie choice at any time by clearing this site's data in your browser, which brings the banner back. Depending on where you live, including under UK and EU data protection law, you may have the right to access, correct or delete your personal information, or to object to how we use it. To make a request, email {email}."]),
     ("Changes to this policy", ["We may update this policy from time to time. The latest version will always be on this page. Last updated: {updated}."]),
@@ -980,8 +984,31 @@ def privacy_page(p):
     return (f'<section class="ph"><div class="wrap">{crumbs_html(p, [("Home", "/"), ("Privacy Policy", "/privacy/")])}<span class="pill"><i></i>Legal</span><h1>Privacy Policy</h1></div></section>'
             f'<section class="s" style="padding-top:0"><div class="wrap"><div class="article prose">{secs}</div></div></section>')
 
-def legal(name):
-    return lambda p: f'<section class="ph"><div class="wrap">{crumbs_html(p, [("Home", "/"), (name, "/")])}<span class="pill"><i></i>Legal</span><h1>{name}</h1></div></section><section class="s" style="padding-top:0"><div class="wrap legal"><p>[{name} content to be added before launch.]</p></div></section>'
+TERMS = [
+    ("About these terms", ["These terms apply when you use artlifyagency.com, buy one of our packages or digital products, or hire Artlify (Artlify Agency) for marketing work. By paying an invoice or checkout link, or by signing a proposal, you agree to them. If a signed proposal or contract says something different, the proposal or contract wins. Questions? Email {email}."]),
+    ("Our services", ["We provide marketing services such as social media management, content, copywriting, marketing strategy, paid ads management, funnels and email marketing. What's included in your package is set out on the offer page, checkout page or your proposal. Anything outside that scope is quoted separately before we start it."]),
+    ("Payment", ["Prices are in US dollars. Monthly plans are billed in advance through Stripe on the same date each month until cancelled. Plans paid upfront cover the period stated at checkout. One-time payments (such as a one-month trial or a first-month retainer) cover the period stated and don't renew unless you buy again.",
+        "If a payment fails, we'll email you a secure link to update your card. If it still isn't paid after 7 days, we may pause work until it is."]),
+    ("Minimum term and cancelling", ["Monthly social media plans have a 3-month minimum. After that, you can cancel at any time with 30 days' notice by emailing {email}. Retainers follow the term agreed in your proposal. You can try most packages for one month first with a one-time payment, with no minimum term.",
+        "Fees already paid for a month that has started are not refunded, because the time and team for that month are already committed to your brand."]),
+    ("Ad spend", ["Advertising budgets are not included in our fees. You pay ad platforms such as Meta, TikTok and Google directly from your own card, in your own ad accounts. We are not responsible for charges made by those platforms."]),
+    ("What we need from you", ["To do good work we need timely access to your accounts, brand assets, product information and approvals. Delays on your side may delay deliverables, and the billing period continues as normal.",
+        "You confirm that anything you give us to use (logos, photos, product claims, music, testimonials) is yours to use or that you have permission, and that your products and claims comply with the law and with the ad platforms' policies."]),
+    ("Results", ["We work hard to grow your sales, but marketing results depend on many things outside our control, including your product, pricing, stock, website, budget and the platforms themselves. We don't guarantee specific results such as sales, revenue, followers or return on ad spend. We review paid ads performance from about 30 days and social media growth from about 90 days."]),
+    ("Who owns the work", ["Once your fees for a period are paid in full, you own the final content and materials we create for your brand in that period. Your ad accounts, pages, social profiles, website and customer lists always stay yours. When you leave, we hand over your marketing materials and strategy document.",
+        "We keep ownership of our own templates, frameworks, processes and know-how, and may show non-confidential work in our portfolio unless you ask us not to."]),
+    ("Digital products", ["Digital products such as kits, templates and guides are for use in your own business. You may not resell, share or publish them. Because they are delivered instantly, they can't be returned, but if a file is faulty or doesn't arrive, email {email} and we'll fix it."]),
+    ("Confidentiality", ["We keep your business information private and only use it to do your work. You keep our pricing, proposals and internal materials private too."]),
+    ("Liability", ["To the extent the law allows, our total liability to you for any claim is limited to the fees you paid us in the 3 months before the claim. We are not liable for indirect losses such as lost profits, or for problems caused by third-party platforms, including account restrictions, policy changes or outages."]),
+    ("Messages from us", ["If you agree to it, we may send you emails, WhatsApp messages or text messages about your enquiry, booked calls, onboarding, your account and payments. Message and data rates may apply and frequency varies. Reply STOP to opt out of texts or WhatsApp, or HELP for help. See our <a href=\"/privacy/\">Privacy Policy</a> for more."]),
+    ("Changes to these terms", ["We may update these terms from time to time. The latest version is always on this page and applies from the date shown. Last updated: {updated}."]),
+]
+
+def terms_page(p):
+    secs = "".join(f'<h2>{E(h)}</h2>' + "".join(f"<p>{t.format(email=SITE['email'], updated=fdate(SITE['updated']))}</p>" for t in ps) for h, ps in TERMS)
+    return (f'<section class="ph"><div class="wrap">{crumbs_html(p, [("Home", "/"), ("Terms & Conditions", "/terms/")])}<span class="pill"><i></i>Legal</span><h1>Terms &amp; Conditions</h1></div></section>'
+            f'<section class="s" style="padding-top:0"><div class="wrap"><div class="article prose">{secs}</div></div></section>')
+
 
 def e404(p):
     return f'<section class="e404"><div class="wrap"><div class="big">404</div><h1 style="font-size:clamp(36px,5vw,64px);margin:16px 0 18px">This page wandered off.</h1><p class="lead" style="margin:0 auto 30px">Let’s get you back to something useful.</p><div class="cta-row" style="justify-content:center"><a href="{p.href("/")}" class="btn b-ink">Go Home <span class="arr">→</span></a><a href="{p.href("/services/")}" class="btn">Our Services</a></div></div></section>'
@@ -1049,7 +1076,7 @@ def build():
     write("/book-a-call/", "Book a strategy call | Artlify", "Book a 30-minute strategy call with Artlify.", book_call, noindex=True)
     write("/call-booked/", "Your call is booked | Artlify", "Your strategy call with Artlify is booked.", call_booked, noindex=True)
     write("/privacy/", "Privacy Policy | Artlify", "How Artlify Agency collects, uses and protects personal information shared through this website.", privacy_page, noindex=True)
-    write("/terms/", "Terms & Conditions | Artlify", "The terms and conditions for using the Artlify Agency website and working with Artlify.", legal("Terms & Conditions"), noindex=True)
+    write("/terms/", "Terms & Conditions | Artlify", "The terms and conditions for using the Artlify Agency website and working with Artlify.", terms_page, noindex=True)
     write("/404", "Page not found | Artlify", "Sorry, this page could not be found. Explore Artlify’s marketing services, work and blog instead.", e404, noindex=True)
 
     up = SITE["updated"]
