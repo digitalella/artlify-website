@@ -170,7 +170,19 @@ def ga_head():
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:" + json.dumps(GA_REGIONS) + "});"
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
             "try{var c=localStorage.getItem('artlify_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}"
-            f"gtag('js',new Date());gtag('config','{gid}');</script>")
+            f"gtag('js',new Date());gtag('config','{gid}');</script>" + gtm_head())
+
+def gtm_head():
+    t = SITE.get("gtm_id")
+    if not t or MODE != "netlify": return ""
+    return ("\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            f"j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{t}');</script>")
+
+def gtm_body():
+    t = SITE.get("gtm_id")
+    if not t or MODE != "netlify": return ""
+    return f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={t}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
 
 def consent_banner():
     if not SITE.get("ga_id") or MODE != "netlify": return ""
@@ -224,7 +236,7 @@ def write(path, title, desc, body, active="", schema=None, og_type="website", no
 {meta_pixel()}
 </head>
 <body>
-{header(p, active)}
+{gtm_body()}{header(p, active)}
 <main id="main">
 {body(p)}
 </main>
