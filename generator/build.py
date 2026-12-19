@@ -879,7 +879,7 @@ def playbook_thanks(r):
 <a class="offer-card" href="{p.href("/offers/")}" style="--bg:var(--peach)"><span class="eyebrow">Done for you</span><h2>This season’s offers</h2><p>Limited-time packages for e-commerce brands that want it handled.</p><span class="btn b-ink">See the offers <span class="arr">→</span></span></a>
 <a class="offer-card" href="{p.href("/work-with-us/")}" style="--bg:var(--sage)"><span class="eyebrow">Talk to us</span><h2>Work with Artlify</h2><p>Tell us about your brand and we’ll come back with a plan.</p><span class="btn b-ink">Work with us <span class="arr">→</span></span></a>
 </div></div></section>
-<script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{r["slug"]}',lead_type:'free_resource'}})}}catch(e){{}}}})</script>'''
+<script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{r["slug"]}',lead_type:'free_resource'}});if(window.fbq&&!sessionStorage.getItem('lead_{r["slug"]}')){{fbq('track','Lead',{{content_name:'{r["name"]}'}});sessionStorage.setItem('lead_{r["slug"]}','1')}}}}catch(e){{}}}})</script>'''
     return body
 
 def call_booked(p):
