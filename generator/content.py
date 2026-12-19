@@ -342,7 +342,7 @@ PRODUCTS = [
 ADS_KIT = dict(
     slug="meta-ads-profit-kit", name="Meta Ads Profit Kit", price="$67", checkout="https://buy.stripe.com/3cIaEZ2RvbtXg1O33V6oo0a",
     checkout_bundle="https://buy.stripe.com/4gM28t77LbtXcPC9sj6oo0b", bundle_price="$94",
-    access=("access-247cb84f19", "access-341c8d98f7"), files_dir="kit-9f5e6c6a4d", flows_dir="flows-5d1b7e0c3a",
+    access=("access-247cb84f19", "access-341c8d98f7", "access-1fffd9e659"), files_dir="kit-9f5e6c6a4d", flows_dir="flows-5d1b7e0c3a",
     addon=("Email Flows That Sell", "$27", "Five ready-written email flows (welcome, abandoned cart, post-purchase, win-back, VIP) to turn the buyers your ads bring in into repeat customers. Get both for $94 and save on buying them separately."),
     pains=[
         "You boost posts or run ads, get likes and clicks, and almost no sales.",

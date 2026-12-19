@@ -896,7 +896,41 @@ def call_booked(p):
 </div></div></section>
 <script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','book_call',{{calendar:'sales-call'}})}}catch(e){{}}}})</script>'''
 
-def ads_kit_access(k, bundle):
+def purchase_js(value_js, item_id_js, item_name_js, key_js):
+    """Fires Meta Pixel Purchase + GA4 purchase once per Stripe checkout session (session_id in the URL)."""
+    return ("<script>window.addEventListener('load',function(){try{"
+            "var q=new URLSearchParams(location.search),sid=q.get('session_id')||'';"
+            f"var v={value_js},id={item_id_js},nm={item_name_js},k='ap_'+({key_js})+'_'+sid;"
+            "if(!v)return;var done=false;try{done=localStorage.getItem(k)}catch(e){};if(done)return;"
+            "if(window.fbq)fbq('track','Purchase',{value:v,currency:'USD',content_ids:[id],content_name:nm,content_type:'product'},sid?{eventID:sid}:undefined);"
+            "if(window.gtag)gtag('event','purchase',{transaction_id:sid||undefined,currency:'USD',value:v,items:[{item_id:id,item_name:nm,price:v}]});"
+            "try{localStorage.setItem(k,'1')}catch(e){}}catch(e){}});</script>")
+
+PURCHASES = {
+    "storefront-monthly": ("Storefront social media package (monthly)", 500),
+    "storefront-3mo": ("Storefront social media package (3 months)", 900),
+    "storefront-trial": ("Storefront social media package (1 month)", 500),
+    "spotlight-monthly": ("Spotlight social media package (monthly)", 700),
+    "spotlight-3mo": ("Spotlight social media package (3 months)", 1500),
+    "spotlight-trial": ("Spotlight social media package (1 month)", 700),
+    "flagship-monthly": ("Flagship social media package (monthly)", 1000),
+    "flagship-3mo": ("Flagship social media package (3 months)", 2100),
+    "flagship-trial": ("Flagship social media package (1 month)", 1000),
+    "growth-engine": ("Growth Engine (monthly)", 5000),
+    "full-stack": ("Full Stack (monthly)", 7500),
+    "category-leader": ("Category Leader (monthly)", 10000),
+}
+
+def purchase_complete(p):
+    table = json.dumps({k: [n, v] for k, (n, v) in PURCHASES.items()})
+    return phero(p, "Payment received", 'Welcome to <span class="c-or">Artlify.</span>',
+                 ["Thank you. Your payment went through and your receipt is on its way to your inbox.",
+                  "Check your email in the next 24 hours for your onboarding form and kickoff call link. Questions in the meantime? Reply to your receipt or WhatsApp us."],
+                 [("Home", "/"), ("Welcome", "/purchase-complete/")], decos=(6, 3, 7)) + \
+        f"<script>window.ARTLIFY_PURCHASES={table};</script>" + \
+        purchase_js("((window.ARTLIFY_PURCHASES[q.get('p')]||[])[1]||0)", "(q.get('p')||'')", "((window.ARTLIFY_PURCHASES[q.get('p')]||[])[0]||'')", "q.get('p')")
+
+def ads_kit_access(k, bundle, flows_only=False):
     def body(p):
         d = f"/downloads/{k['files_dir']}/"
         files = [("Meta-Ads-Profit-Playbook.pdf", "The Meta Ads Profit Playbook", "PDF guide · start here", "lemon"),
@@ -905,16 +939,17 @@ def ads_kit_access(k, bundle):
                  ("Creative-Brief-Pack.pdf", "Creative Brief Pack", "PDF · 10 briefs + 30 hooks", "peach"),
                  ("Weekly-Ads-Scorecard.xlsx", "Weekly Ads Scorecard", "Spreadsheet · every 3 days", "gold"),
                  ("Fix-It-Checklist.pdf", "Fix-It Checklist", "PDF · when results dip", "lpeach")]
-        if bundle: files.append((f"/downloads/{k['flows_dir']}/Email-Flows-That-Sell.pdf", "Email Flows That Sell", "PDF · 5 flows, 13 emails", "sage"))
+        if flows_only: files = []
+        if bundle or flows_only: files.append((f"/downloads/{k['flows_dir']}/Email-Flows-That-Sell.pdf", "Email Flows That Sell", "PDF · 5 flows, 13 emails", "sage"))
         cards = "".join(f'<a class="offer-card" href="{p.href(fn if fn.startswith("/") else d + fn)}" download style="--bg:{COL[c][0]}" data-ev="kit_file_download"><span class="eyebrow">{t}</span><h2>{n}</h2><span class="btn b-ink">Download <span class="arr">→</span></span></a>' for fn, n, t, c in files)
-        value = "94.00" if bundle else "67.00"
+        value, iid, inm = (("27", "email-flows", "Email Flows That Sell") if flows_only else ("94", "kit-flows", "Meta Ads Profit Kit + Email Flows") if bundle else ("67", "kit", "Meta Ads Profit Kit"))
         return phero(p, "Thank you", 'Your kit is <span class="c-or">ready.</span>',
                      ["Bookmark this page so you can download the files again. Start with the playbook, then fill in the calculator before you launch anything.",
                       "To use a spreadsheet in Google Sheets: open Google Drive, click New, then File upload, and open the file with Google Sheets."],
                      [("Home", "/"), ("Your downloads", "/resources/paid/")], decos=(6, 3, 7)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
 <p style="margin-top:26px;color:var(--muted)">A problem with a download? Email <a href="mailto:{SITE["email"]}" class="txtlink" style="color:var(--ink)">{SITE["email"]}</a> with your receipt. Rather have us run your ads? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>
-<script>window.addEventListener('load',function(){{try{{if(window.gtag&&!sessionStorage.getItem('kitp'))gtag('event','purchase',{{currency:'USD',value:{value},items:[{{item_id:'{"kit-flows" if bundle else "kit"}',item_name:'{"Meta Ads Profit Kit + Email Flows" if bundle else "Meta Ads Profit Kit"}',price:{value}}}]}});sessionStorage.setItem('kitp','1')}}catch(e){{}}}})</script>'''
+''' + purchase_js(value, repr(iid), repr(inm), repr(iid))
     return body
 
 def book_call(p):
@@ -1076,7 +1111,8 @@ def build():
           ads_kit_page(ADS_KIT), "resources", [crumbs_schema([("Home", "/"), ("Paid resources", "/resources/paid/"), (ADS_KIT["name"], f"/resources/paid/{ADS_KIT['slug']}/")]), faq_schema(ADS_KIT["faqs"])],
           noindex=not ADS_KIT["checkout"], priority="0.8")
     for i, tok in enumerate(ADS_KIT.get("access", ())):
-        write(f"/resources/paid/{ADS_KIT['slug']}/{tok}/", "Your downloads | Artlify", "Your Meta Ads Profit Kit downloads.", ads_kit_access(ADS_KIT, i == 1), "resources", noindex=True)
+        write(f"/resources/paid/{ADS_KIT['slug']}/{tok}/", "Your downloads | Artlify", "Your Meta Ads Profit Kit downloads.", ads_kit_access(ADS_KIT, i == 1, i == 2), "resources", noindex=True)
+    write("/purchase-complete/", "Welcome to Artlify | Payment received", "Your payment to Artlify was received.", purchase_complete, noindex=True)
     if PRODUCTS:
         live = any(r.get("url") or r.get("checkout") for r in PRODUCTS)
         write("/resources/paid/", "Marketing Kits for E-commerce Brands | Artlify",
