@@ -953,14 +953,26 @@ def ads_kit_access(k, bundle, flows_only=False):
     return body
 
 def book_call(p):
+    covers = [("Where you are now", "We look at your store, your social media and your ads, and where sales are leaking."),
+              ("What to fix first", "You leave with the two or three changes that would move sales fastest, whether or not you work with us."),
+              ("What working together looks like", "If we're a fit, we'll show you the package and price that suit your budget. If we're not, we'll say so.")]
+    cov = "".join(f'<div class="bc-pt rv d{i}"><b>{i+1}</b><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for i, (t, d) in enumerate(covers))
     return phero(p, "Free call", 'Let’s talk about <span class="c-or">growing your store.</span>',
-                 ["Thanks for telling us about your brand. Based on your answers, a free call is the right next step.",
-                  "Pick a time that suits you. Calls are 30 minutes on Zoom, and the link arrives by email as soon as you book."],
-                 [("Home", "/"), ("Book a call", "/book-a-call/")], decos=(6, 3, 7)) + '''
+                 ["A free 30-minute call on Zoom with Emmanuella, founder of Artlify. No pressure to buy on the call.",
+                  "Pick a time that suits you below. Your Zoom link arrives by email as soon as you book."],
+                 [("Home", "/"), ("Book a call", "/book-a-call/")], decos=(6, 3, 7)) + f'''
+<style>.bc-pts{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}.bc-pt{{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:20px}}.bc-pt>b{{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange,#E8862A);color:#fff;font-weight:700}}.bc-pt h3{{font-size:18px;margin:2px 0 6px}}.bc-pt p{{margin:0;font-size:15px;opacity:.8}}@media(max-width:820px){{.bc-pts{{grid-template-columns:1fr}}}}</style>
+<section class="s" style="padding-top:0;padding-bottom:24px"><div class="wrap"><span class="eyebrow rv">What we'll cover</span><div class="bc-pts" style="margin-top:14px">{cov}</div></div></section>
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="fbox" style="padding:0;overflow:hidden">
 <iframe src="https://api.leadconnectorhq.com/widget/booking/rDazpbG7M0fVq9l3vgqp" style="width:100%;min-height:760px;border:none;overflow:hidden" scrolling="no" id="rDazpbG7M0fVq9l3vgqp_booking" title="Book a free call with Artlify"></iframe>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
-</div></div></section>'''
+</div></div></section>
+<section class="s impact"><div class="wrap kit-two">
+<div><span class="eyebrow" style="color:var(--cream)">Why talk to us</span><h2 style="color:var(--cream);margin:16px 0">We grow e-commerce brands, starting with our own.</h2>
+<p class="lead" style="color:#D9D0BC">Every recommendation on the call comes from campaigns we've run for real stores, including Onyi Africa, our own fashion brand.</p>
+<div class="cta-row" style="margin-top:22px"><a href="{p.href("/work/")}" class="btn b-le">See the case studies <span class="arr">→</span></a></div></div>
+<div class="kit-proof"><div><b>43K → 86.2K</b><span>Bella Books Instagram followers</span></div><div><b>+118%</b><span>Bella Books sales growth after we rebuilt its marketing</span></div><div><b>$20.6K</b><span>in Onyi Africa Shopify sales from 162 orders</span></div></div>
+</div></section>'''
 
 def ads_kit_page(k):
     def body(p):
