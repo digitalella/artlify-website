@@ -145,12 +145,6 @@ footer a:hover{color:var(--ink)}
 .final::before{content:"";position:absolute;left:18px;right:18px;top:-17px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C8 8.3 28 8.3 36 18 C44 10.1 66 10.1 74 18 C82 9.1 94 9.1 102 18 C110 11.8 123 11.8 131 18 C139 8.5 150 8.5 158 18 C166 13.8 182 13.8 190 18 C198 11.5 221 11.5 229 18 C237 13.5 254 13.5 262 18 C270 13.6 293 13.6 301 18 C309 13.3 337 13.3 345 18 C353 10.2 370 10.2 378 18 C386 8.3 392 8.3 400 18 L400 20 L360 20 L337 20 L314 20 L306 20 C306 25.9 296 25.9 296 20 L288 20 L263 20 L224 20 L216 20 C216 28.4 206 28.4 206 20 L197 20 L188 20 C188 28.3 178 28.3 178 20 L169 20 L145 20 L130 20 C130 29.1 120 29.1 120 20 L104 20 L69 20 L33 20 L22 20 C22 26.5 12 26.5 12 20 L0 20 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 .xmas-off .final::before{display:none}
 html:not(.xmas-off) .plan h3{padding-right:88px}
-.sndbtn{position:fixed;left:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
-.sndbtn.show{display:grid}
-.sndbtn svg{width:22px;height:22px}
-.sndbtn[aria-pressed="false"]{background:var(--cream);opacity:.85}
-.sndbtn[aria-pressed="false"] .wave{display:none}
-.sndbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -663,61 +657,7 @@ document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('c
     p.appendChild(t);
   });
 })();
-/* Christmas sound: plays once on the visitor's first tap or key press */
-var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put the file next to this page */
-(function(){
-  if(!live()||!(window.AudioContext||window.webkitAudioContext))return;
-  var ctx,master,muted=false,played=false;
-  var btn=document.createElement('button');btn.type='button';btn.className='sndbtn';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Christmas sounds on. Tap to mute.');
-  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/><path class="wave" d="M2 8c.5-2 1.5-3.5 3-4.5M22 8c-.5-2-1.5-3.5-3-4.5"/></svg>';
-  document.body.appendChild(btn);
-  btn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;btn.setAttribute('aria-pressed',muted?'false':'true');btn.setAttribute('aria-label',muted?'Christmas sounds off. Tap to play.':'Christmas sounds on. Tap to mute.');
-    if(master)master.gain.setTargetAtTime(muted?0:.22,ctx.currentTime,.05);
-    if(!muted&&ctx&&ctx.currentTime>endAt)song();});
-  var endAt=0;
-  function bell(f,t,d){
-    var o=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain();
-    o.type='sine';o.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(1,t+d);
-    m.connect(mg);mg.connect(o.frequency);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);
-    o.connect(g);g.connect(master);o.start(t);m.start(t);o.stop(t+d+.5);m.stop(t+d+.5);
-  }
-  function sleigh(t){
-    var n=Math.floor(ctx.sampleRate*.09),b=ctx.createBuffer(1,n,ctx.sampleRate),c=b.getChannelData(0);
-    for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.35;
-    s.connect(hp);hp.connect(g);g.connect(master);s.start(t);
-  }
-  /* Jingle Bells chorus (public domain melody), key of G */
-  var B=493.88,A=440,G=392,C=523.25,D=587.33;
-  var tune=[[B,1],[B,1],[B,2],[B,1],[B,1],[B,2],[B,1],[D,1],[G,1.5],[A,.5],[B,4],[C,1],[C,1],[C,1.5],[C,.5],[C,1],[B,1],[B,1],[B,.5],[B,.5],[B,1],[A,1],[A,1],[B,1],[A,2],[D,2]];
-  function song(){
-    var q=.27,t=ctx.currentTime+.08,beats=0;
-    tune.forEach(function(n){bell(n[0],t+beats*q,Math.max(.25,n[1]*q));beats+=n[1]});
-    for(var k=0;k<beats*2;k++)sleigh(t+k*q/2);
-    endAt=t+beats*q+.6;
-    if(LAUGH_URL){setTimeout(function(){if(muted)return;var a=new Audio(LAUGH_URL);a.volume=.7;a.play().catch(function(){})},(endAt-ctx.currentTime)*1000)}
-  }
-  /* iPhone/Safari only unlock audio on touchend or click, not pointerdown */
-  var EVS=['touchend','click','keydown'];
-  function go(){
-    if(played||!ctx||ctx.state!=='running')return;played=true;
-    EVS.forEach(function(ev){removeEventListener(ev,first,true)});
-    song();btn.classList.add('show');
-  }
-  function first(){
-    if(played)return;
-    try{
-      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* plays even with the iPhone on silent (iOS 17+) */
-      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);}
-      var k=ctx.createBufferSource();k.buffer=ctx.createBuffer(1,1,22050);k.connect(ctx.destination);k.start(0);
-      var p=ctx.resume?ctx.resume():null;
-      if(p&&p.then)p.then(go,function(){});
-      setTimeout(go,80);
-    }catch(e){}
-  }
-  EVS.forEach(function(ev){addEventListener(ev,first,true)});
-})();
+
 
 (function(){
   /* leaks */

@@ -145,12 +145,6 @@ footer a:hover{color:var(--ink)}
 .final::before{content:"";position:absolute;left:18px;right:18px;top:-17px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C8 8.3 28 8.3 36 18 C44 10.1 66 10.1 74 18 C82 9.1 94 9.1 102 18 C110 11.8 123 11.8 131 18 C139 8.5 150 8.5 158 18 C166 13.8 182 13.8 190 18 C198 11.5 221 11.5 229 18 C237 13.5 254 13.5 262 18 C270 13.6 293 13.6 301 18 C309 13.3 337 13.3 345 18 C353 10.2 370 10.2 378 18 C386 8.3 392 8.3 400 18 L400 20 L360 20 L337 20 L314 20 L306 20 C306 25.9 296 25.9 296 20 L288 20 L263 20 L224 20 L216 20 C216 28.4 206 28.4 206 20 L197 20 L188 20 C188 28.3 178 28.3 178 20 L169 20 L145 20 L130 20 C130 29.1 120 29.1 120 20 L104 20 L69 20 L33 20 L22 20 C22 26.5 12 26.5 12 20 L0 20 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 .xmas-off .final::before{display:none}
 html:not(.xmas-off) .plan h3{padding-right:88px}
-.sndbtn{position:fixed;left:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
-.sndbtn.show{display:grid}
-.sndbtn svg{width:22px;height:22px}
-.sndbtn[aria-pressed="false"]{background:var(--cream);opacity:.85}
-.sndbtn[aria-pressed="false"] .wave{display:none}
-.sndbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -287,6 +281,19 @@ html:not(.xmas-off) .plan h3{padding-right:88px}
 .steps em{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.ck-bg{position:fixed;inset:0;z-index:60;background:rgba(28,25,19,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.ck-bg.open{display:flex}
+.ck{background:var(--cream);color:var(--ink);border-radius:24px;max-width:440px;width:100%;padding:30px 26px 24px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.ck h3{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.1;margin:0 0 8px}
+.ck p{margin:0 0 18px;color:var(--ink2);font-size:15.5px}
+.ck label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.ck input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.ck input:focus{outline:none;border-color:var(--ink)}
+.ck .btn{width:100%;margin-top:18px}
+.ck .ck-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--ink)}
+.ck .ck-err{color:#B3261E;font-size:14px;margin-top:8px;display:none}
+.ck .ck-sm{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1884259046155360');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1884259046155360&ev=PageView&noscript=1"></noscript>
@@ -652,61 +659,7 @@ document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('c
     p.appendChild(t);
   });
 })();
-/* Christmas sound: plays once on the visitor's first tap or key press */
-var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put the file next to this page */
-(function(){
-  if(!live()||!(window.AudioContext||window.webkitAudioContext))return;
-  var ctx,master,muted=false,played=false;
-  var btn=document.createElement('button');btn.type='button';btn.className='sndbtn';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Christmas sounds on. Tap to mute.');
-  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/><path class="wave" d="M2 8c.5-2 1.5-3.5 3-4.5M22 8c-.5-2-1.5-3.5-3-4.5"/></svg>';
-  document.body.appendChild(btn);
-  btn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;btn.setAttribute('aria-pressed',muted?'false':'true');btn.setAttribute('aria-label',muted?'Christmas sounds off. Tap to play.':'Christmas sounds on. Tap to mute.');
-    if(master)master.gain.setTargetAtTime(muted?0:.22,ctx.currentTime,.05);
-    if(!muted&&ctx&&ctx.currentTime>endAt)song();});
-  var endAt=0;
-  function bell(f,t,d){
-    var o=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain();
-    o.type='sine';o.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(1,t+d);
-    m.connect(mg);mg.connect(o.frequency);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);
-    o.connect(g);g.connect(master);o.start(t);m.start(t);o.stop(t+d+.5);m.stop(t+d+.5);
-  }
-  function sleigh(t){
-    var n=Math.floor(ctx.sampleRate*.09),b=ctx.createBuffer(1,n,ctx.sampleRate),c=b.getChannelData(0);
-    for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.35;
-    s.connect(hp);hp.connect(g);g.connect(master);s.start(t);
-  }
-  /* Jingle Bells chorus (public domain melody), key of G */
-  var B=493.88,A=440,G=392,C=523.25,D=587.33;
-  var tune=[[B,1],[B,1],[B,2],[B,1],[B,1],[B,2],[B,1],[D,1],[G,1.5],[A,.5],[B,4],[C,1],[C,1],[C,1.5],[C,.5],[C,1],[B,1],[B,1],[B,.5],[B,.5],[B,1],[A,1],[A,1],[B,1],[A,2],[D,2]];
-  function song(){
-    var q=.27,t=ctx.currentTime+.08,beats=0;
-    tune.forEach(function(n){bell(n[0],t+beats*q,Math.max(.25,n[1]*q));beats+=n[1]});
-    for(var k=0;k<beats*2;k++)sleigh(t+k*q/2);
-    endAt=t+beats*q+.6;
-    if(LAUGH_URL){setTimeout(function(){if(muted)return;var a=new Audio(LAUGH_URL);a.volume=.7;a.play().catch(function(){})},(endAt-ctx.currentTime)*1000)}
-  }
-  /* iPhone/Safari only unlock audio on touchend or click, not pointerdown */
-  var EVS=['touchend','click','keydown'];
-  function go(){
-    if(played||!ctx||ctx.state!=='running')return;played=true;
-    EVS.forEach(function(ev){removeEventListener(ev,first,true)});
-    song();btn.classList.add('show');
-  }
-  function first(){
-    if(played)return;
-    try{
-      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* plays even with the iPhone on silent (iOS 17+) */
-      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);}
-      var k=ctx.createBufferSource();k.buffer=ctx.createBuffer(1,1,22050);k.connect(ctx.destination);k.start(0);
-      var p=ctx.resume?ctx.resume():null;
-      if(p&&p.then)p.then(go,function(){});
-      setTimeout(go,80);
-    }catch(e){}
-  }
-  EVS.forEach(function(ev){addEventListener(ev,first,true)});
-})();
+
 
 (function(){
   var on=live();
@@ -740,5 +693,67 @@ var LAUGH_URL=''; /* paste a link to a "Ho ho ho" audio file (mp3) here, or put 
 })();
 </script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b236d2d6eba4d2befe00173"></script>
+
+<div class="ck-bg" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-t" hidden>
+  <form class="ck" id="ck-f" novalidate>
+    <button type="button" class="ck-x" id="ck-x" aria-label="Close">&times;</button>
+    <h3 id="ck-t">Almost there.</h3>
+    <p>Where should we send your onboarding details for <b id="ck-plan">your package</b>? You'll pay securely on Stripe next.</p>
+    <label for="ck-n">First name</label>
+    <input id="ck-n" name="name" autocomplete="given-name" placeholder="Your first name">
+    <label for="ck-e">Email</label>
+    <input id="ck-e" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourbrand.com" required>
+    <div class="ck-err" id="ck-err">Please enter a valid email address.</div>
+    <button class="btn btn-or" type="submit">Continue to checkout &rarr;</button>
+    <p class="ck-sm">We'll only email you about your order and onboarding.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var HOOK='https://hooks.zapier.com/hooks/catch/29850094/Cv0SUQPoKvr7UcUEO/';
+  var bg=document.getElementById('ck'),f=document.getElementById('ck-f'),n=document.getElementById('ck-n'),e=document.getElementById('ck-e'),err=document.getElementById('ck-err'),pl=document.getElementById('ck-plan');
+  var target=null,ctx={};
+  function store(k,v){try{sessionStorage.setItem(k,v)}catch(x){}}
+  function read(k){try{return sessionStorage.getItem(k)}catch(x){return null}}
+  function go(url,email){
+    var u=url;if(email){u+=(u.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(email)}
+    location.href=u;
+  }
+  function send(email,name){
+    var body=new URLSearchParams({email:email,name:name||'',plan:ctx.plan||'',billing:ctx.billing||'',checkout_url:target||'',page:location.pathname});
+    try{
+      if(navigator.sendBeacon){navigator.sendBeacon(HOOK,body)}
+      else{fetch(HOOK,{method:'POST',mode:'no-cors',body:body,keepalive:true})}
+    }catch(x){}
+  }
+  function close(){bg.classList.remove('open');bg.hidden=true;document.body.style.overflow=''}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href*="buy.stripe.com"]');
+    if(!a)return;
+    ev.preventDefault();
+    target=a.href;
+    var card=a.closest('[data-plan]');
+    ctx.plan=card?(card.querySelector('h3')||{}).textContent||'':'';
+    ctx.billing=a.classList.contains('try')?'one-month trial':(document.querySelector('[data-bill][aria-pressed="true"]')||{dataset:{}}).dataset.bill||'';
+    var saved=read('ck_email');
+    if(saved){send(saved,read('ck_name')||'');setTimeout(function(){go(target,saved)},150);return}
+    pl.textContent=ctx.plan?ctx.plan+(ctx.billing==='one-month trial'?' (one-month trial)':''):'your package';
+    err.style.display='none';bg.hidden=false;bg.classList.add('open');document.body.style.overflow='hidden';
+    setTimeout(function(){(n.value?e:n).focus()},50);
+  });
+  document.getElementById('ck-x').addEventListener('click',close);
+  bg.addEventListener('click',function(ev){if(ev.target===bg)close()});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!bg.hidden)close()});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=(e.value||'').trim(),name=(n.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.style.display='block';e.focus();return}
+    store('ck_email',email);store('ck_name',name);
+    send(email,name);
+    try{if(window.gtag)gtag('event','generate_lead',{method:'checkout_email',item_name:ctx.plan})}catch(x){}
+    setTimeout(function(){go(target,email)},150);
+  });
+})();
+</script>
 </body>
 </html>
