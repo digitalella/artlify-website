@@ -1,20 +1,20 @@
 ---
-title: Onyi Africa Case Study: How We Built an African Fashion Brand to $20.6K in Sales
-seo: Onyi Africa Case Study: $20.6K in Fashion Sales | Artlify
-description: How we grew Onyi Africa, our own Adire fashion brand, from 300 followers to $20,663 in Shopify sales from 162 orders with content, Meta ads and email.
+title: Onyi Africa Case Study: How We Made $20.6K in Sales in 20 Days for an African Fashion Brand
+seo: Onyi Africa Case Study: $20.6K in 20 Days | Artlify
+description: How we grew Onyi Africa, our own Adire fashion brand, from 300 followers to $20,663 in Shopify sales from 162 orders in 20 days, with content, Meta ads and email.
 slug: onyi-africa-case-study
 category: meta-ads
 date: 2026-12-21
 updated: 2026-12-21
-excerpt: The exact system behind our own fashion brand: 300 to 5.1K followers, $20,663 in sales from 162 orders, and 85% of email revenue from automations.
-quick: Onyi Africa, Artlify's own Adire fashion brand, reached $20,663 in Shopify sales from 162 orders by running content, Meta ads and email as one system. Content fed the ads, ads grew the email list, and automated Omnisend flows drove repeat sales, bringing in 85% of email revenue. Instagram grew from 300 to 5.1K followers, and top Meta campaigns returned up to 20× ad spend (Meta-reported).
+excerpt: The exact system behind our own fashion brand: $20,663 in sales from 162 orders in 20 days, 300 to 5.1K followers, and 85% of email revenue from automations.
+quick: Onyi Africa, Artlify's own Adire fashion brand, reached $20,663 in Shopify sales from 162 orders in 20 days by running content, Meta ads and email as one system. Content fed the ads, ads grew the email list, and automated Omnisend flows drove repeat sales, bringing in 85% of email revenue. Instagram grew from 300 to 5.1K followers, and top Meta campaigns returned up to 20× ad spend (Meta-reported).
 ---
 
 Most agencies show you client results. This one is ours.
 
 Onyi Africa is an Adire fashion brand that Artlify's founder, Emmanuella Omeh, built from scratch. We use it as our testing ground: every strategy we sell to clients, we've run here first, with our own money.
 
-Starting from **300 Instagram followers, no brand recognition and no marketing system**, Onyi Africa reached **$20,663 in Shopify sales from 162 orders**. Instagram grew to **5.1K followers**, our best Meta campaigns returned **up to 20× ad spend** (as reported by Meta), and automated emails now bring in **85% of email revenue**.
+Starting from **300 Instagram followers, no brand recognition and no marketing system**, Onyi Africa made **$20,663 in Shopify sales from 162 orders in just 20 days**. Instagram grew to **5.1K followers**, our best Meta campaigns returned **up to 20× ad spend** (as reported by Meta), and automated emails now bring in **85% of email revenue**.
 
 Full disclosure: because this is our own brand, we're telling you what worked *and* what cost us money.
 
@@ -25,7 +25,7 @@ Full disclosure: because this is our own brand, we're telling you what worked *a
 - Automated email flows outsold one-off campaigns.
 - We judge ads by real Shopify orders, not just Meta's numbers.
 
-<figure><img src="/assets/img/work/onyi-shopify.webp" width="1200" height="671" alt="Onyi Africa Shopify dashboard showing $20,663.15 in total sales from 162 orders" loading="lazy"><figcaption>Onyi Africa's Shopify dashboard: $20,663.15 in sales from 162 orders.</figcaption></figure>
+<figure><img src="/assets/img/work/onyi-shopify.webp" width="1200" height="671" alt="Onyi Africa Shopify dashboard showing $20,663.15 in total sales from 162 orders" loading="lazy"><figcaption>Onyi Africa's Shopify dashboard: $20,663.15 in sales from 162 orders in 20 days.</figcaption></figure>
 
 ## Where did Onyi Africa start?
 
@@ -84,7 +84,7 @@ See which flows to build first in our guide to [e-commerce email flows](/blog/ec
 
 | Metric | Result |
 |---|---|
-| Shopify sales | $20,663.15 |
+| Shopify sales | $20,663.15 in 20 days |
 | Orders | 162 |
 | Instagram followers | 300 → 5.1K |
 | Top Meta campaign ROAS | Up to 20× (Meta-reported) |
@@ -119,7 +119,7 @@ No. Onyi Africa is Artlify's own fashion brand, built by our founder, Emmanuella
 
 ### How much did Onyi Africa make?
 
-Onyi Africa reached $20,663.15 in Shopify sales from 162 orders. Email brought in $4,314.49, with 85% of that from automated flows such as welcome, abandoned cart and post-purchase emails.
+Onyi Africa made $20,663.15 in Shopify sales from 162 orders in 20 days, about $1,000 a day. Email brought in $4,314.49, with 85% of that from automated flows such as welcome, abandoned cart and post-purchase emails.
 
 ### What ROAS did Onyi Africa get on Meta ads?
 

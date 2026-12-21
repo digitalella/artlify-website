@@ -7,7 +7,7 @@ category: social-media
 date: 2026-12-21
 updated: 2026-12-21
 excerpt: How we took an online bookstore from stalling sales to ₦123.77M in six months, and doubled its Instagram audience along the way.
-quick: Artlify doubled Bella Books' Instagram from 43K to 86.2K followers and grew sales 118% by fixing the whole system, not just the posting. We repositioned the brand, rebuilt its offers and pricing, moved the store from WooCommerce to Shopify with Meta Pixel tracking, then ran Meta ads, brand campaigns and Omnisend email. Sales reached ₦123.77M from December 2025 to May 2026.
+quick: Artlify doubled Bella Books' Instagram from 43K to 86.2K followers and grew sales 118% by fixing the whole system, not just the posting. We repositioned the brand, rebuilt its offers around bundles, moved the store from WooCommerce to Shopify with Meta Pixel tracking, then ran Meta ads, brand campaigns and Omnisend email. Sales reached ₦123.77M from December 2025 to May 2026.
 ---
 
 Bella Books is an online bookstore founded by Bella Oloha. It already had 43K Instagram followers, but when Bella came to us, sales had stalled.
@@ -20,7 +20,7 @@ This is exactly what we changed, in the order we changed it, and what any e-comm
 
 - Follower growth followed the sales work. It didn't come before it.
 - Fixing tracking first made every naira of ad spend easier to judge.
-- Clearer offers and pricing did more for conversions than more posts would have.
+- Bundle offers gave customers a reason to buy more than one book per order.
 - Email turned one-time buyers into repeat customers.
 
 <figure class="pair"><img src="/assets/img/work/bella-before.webp" width="358" height="778" alt="Bella Books Instagram profile before: 43K followers" loading="lazy"><img src="/assets/img/work/bella-after.webp" width="358" height="648" alt="Bella Books Instagram profile after: 86.2K followers" loading="lazy"><figcaption>Bella Books on Instagram, before (43K) and after (86.2K).</figcaption></figure>
@@ -45,7 +45,7 @@ We worked in a deliberate order: fix the foundation, then sharpen the offer, the
 |---|---|---|
 | Limited visibility | Repositioned the brand and ran brand campaigns on Instagram | Gave new readers a clear reason to follow and buy |
 | Weak tracking | Moved the store from WooCommerce to Shopify with Meta Pixel tracking | Every ad could be judged by real sales |
-| Generic offers | Restructured offers and pricing | Gave customers a reason to buy now, and to buy more |
+| Generic offers | Rebuilt the offers around bundles | Gave customers a reason to buy more than one book |
 | Ads not converting | Rebuilt the Meta ad campaigns on the new tracking | Spend went to what actually sold |
 | Underused list | Set up Omnisend and built a full email system | Repeat sales from people who already trusted the brand |
 
@@ -59,9 +59,11 @@ This was the least glamorous step and one of the most important. On the old WooC
 
 > **Artlify take:** If your tracking is broken, every other decision is a guess. We fix it first on almost every account, even when the client hired us "just for social media".
 
-### Step 3: Restructuring offers and pricing
+### Step 3: Building bundle offers
 
-A product list is not an offer. We reworked how Bella Books packaged and priced its products, so customers had clear reasons to buy, and to buy more than one item.
+A product list is not an offer. We rebuilt Bella Books' offers around bundles: curated sets of books sold together at a better price than buying each one alone. Bundles give readers a reason to buy now, make gifting easy, and raise the value of every order, which also makes each ad sale more profitable.
+
+> **Artlify take:** For stores with many similar products, like books, bundles are often the fastest way to grow sales without spending more on ads. You're selling more to people who were already buying.
 
 ### Step 4: Meta ads and brand campaigns
 
@@ -98,7 +100,7 @@ Chasing followers on their own rarely works. Build a brand people want to buy fr
 
 - **Audit the whole system, not just Instagram.** Most "social media problems" are really tracking, offer or email problems.
 - **Fix tracking before you scale ads.** You can't scale what you can't measure.
-- **Make your offers easy to say yes to.** Clear bundles and pricing beat more posting.
+- **Bundle your products.** Bundles did more for Bella Books' sales than extra posting would have.
 - **Don't ignore your list.** Your past customers are your cheapest sales.
 - **Give it a few months.** Bella Books' results came over six months of steady, connected work.
 
@@ -121,6 +123,10 @@ Bella Books grew from 43K to 86.2K followers after Artlify repositioned the bran
 ### How long did it take to see results?
 
 The sales figures cover six months, from December 2025 to May 2026, when sales reached ₦123.77M, up 118% on the previous period. Tracking and offer fixes come first, so results build over the months rather than appearing overnight.
+
+### What offers did Bella Books use?
+
+We rebuilt Bella Books' offers around bundles: sets of books sold together at a better price than buying them one by one. Bundles gave readers a reason to buy now and to buy more per order, which grew sales and made every ad-driven sale more profitable.
 
 ### Why did Bella Books move from WooCommerce to Shopify?
 
