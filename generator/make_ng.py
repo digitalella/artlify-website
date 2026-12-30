@@ -49,7 +49,14 @@ def hreflang(us_path, ng_path):
             f'<link rel="alternate" hreflang="x-default" href="{SITE}{us_path}">\n')
 
 
+GEO = "<script>/*geo-ng*/(function(){try{var m='';try{m=localStorage.getItem('artlify_market')||''}catch(e){}if(/[?&]market=intl/.test(location.search)){try{localStorage.setItem('artlify_market','intl')}catch(e){}return}if(m==='intl')return;var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');if(m==='ng'||tz==='Africa/Lagos'){location.replace('/ng'+location.pathname+location.search+location.hash)}}catch(e){}})();</script>"
+SWITCH = """<div class="mkt-sw" style="position:fixed;left:12px;bottom:12px;z-index:60;background:#1f1a14;color:#f1ead8;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)">&#127475;&#127468; Prices in Naira &middot; <a href="#" id="mkt-intl" style="color:#f6b26b;text-decoration:underline">Outside Nigeria? See USD</a></div>
+<script>document.getElementById('mkt-intl').addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('artlify_market','intl')}catch(x){}location.href=location.pathname.replace(/^\\/ng/,'')+location.search+location.hash})</script>"""
+
+
 def common(s, us_path, ng_path):
+    s = s.replace(GEO, "")
+    s = s.replace("</body>", SWITCH + "\n</body>", 1)
     s = s.replace('<html lang="en">', '<html lang="en-NG">', 1)
     s = s.replace(f'<link rel="canonical" href="{SITE}{us_path}">',
                   f'<link rel="canonical" href="{SITE}{ng_path}">\n' + hreflang(us_path, ng_path), 1)
@@ -96,6 +103,8 @@ def social():
              "var mode='upfront',f=function(n){return '₦'+Math.round(n).toLocaleString('en-NG')};")
     s = must(s, "'Save $'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-US')", "'Save ₦'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-NG')")
     s = s.replace('a[href*="buy.stripe.com"]', 'a[href*="paystack."]')
+    s = must(s, "You'll pay securely on Stripe next.", "You'll pay securely with Paystack next (card, bank transfer or USSD).")
+    s = must(s, "if(email){u+=(u.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(email)}", "")
     s = s.replace('href="/offers/growth/"', 'href="/ng/offers/growth/"')
     # call buttons go through the Naira qualification survey first
     s = re.sub(r'/book-a-call/\?utm_source=site&amp;utm_medium=social-packages(?:-ng)?&amp;utm_content=([\w-]+)',
@@ -154,6 +163,9 @@ def add_alternates_to_us():
     for us, ngp in (("/offers/social-media/", "/ng/offers/social-media/"), ("/offers/growth/", "/ng/offers/growth/")):
         f = os.path.join(ROOT, us.strip("/"), "index.html")
         s = open(f, encoding="utf-8").read()
+        if "geo-ng" not in s:
+            s = s.replace(f'<link rel="canonical" href="{SITE}{us}">', f'<link rel="canonical" href="{SITE}{us}">' + GEO, 1)
+            open(f, "w", encoding="utf-8").write(s)
         if 'hreflang="en-NG"' in s: continue
         s = s.replace(f'<link rel="canonical" href="{SITE}{us}">', f'<link rel="canonical" href="{SITE}{us}">\n' + hreflang(us, ngp), 1)
         open(f, "w", encoding="utf-8").write(s)

@@ -190,6 +190,9 @@ def consent_banner():
             '<a href="/privacy/">Privacy policy</a></p><div class="cookie-b"><button type="button" class="btn" data-consent="denied">Decline</button>'
             '<button type="button" class="btn b-ink" data-consent="granted">Accept</button></div></div>')
 
+GEO_NG = "<script>/*geo-ng*/(function(){try{var m='';try{m=localStorage.getItem('artlify_market')||''}catch(e){}if(/[?&]market=intl/.test(location.search)){try{localStorage.setItem('artlify_market','intl')}catch(e){}return}if(m==='intl')return;var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');if(m==='ng'||tz==='Africa/Lagos'){location.replace('/ng'+location.pathname+location.search+location.hash)}}catch(e){}})();</script>"
+GEO_NG_PATHS = {"/resources/paid/meta-ads-profit-kit/"}
+
 def write(path, title, desc, body, active="", schema=None, og_type="website", noindex=False, priority="0.7", preload_img=None, lastmod=None):
     p = Page(path)
     css_v = sha(os.path.join(ROOT, "src/assets/site.css")); js_v = sha(os.path.join(ROOT, "src/assets/site.js"))
@@ -205,7 +208,7 @@ def write(path, title, desc, body, active="", schema=None, og_type="website", no
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{GEO_NG if path in GEO_NG_PATHS else ""}
 <meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"}">
 <meta name="theme-color" content="#F1EAD8">
 <meta name="author" content="{E(AUTHOR["name"]) if og_type == "article" else "Artlify Agency"}">
