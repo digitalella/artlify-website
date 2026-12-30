@@ -1140,6 +1140,9 @@ def build():
     write("/404", "Page not found | Artlify", "Sorry, this page could not be found. Explore Artlify’s marketing services, work and blog instead.", e404, noindex=True)
 
     up = SITE["updated"]
+    # hand-built Nigerian (Naira) pages, made by make_ng.py
+    for pth in ("/ng/offers/social-media/", "/ng/offers/growth/", "/ng/resources/paid/meta-ads-profit-kit/"):
+        if not any(x[0] == pth for x in PAGES): PAGES.append((pth, "0.8", up))
     sm = "".join(f"<url><loc>{BASE}{pth}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>" for pth, pr, lm in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
