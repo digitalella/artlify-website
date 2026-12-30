@@ -22,6 +22,9 @@ LINKS = {  # Paystack payment links. Leave "" to fall back to WhatsApp.
 # Naira prices (monthly, and per month when 3 months are paid upfront: 20% off)
 PLANS = {"storefront": (240000, 300000), "spotlight": (400000, 500000), "flagship": (600000, 750000)}
 GROWTH_ENGINE = 1000000
+US_SURVEY = "s4qsuf3DFuwUBiiDdayp"
+NG_SURVEY = "wYVe1XPj3Dof0kpg7EOb"
+SURVEY_URL = "https://api.leadconnectorhq.com/widget/survey/" + NG_SURVEY
 KIT, ADDON = 25000, 10000
 
 
@@ -87,6 +90,10 @@ def social():
     s = must(s, "'Save $'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-US')", "'Save ₦'+((+p.dataset.mo-+p.dataset.up)*3).toLocaleString('en-NG')")
     s = s.replace('a[href*="buy.stripe.com"]', 'a[href*="paystack."]')
     s = s.replace('href="/offers/growth/"', 'href="/ng/offers/growth/"')
+    # call buttons go through the Naira qualification survey first
+    s = re.sub(r'/book-a-call/\?utm_source=site&amp;utm_medium=social-packages(?:-ng)?&amp;utm_content=([\w-]+)',
+               lambda m: SURVEY_URL + "?ref=landing-ng&amp;source=social-" + m.group(1), s)
+    assert "/book-a-call/" not in s
     assert "buy.stripe.com" not in s
     return ng, s
 
@@ -98,9 +105,9 @@ def growth():
     s = re.sub(r"<title>.*?</title>", "<title>Growth System for Nigerian E-commerce Brands | Prices in Naira | Artlify</title>", s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">',
                f'<meta name="description" content="Social media, ads, email and funnels run as one system for Nigerian e-commerce brands, from {n(GROWTH_ENGINE)} a month. New Year offer: 20% off your first month.">', s, count=1)
-    # skip the dollar-budget survey: Nigerian leads book directly
-    s = re.sub(r'https://api\.leadconnectorhq\.com/widget/survey/s4qsuf3DFuwUBiiDdayp\?[^"]*?(?:source=([\w-]+)|package=([\w%]+))[^"]*',
-               lambda m: "/book-a-call/?utm_source=site&amp;utm_medium=growth-ng&amp;utm_content=" + (m.group(1) or m.group(2).replace("%20", "-").lower()), s)
+    # Nigerian leads go through the Naira qualification survey
+    s = s.replace("widget/survey/" + US_SURVEY, "widget/survey/" + NG_SURVEY)
+    s = s.replace("ref=landing&amp;", "ref=landing-ng&amp;").replace("offer=christmas20", "offer=newyear20")
     s = must(s, "From $5,000 a month", f"Prices in Naira. From {n(GROWTH_ENGINE)} a month")
     s = must(s, '<article class="plan" data-fee="5000">', f'<article class="plan" data-fee="{GROWTH_ENGINE}">')
     s = must(s, "<b>$5,000</b><span>/month</span>", f"<b>{n(GROWTH_ENGINE)}</b><span>/month</span>")
