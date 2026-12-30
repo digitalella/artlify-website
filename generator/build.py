@@ -107,7 +107,7 @@ def header(p, active):
 <a href="{p.href("/work/")}" style="background:var(--sage)">Work <span>→</span></a>
 <a href="{p.href("/blog/")}" style="background:var(--lpeach)">Resources <span>→</span></a>
 <div class="subs">{rsubs}</div>
-{f'<a href="{p.href("/offers/")}" style="background:var(--orange)">{E(OFFERS_SEASON.split()[0])} offers <span>→</span></a>' if OFFERS else ""}
+{f'<a href="{p.href("/offers/")}" style="background:var(--orange)">{E(OFFERS_SEASON.rsplit(" ",1)[0])} offers <span>→</span></a>' if OFFERS else ""}
 <a href="{p.href("/work-with-us/")}" style="background:var(--ink);color:var(--cream)">Work With Us <span>→</span></a>
 </nav>'''
 
@@ -798,7 +798,7 @@ def offers_page(p):
     cards = "".join(f'''<a class="offer-card rv d{i % 3}" href="{p.href("/offers/" + o["slug"] + "/")}" style="--bg:{COL[o["color"]][0]}">
 <span class="eyebrow">{E(OFFERS_SEASON.rstrip("s"))}</span><h2>{E(o["name"])}</h2><p class="deal">{E(o["deal"])}</p><p>{E(o["text"])}</p>
 <span class="btn b-ink">See the offer <span class="arr">→</span></span></a>''' for i, o in enumerate(OFFERS))
-    return phero(p, "Offers", f'{E(OFFERS_SEASON.split()[0])} <span class="c-or">offers</span> for e-commerce brands.',
+    return phero(p, "Offers", f'{E(OFFERS_SEASON.rsplit(" ",1)[0])} <span class="c-or">offers</span> for e-commerce brands.',
                  ["Limited-time packages to get your brand seen and selling. Pick the one that fits where you are."],
                  [("Home", "/"), ("Offers", "/offers/")], decos=(6, 3, 7)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>

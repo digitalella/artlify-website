@@ -299,7 +299,7 @@ LOGOS = [("logo-onyi", "Onyi Africa"), ("logo-bella-books", "Bella Books"), ("lo
 # Change this block each season (Christmas -> New Year -> ...). The /offers/ page,
 # the homepage bar, the footer link and the sitemap all read from here.
 # The offer landing pages themselves are hand-built HTML in site/offers/<slug>/.
-OFFERS_SEASON = "Christmas offers"
+OFFERS_SEASON = "New Year offers"
 OFFERS = [
     {"slug": "social-media", "name": "Done-for-you social media",
      "deal": "Pay 3 months upfront and save up to 40%",
