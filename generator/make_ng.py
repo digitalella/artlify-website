@@ -13,11 +13,18 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "site")
 SITE = "https://artlifyagency.com"
 WA = "2348142133113"
 
-LINKS = {  # Paystack payment links. Leave "" to fall back to WhatsApp.
-    "storefront_upfront": "", "storefront_monthly": "", "storefront_trial": "",
-    "spotlight_upfront": "", "spotlight_monthly": "", "spotlight_trial": "",
-    "flagship_upfront": "", "flagship_monthly": "", "flagship_trial": "",
-    "kit": "", "kit_bundle": "",
+LINKS = {  # Paystack payment pages (Artlify Agency account). Leave "" to fall back to WhatsApp.
+    "storefront_upfront": "https://paystack.shop/pay/artlify-storefront-3m",
+    "storefront_monthly": "https://paystack.shop/pay/artlify-storefront-monthly",
+    "storefront_trial": "https://paystack.shop/pay/artlify-storefront-trial",
+    "spotlight_upfront": "https://paystack.shop/pay/artlify-spotlight-3m",
+    "spotlight_monthly": "https://paystack.shop/pay/artlify-spotlight-monthly",
+    "spotlight_trial": "https://paystack.shop/pay/artlify-spotlight-trial",
+    "flagship_upfront": "https://paystack.shop/pay/artlify-flagship-3m",
+    "flagship_monthly": "https://paystack.shop/pay/artlify-flagship-monthly",
+    "flagship_trial": "https://paystack.shop/pay/artlify-flagship-trial",
+    "kit": "https://paystack.shop/pay/artlify-meta-ads-kit",
+    "kit_bundle": "https://paystack.shop/pay/artlify-meta-ads-kit-bundle",
 }
 # Naira prices (monthly, and per month when 3 months are paid upfront: 20% off)
 PLANS = {"storefront": (240000, 300000), "spotlight": (400000, 500000), "flagship": (600000, 750000)}

@@ -896,14 +896,15 @@ def call_booked(p):
 </div></div></section>
 <script>window.addEventListener('load',function(){{try{{if(window.gtag)gtag('event','book_call',{{calendar:'sales-call'}})}}catch(e){{}}}})</script>'''
 
-def purchase_js(value_js, item_id_js, item_name_js, key_js):
-    """Fires Meta Pixel Purchase + GA4 purchase once per Stripe checkout session (session_id in the URL)."""
+def purchase_js(value_js, item_id_js, item_name_js, key_js, currency_js="'USD'", ngn_value_js=None):
+    """Fires Meta Pixel Purchase + GA4 purchase once per checkout (Stripe session_id or Paystack reference in the URL)."""
+    ngn = "" if ngn_value_js is None else f"if(ps){{v={ngn_value_js};cur='NGN'}}"
     return ("<script>window.addEventListener('load',function(){try{"
-            "var q=new URLSearchParams(location.search),sid=q.get('session_id')||'';"
-            f"var v={value_js},id={item_id_js},nm={item_name_js},k='ap_'+({key_js})+'_'+sid;"
+            "var q=new URLSearchParams(location.search),ps=q.has('reference')||q.has('trxref'),sid=q.get('session_id')||q.get('reference')||'';"
+            f"var v={value_js},id={item_id_js},nm={item_name_js},cur={currency_js};{ngn}var k='ap_'+({key_js})+'_'+sid;"
             "if(!v)return;var done=false;try{done=localStorage.getItem(k)}catch(e){};if(done)return;"
-            "if(window.fbq)fbq('track','Purchase',{value:v,currency:'USD',content_ids:[id],content_name:nm,content_type:'product'},sid?{eventID:sid}:undefined);"
-            "if(window.gtag)gtag('event','purchase',{transaction_id:sid||undefined,currency:'USD',value:v,items:[{item_id:id,item_name:nm,price:v}]});"
+            "if(window.fbq)fbq('track','Purchase',{value:v,currency:cur,content_ids:[id],content_name:nm,content_type:'product'},sid?{eventID:sid}:undefined);"
+            "if(window.gtag)gtag('event','purchase',{transaction_id:sid||undefined,currency:cur,value:v,items:[{item_id:id,item_name:nm,price:v}]});"
             "try{localStorage.setItem(k,'1')}catch(e){}}catch(e){}});</script>")
 
 PURCHASES = {
@@ -919,16 +920,28 @@ PURCHASES = {
     "growth-engine": ("Growth Engine (monthly)", 5000),
     "full-stack": ("Full Stack (monthly)", 7500),
     "category-leader": ("Category Leader (monthly)", 10000),
+    # Naira (Paystack) purchases
+    "ng-storefront-monthly": ("Storefront social media package (monthly, NG)", 300000, "NGN"),
+    "ng-storefront-3mo": ("Storefront social media package (3 months, NG)", 720000, "NGN"),
+    "ng-storefront-trial": ("Storefront social media package (1 month, NG)", 300000, "NGN"),
+    "ng-spotlight-monthly": ("Spotlight social media package (monthly, NG)", 500000, "NGN"),
+    "ng-spotlight-3mo": ("Spotlight social media package (3 months, NG)", 1200000, "NGN"),
+    "ng-spotlight-trial": ("Spotlight social media package (1 month, NG)", 500000, "NGN"),
+    "ng-flagship-monthly": ("Flagship social media package (monthly, NG)", 750000, "NGN"),
+    "ng-flagship-3mo": ("Flagship social media package (3 months, NG)", 1800000, "NGN"),
+    "ng-flagship-trial": ("Flagship social media package (1 month, NG)", 750000, "NGN"),
 }
 
 def purchase_complete(p):
-    table = json.dumps({k: [n, v] for k, (n, v) in PURCHASES.items()})
+    table = json.dumps({k: [e[0], e[1], e[2] if len(e) > 2 else "USD"] for k, e in PURCHASES.items()})
     return phero(p, "Payment received", 'Welcome to <span class="c-or">Artlify.</span>',
                  ["Thank you. Your payment went through and your receipt is on its way to your inbox.",
                   "Check your email in the next 24 hours for your onboarding form and kickoff call link. Questions in the meantime? Reply to your receipt or WhatsApp us."],
                  [("Home", "/"), ("Welcome", "/purchase-complete/")], decos=(6, 3, 7)) + \
         f"<script>window.ARTLIFY_PURCHASES={table};</script>" + \
-        purchase_js("((window.ARTLIFY_PURCHASES[q.get('p')]||[])[1]||0)", "(q.get('p')||'')", "((window.ARTLIFY_PURCHASES[q.get('p')]||[])[0]||'')", "q.get('p')")
+        "<script>window.ARTLIFY_P=((new URLSearchParams(location.search)).get('p')||'').split('?')[0];</script>" + \
+        purchase_js("((window.ARTLIFY_PURCHASES[ARTLIFY_P]||[])[1]||0)", "ARTLIFY_P", "((window.ARTLIFY_PURCHASES[ARTLIFY_P]||[])[0]||'')", "ARTLIFY_P",
+                    "((window.ARTLIFY_PURCHASES[ARTLIFY_P]||[])[2]||'USD')")
 
 def ads_kit_access(k, bundle, flows_only=False):
     def body(p):
@@ -942,14 +955,14 @@ def ads_kit_access(k, bundle, flows_only=False):
         if flows_only: files = []
         if bundle or flows_only: files.append((f"/downloads/{k['flows_dir']}/Email-Flows-That-Sell.pdf", "Email Flows That Sell", "PDF · 5 flows, 13 emails", "sage"))
         cards = "".join(f'<a class="offer-card" href="{p.href(fn if fn.startswith("/") else d + fn)}" download style="--bg:{COL[c][0]}" data-ev="kit_file_download"><span class="eyebrow">{t}</span><h2>{n}</h2><span class="btn b-ink">Download <span class="arr">→</span></span></a>' for fn, n, t, c in files)
-        value, iid, inm = (("27", "email-flows", "Email Flows That Sell") if flows_only else ("94", "kit-flows", "Meta Ads Profit Kit + Email Flows") if bundle else ("67", "kit", "Meta Ads Profit Kit"))
+        value, iid, inm, ngn = (("27", "email-flows", "Email Flows That Sell", "10000") if flows_only else ("94", "kit-flows", "Meta Ads Profit Kit + Email Flows", "35000") if bundle else ("67", "kit", "Meta Ads Profit Kit", "25000"))
         return phero(p, "Thank you", 'Your kit is <span class="c-or">ready.</span>',
                      ["Bookmark this page so you can download the files again. Start with the playbook, then fill in the calculator before you launch anything.",
                       "To use a spreadsheet in Google Sheets: open Google Drive, click New, then File upload, and open the file with Google Sheets."],
                      [("Home", "/"), ("Your downloads", "/resources/paid/")], decos=(6, 3, 7)) + f'''
 <section class="s" style="padding-top:10px"><div class="wrap"><div class="offer-grid">{cards}</div>
 <p style="margin-top:26px;color:var(--muted)">A problem with a download? Email <a href="mailto:{SITE["email"]}" class="txtlink" style="color:var(--ink)">{SITE["email"]}</a> with your receipt. Rather have us run your ads? <a href="{p.href("/work-with-us/")}" class="txtlink" style="color:var(--ink)">Work with us <span>→</span></a></p></div></section>
-''' + purchase_js(value, repr(iid), repr(inm), repr(iid))
+''' + purchase_js(value, repr(iid), repr(inm), repr(iid), ngn_value_js=ngn)
     return body
 
 def book_call(p):
