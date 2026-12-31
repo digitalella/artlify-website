@@ -1,6 +1,21 @@
 (function(){
   var d=document, html=d.documentElement; html.classList.remove('no-js');
 
+  /* Nigeria: Naira survey + Naira pages for visitors on Nigerian time (or who chose Naira); ?market=intl opts out */
+  var isNG=false;
+  try{var mk='';try{mk=localStorage.getItem('artlify_market')||''}catch(e){}
+    if(/[?&]market=intl/.test(location.search)){try{localStorage.setItem('artlify_market','intl')}catch(e){}mk='intl'}
+    var tzn=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+    isNG=mk!=='intl'&&(mk==='ng'||tzn==='Africa/Lagos'||location.pathname.indexOf('/ng/')===0);}catch(e){}
+  if(isNG){
+    var US_S='s4qsuf3DFuwUBiiDdayp', NG_S='wYVe1XPj3Dof0kpg7EOb';
+    var fb0=d.getElementById('fbox'); if(fb0&&fb0.dataset.ghl===US_S) fb0.dataset.ghl=NG_S;
+    var NGP={'/offers/social-media/':1,'/offers/growth/':1,'/resources/paid/meta-ads-profit-kit/':1};
+    d.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');
+      if(h.indexOf(US_S)>-1){a.setAttribute('href',h.split(US_S).join(NG_S));return}
+      var m=h.match(/^(https:\/\/artlifyagency\.com)?(\/[^?#]*)(.*)$/); if(m&&NGP[m[2]]) a.setAttribute('href',(m[1]||'')+'/ng'+m[2]+m[3]);});
+  }
+
   /* header + mobile menu */
   var hdr=d.querySelector('.hdr'), burger=d.querySelector('.burger');
   addEventListener('scroll',function(){hdr&&hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});
