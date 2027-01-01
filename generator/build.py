@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Static site generator for Artlify.  python3 build.py [netlify|preview]"""
 import os, sys, json, shutil, hashlib, html
+CHAT_SNIPPET = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'snippets', 'chat.html')).read().strip()
 from urllib.parse import quote
 from content import SITE, SERVICES, AUDIENCES, PROCESS, WHY, ENGAGEMENTS, IMPACT, FAQS, AUTHOR, CATEGORIES, PROJECTS, PROJ, HIGHLIGHTS, TESTIMONIALS, LOGOS, OFFERS, OFFERS_SEASON, FREE_RESOURCES, PRODUCTS, ADS_KIT
 
@@ -246,7 +247,7 @@ def write(path, title, desc, body, active="", schema=None, og_type="website", no
 {footer(p)}
 {consent_banner()}
 <script src="{p.asset("site.js")}?v={js_v}" defer></script>
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b236d2d6eba4d2befe00173"></script>
+{CHAT_SNIPPET}
 </body>
 </html>
 '''
